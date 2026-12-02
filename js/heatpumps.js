@@ -120,7 +120,9 @@ function computeAdvice(c) {
     map = {};
   c.per.forEach(x =>
     x.c.lines.forEach(l => {
-      if (!l.cid || !DU_TYPES.has(l.type) || l.dT <= 0 || l.A <= 0) return;
+      // the outside, the ground, an unheated space, or a drawn unheated room (crawl space, basement, storage)
+      const toUnheated = l.type === 'ruimte' && l.nb && (getRoom(l.nb) || {}).heated === false;
+      if (!l.cid || !(DU_TYPES.has(l.type) || toUnheated) || l.dT <= 0 || l.A <= 0) return;
       const con = conById(l.cid);
       if (!con) return;
       // the user's own measure (layers marked as measure, or a U after the measure) goes before the default rule
