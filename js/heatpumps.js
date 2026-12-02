@@ -109,6 +109,11 @@ function adviceLabel(con, rule) {
     ? 'Spouw vullen (spouwmuurisolatie)'
     : 'Gevel isoleren aan de buiten- of binnenkant';
 }
+const OWN_LABEL = {
+  raam: 'Ramen en deuren vervangen',
+  vloer: 'Vloer of kruipruimte isoleren',
+  dak: 'Dak of zoldervloer isoleren'
+};
 const ADVICE_MIN_A = 0.5; // m²: less of a construction at the outside is no reason to insulate it
 function computeAdvice(c) {
   const R = P.settings.advice,
@@ -118,11 +123,24 @@ function computeAdvice(c) {
       if (!l.cid || !DU_TYPES.has(l.type) || l.dT <= 0 || l.A <= 0) return;
       const con = conById(l.cid);
       if (!con) return;
-      const r = R[con.kind];
-      if (!r || !(con.U > r.on) || !(r.to < con.U)) return;
+      // the user's own measure (layers marked as measure, or a U after the measure) goes before the default rule
+      const r = R[con.kind],
+        own = measU(con),
+        to = own != null ? own : r && con.U > r.on ? r.to : null;
+      if (to == null || !(to < con.U)) return;
       const m =
-        map[con.id] || (map[con.id] = { con, rule: r, label: adviceLabel(con, r), A: 0, dW: 0, rooms: new Set() });
-      const d = l.A * (con.U - r.to) * l.dT;
+        map[con.id] ||
+        (map[con.id] = {
+          con,
+          rule: r,
+          to,
+          own: own != null,
+          label: own != null && con.kind !== 'wand' ? OWN_LABEL[con.kind] : adviceLabel(con, r),
+          A: 0,
+          dW: 0,
+          rooms: new Set()
+        });
+      const d = l.A * (con.U - to) * l.dT;
       m.A += l.A;
       m.dW += d;
       m.rooms.add(x.room.name);
@@ -229,13 +247,14 @@ function adviceHtml(c) {
       const pct = c.total > 0 ? (a.dW / c.total) * 100 : 0;
       const on = !!P.advSel[a.con.id];
       h += `<div class="card ${on ? 'cur' : ''}"><div class="kh" style="display:flex;justify-content:space-between;gap:10px;align-items:baseline"><b>${esc(a.label)}</b><b style="font-size:18px;color:var(--ok);white-space:nowrap">−${fmtW(a.dW)} W</b></div>
-        <span class="note">${esc(a.con.name)}: U ${nv(a.con.U, 2)} → ${nv(a.rule.to, 2)} W/m²K · ${fmt(a.A, 1)} m² in ${[...a.rooms].map(esc).join(', ')} · ${fmt(pct, 0)}% van het totaal</span>
+        <span class="note">${esc(a.con.name)}${a.own ? ', eigen maatregel' : ''}: U ${nv(a.con.U, 3)} → ${nv(a.to, 3)} W/m²K · ${fmt(a.A, 1)} m² in ${[...a.rooms].map(esc).join(', ')} · ${fmt(pct, 0)}% van het totaal</span>
         <label class="chk"><input type="checkbox" id="f-adv-${a.con.id}" data-f="advsel.${a.con.id}" ${on ? 'checked' : ''}> Meenemen in de berekening</label></div>`;
     });
     const after = c.total - save;
     h += `<div class="kcard"><div class="kh"><span>${save > 0 ? 'Na de aangevinkte maatregelen' : 'Vink maatregelen aan om het effect te zien'}</span><b>${fmt(after / 1000, 2)} kW</b></div>
-      <div class="seglegend"><span style="--c:transparent">Nu ${fmt(c.total / 1000, 2)} kW</span>${save > 0 ? `<span style="--c:var(--ok)">besparing ${fmt(save / 1000, 2)} kW (−${fmt((save / c.total) * 100, 0)}%)</span>` : ''}</div></div>`;
+      <div class="seglegend"><span style="--c:transparent">Nu ${fmt(c.total / 1000, 2)} kW</span>${save > 0 ? `<span style="--c:var(--ok)">besparing ${fmt(save / 1000, 2)} kW (−${fmt((save / c.total) * 100, 0)}%)</span>` : ''}</div></div>${save > 0 ? savingHtml(c, save) : ''}`;
   }
+  h += `<p class="note">Je eigen maatregel geef je op bij de constructie onder <button class="crumb" data-act="gotab" data-tab="con">Constructies</button>: markeer lagen als <i>nieuw bij maatregel</i> of <i>vervalt bij maatregel</i>, of vul bij een constructie met een U-waarde (zoals ramen) de <i>U na maatregel</i> in. Die gaat dan voor de uitgangspunten hieronder.</p>`;
   h += `<button class="linkbtn" data-act="advrules" aria-expanded="${advRulesOpen}">${advRulesOpen ? '▴' : '▾'} Uitgangspunten voor de adviezen</button>`;
   if (advRulesOpen)
     h += `<div class="tablewrap"><table class="calc"><thead><tr><th>Maatregel</th><th>Advies als U boven</th><th>Nieuwe U</th></tr></thead><tbody>

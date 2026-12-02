@@ -199,16 +199,17 @@ function reportHtml() {
   if (used.length) {
     h += `<section class="rsec"><h2>Constructies</h2>`;
     used.forEach(k => {
-      const r = k.mode === 'lagen' && k.layers.length ? calcLayers(k) : null;
+      const lv = k.mode === 'lagen' && k.layers.length ? layerView(k) : null,
+        r = lv && lv.r;
       const Rc = r ? r.Rc : k.U > 0 ? 1 / k.U - RS[k.kind][0] - rseOf(k) : NaN;
-      h += `<div class="repblock"><h3><span class="sw" style="background:${esc(k.color)}"></span>${esc(k.name)} <small>${esc(KINDS[k.kind] || k.kind)} · ${uses[k.id].length} plek${uses[k.id].length > 1 ? 'ken' : ''}</small><b>${Number.isFinite(Rc) && Rc > 0 ? 'Rc ' + fmt(Rc, 2) + ' · ' : ''}U ${nv(k.U, 3)}</b></h3>`;
+      h += `<div class="repblock"><h3><span class="sw" style="background:${esc(k.color)}"></span>${esc(k.name)} <small>${esc(KINDS[k.kind] || k.kind)} · ${uses[k.id].length} plek${uses[k.id].length > 1 ? 'ken' : ''}</small><b>${Number.isFinite(Rc) && Rc > 0 ? 'Rc ' + fmt(Rc, 2) + ' · ' : ''}U ${nv(k.U, 3)}${measU(k) != null ? ` → na maatregel ${nv(measU(k), 3)}` : ''}</b></h3>`;
       if (r) {
         h += `<table class="calc"><thead><tr><th>Laag</th><th>d mm</th><th>λ W/mK</th><th>R m²K/W</th></tr></thead><tbody><tr><td>Rsi</td><td></td><td></td><td>${fmt(r.rsi, 2)}</td></tr>`;
         k.layers.forEach((l, i) => {
           const m = P.materials.find(x => x.id === l.mid),
             mm = l.mix ? P.materials.find(x => x.id === l.mix.mid) : null,
-            row = r.layers[i];
-          h += `<tr${row && !row.active ? ' class="off"' : ''}><td>${esc(m ? m.name : '?')}${mm && l.mix.pct > 0 ? `<small>met ${nv(l.mix.pct, 0)}% ${esc(mm.name)}</small>` : ''}${row && row.off ? '<small>uitgezet, telt niet mee</small>' : row && !row.active ? '<small>telt niet mee (buiten geventileerde spouw)</small>' : ''}</td><td>${nv(l.d, 0)}</td><td>${m && m.type === 'lambda' ? nv(m.lambda, 3) : '–'}</td><td>${row ? fmt(row.r, 2) : '–'}</td></tr>`;
+            row = lv.rows[i];
+          h += `<tr${row && !row.active ? ' class="off"' : ''}><td>${esc(m ? m.name : '?')}${mm && l.mix.pct > 0 ? `<small>met ${nv(l.mix.pct, 0)}% ${esc(mm.name)}</small>` : ''}${row && row.off ? '<small>uitgezet, telt niet mee</small>' : l.meas === 'new' ? '<small>nieuw bij maatregel, R na de maatregel</small>' : l.meas === 'gone' ? '<small>vervalt bij maatregel</small>' : row && !row.active ? '<small>telt niet mee (buiten geventileerde spouw)</small>' : ''}</td><td>${nv(l.d, 0)}</td><td>${m && m.type === 'lambda' ? nv(m.lambda, 3) : '–'}</td><td>${row ? fmt(row.r, 2) : '–'}</td></tr>`;
         });
         h += `<tr><td>Rse</td><td></td><td></td><td>${fmt(r.rse, 2)}</td></tr></tbody></table>`;
       }
@@ -239,11 +240,11 @@ function reportHtml() {
     h += `<section class="rsec"><h2>Verbeteradviezen</h2><table class="calc"><thead><tr><th>Maatregel</th><th>U nu → na</th><th>A m²</th><th>Besparing W</th></tr></thead><tbody>${adv
       .map(
         a =>
-          `<tr${P.advSel[a.con.id] ? ' class="sum"' : ''}><td>${esc(a.label)}${P.advSel[a.con.id] ? ' <small>meegenomen</small>' : ''}<small>${esc(a.con.name)} · ${[...a.rooms].map(esc).join(', ')}</small></td><td>${nv(a.con.U, 2)} → ${nv(a.rule.to, 2)}</td><td>${fmt(a.A, 1)}</td><td>${fmtW(a.dW)}</td></tr>`
+          `<tr${P.advSel[a.con.id] ? ' class="sum"' : ''}><td>${esc(a.label)}${P.advSel[a.con.id] ? ' <small>meegenomen</small>' : ''}<small>${esc(a.con.name)} · ${[...a.rooms].map(esc).join(', ')}</small></td><td>${nv(a.con.U, 3)} → ${nv(a.to, 3)}${a.own ? '<small>eigen maatregel</small>' : ''}</td><td>${fmt(a.A, 1)}</td><td>${fmtW(a.dW)}</td></tr>`
       )
       .join(
         ''
-      )}</tbody></table>${chosen.length ? `<p>Met de meegenomen maatregelen: ${fmt((c.total - adviceSaving(c, adv)) / 1000, 2)} kW in plaats van ${fmt(c.total / 1000, 2)} kW.</p>` : ''}</section>`;
+      )}</tbody></table>${chosen.length ? `<p>Met de meegenomen maatregelen: ${fmt((c.total - adviceSaving(c, adv)) / 1000, 2)} kW in plaats van ${fmt(c.total / 1000, 2)} kW.</p>${savingHtml(c, adviceSaving(c, adv), true)}` : ''}</section>`;
   h += reportHpHtml(c);
   const yr = annualHtml(c, true);
   if (yr)

@@ -515,6 +515,8 @@ function normalizeProject(p) {
     c.name = String(c.name || 'Constructie');
     c.mode = c.mode === 'lagen' ? 'lagen' : 'U';
     c.inner = !!c.inner;
+    if (+c.Una > 0) c.Una = +c.Una;
+    else delete c.Una;
     c.layers = Array.isArray(c.layers)
       ? c.layers.map(l => ({
           id: l.id || rid(),
@@ -522,7 +524,8 @@ function normalizeProject(p) {
           d: +l.d || 0,
           vent: ['niet', 'zwak', 'sterk'].includes(l.vent) ? l.vent : 'niet',
           mix: l.mix && l.mix.mid ? { mid: l.mix.mid, pct: +l.mix.pct || 0 } : null,
-          ...(l.off ? { off: true } : {})
+          ...(l.off ? { off: true } : {}),
+          ...(l.meas === 'new' || l.meas === 'gone' ? { meas: l.meas } : {})
         }))
       : [];
     syncU(c, p);

@@ -553,7 +553,7 @@ function xsecSvg(c, r) {
   L.forEach((l, i) => {
     const m = matById(l.mid);
     const w = ws[i];
-    const op = r.layers[i].off ? 0.12 : r.layers[i].active ? 1 : 0.35;
+    const op = r.layers[i].out ? 0.12 : r.layers[i].active ? 1 : 0.35;
     if (m && m.type === 'spouw')
       out += `<rect x="${x}" y="${top}" width="${w}" height="${hh}" fill="none" stroke="var(--muted)" stroke-dasharray="2 2" opacity="${op}"/>`;
     else
@@ -564,6 +564,8 @@ function xsecSvg(c, r) {
       if (mm && bh > 0)
         out += `<rect x="${x}" y="${top + (hh - bh) / 2}" width="${w}" height="${bh}" fill="${esc(mm.color)}" opacity="${op}"/>`;
     }
+    if (l.meas === 'new' && !l.off)
+      out += `<rect x="${x + 0.5}" y="${top + 0.5}" width="${Math.max(0, w - 1)}" height="${hh - 1}" fill="none" stroke="var(--accent)" stroke-dasharray="3 2"/>`;
     x += w;
     xs.push(x);
   });
@@ -578,7 +580,7 @@ function xsecSvg(c, r) {
   ];
   L.forEach((l, i) => {
     if (r.layers[i].active) cur -= q * r.layers[i].r;
-    else if (!r.layers[i].off) cur = te;
+    else if (!r.layers[i].out) cur = te;
     pts.push([xs[i + 1], cur]);
   });
   pts.push([W - 6, te]);
@@ -587,7 +589,13 @@ function xsecSvg(c, r) {
   out += `<text x="${pl + 3}" y="11">${nv(pts[1][1], 1)} °C</text>`;
   return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Doorsnede met temperatuurverloop">${out}</svg>`;
 }
-function layerSummary(c, r) {
+// the layer rows as shown: a layer added by the measure shows its R after the measure
+function layerView(c) {
+  const r = calcLayers(c),
+    rA = hasMeas(c) ? calcLayers(c, null, true) : null;
+  return { r, rA, rows: c.layers.map((l, i) => (l.meas === 'new' && rA ? rA.layers[i] : r.layers[i])) };
+}
+function layerSummary(c, r, rA) {
   if (!c.layers.length) return '';
   const notes = [];
   if (r.mode === 'sterk')
@@ -603,27 +611,34 @@ function layerSummary(c, r) {
       `Inhomogene laag (stijlen of regels): gemiddelde van bovengrens ${fmt(r.Rup, 2)} en ondergrens ${fmt(r.Rlo, 2)} m²K/W.`
     );
   return `<div class="xsec">${xsecSvg(c, r)}</div>
-    <div class="det">Rsi ${fmt(r.rsi, 2)} + lagen ${fmt(r.Rc, 2)} + Rse ${fmt(r.rse, 2)} = RT ${fmt(r.RT, 2)} m²K/W<br><b>Rc = ${fmt(r.Rc, 2)} m²K/W · U = ${nv(r.U, 3)} W/m²K</b></div>
+    <div class="det">Rsi ${fmt(r.rsi, 2)} + lagen ${fmt(r.Rc, 2)} + Rse ${fmt(r.rse, 2)} = RT ${fmt(r.RT, 2)} m²K/W<br><b>Rc = ${fmt(r.Rc, 2)} m²K/W · U = ${nv(r.U, 3)} W/m²K</b>${rA ? `<br>Na de maatregel: <b>Rc = ${fmt(rA.Rc, 2)} m²K/W · U = ${nv(rA.U, 3)} W/m²K</b>` : ''}</div>${rA ? `<p class="note">Het effect op het warmteverlies en de stookkosten staat bij de verbeteradviezen onder <button class="crumb" data-act="gotab" data-tab="res">Resultaten</button>.</p>` : ''}
     ${notes.map(n => `<p class="note">${n}</p>`).join('')}`;
 }
 const layerRd = li => (li.off ? 'uit' : li.active ? 'R ' + fmt(li.r, 2) : 'telt niet');
 function layersEditor(c) {
-  const r = calcLayers(c);
-  let h = `<div id="lsum-${c.id}" class="sec">${layerSummary(c, r)}</div><div class="layers"><span class="layside">Binnen</span>`;
+  const { r, rA, rows } = layerView(c);
+  let h = `<div id="lsum-${c.id}" class="sec">${layerSummary(c, r, rA)}</div><div class="layers"><span class="layside">Binnen</span>`;
   if (!c.layers.length) h += `<p class="note">Nog geen lagen. Begin met de binnenste laag.</p>`;
   c.layers.forEach((l, i) => {
     const m = matById(l.mid);
-    const li = r.layers[i];
+    const li = rows[i];
     const pre = `lay.${c.id}.${l.id}.`;
-    h += `<div class="layer ${li.active ? '' : 'ign'}${li.off ? ' off' : ''}"><div class="lrow">
+    h += `<div class="layer ${li.active ? '' : 'ign'}${li.off ? ' off' : ''}${l.meas ? ' m-' + l.meas : ''}"><div class="lrow">
       <input type="checkbox" class="lon" id="f-lay-${l.id}-on" data-f="${pre}on" ${l.off ? '' : 'checked'} title="Laag telt mee" aria-label="Laag telt mee">
       <div class="lmove"><button data-act="laymove" data-c="${c.id}" data-l="${l.id}" data-dir="-1" aria-label="Laag naar binnen" ${i === 0 ? 'disabled' : ''}>▲</button><button data-act="laymove" data-c="${c.id}" data-l="${l.id}" data-dir="1" aria-label="Laag naar buiten" ${i === c.layers.length - 1 ? 'disabled' : ''}>▼</button></div>
       <select class="in" id="f-lay-${l.id}-m" data-f="${pre}mid" aria-label="Materiaal">${matOptions(l.mid)}</select>
       ${m && m.type === 'R' ? `<span class="mmwrap">vaste R</span>` : `<span class="mmwrap"><input class="in num" id="f-lay-${l.id}-d" data-f="${pre}d" inputmode="decimal" value="${nv(l.d, 1)}" aria-label="Dikte in mm">mm</span>`}
       <span class="rd" id="rd-${l.id}">${layerRd(li)}</span>
       <button class="xbtn" data-act="laydel" data-c="${c.id}" data-l="${l.id}" aria-label="Laag verwijderen">✕</button></div>`;
+    const ms = `<select class="in" id="f-lay-${l.id}-ms" data-f="${pre}meas" aria-label="Maatregel">${[
+      ['', 'bestaande laag'],
+      ['gone', 'vervalt bij maatregel'],
+      ['new', 'nieuw bij maatregel']
+    ]
+      .map(([v, t]) => `<option value="${v}" ${(l.meas || '') === v ? 'selected' : ''}>${t}</option>`)
+      .join('')}</select>`;
     if (m && m.type === 'spouw')
-      h += `<div class="subrow"><select class="in" id="f-lay-${l.id}-v" data-f="${pre}vent" aria-label="Ventilatie spouw">${[
+      h += `<div class="subrow">${ms}<select class="in" id="f-lay-${l.id}-v" data-f="${pre}vent" aria-label="Ventilatie spouw">${[
         ['niet', 'niet geventileerd'],
         ['zwak', 'zwak geventileerd'],
         ['sterk', 'sterk geventileerd']
@@ -632,10 +647,10 @@ function layersEditor(c) {
         .join('')}</select></div>`;
     else if (m && m.type === 'lambda') {
       if (l.mix)
-        h += `<div class="subrow">waarvan <input class="in num" style="width:56px" id="f-lay-${l.id}-p" data-f="${pre}mixpct" inputmode="decimal" value="${nv(l.mix.pct, 2)}" aria-label="Aandeel in procent"> % <select class="in" id="f-lay-${l.id}-mm" data-f="${pre}mixmid" aria-label="Materiaal stijlen">${matOptions(l.mix.mid)}</select><button class="linkbtn" data-act="delmix" data-c="${c.id}" data-l="${l.id}">weghalen</button></div>${(matById(l.mix.mid) || {}).lambda >= 10 ? `<p class="note">Metal stud: vul het aandeel staal in. Een profiel van 0,6 mm dik op 600 mm hart-op-hart is ongeveer 0,1 %. De uitkomst is een schatting, want NEN-EN-ISO 6946 is niet bedoeld voor metaal dat door de isolatie heen loopt.</p>` : ''}`;
+        h += `<div class="subrow">${ms}</div><div class="subrow">waarvan <input class="in num" style="width:56px" id="f-lay-${l.id}-p" data-f="${pre}mixpct" inputmode="decimal" value="${nv(l.mix.pct, 2)}" aria-label="Aandeel in procent"> % <select class="in" id="f-lay-${l.id}-mm" data-f="${pre}mixmid" aria-label="Materiaal stijlen">${matOptions(l.mix.mid)}</select><button class="linkbtn" data-act="delmix" data-c="${c.id}" data-l="${l.id}">weghalen</button></div>${(matById(l.mix.mid) || {}).lambda >= 10 ? `<p class="note">Metal stud: vul het aandeel staal in. Een profiel van 0,6 mm dik op 600 mm hart-op-hart is ongeveer 0,1 %. De uitkomst is een schatting, want NEN-EN-ISO 6946 is niet bedoeld voor metaal dat door de isolatie heen loopt.</p>` : ''}`;
       else
-        h += `<div class="subrow"><button class="linkbtn" data-act="addmix" data-c="${c.id}" data-l="${l.id}">+ stijlen, regels of metal studs in deze laag</button></div>`;
-    }
+        h += `<div class="subrow">${ms}<button class="linkbtn" data-act="addmix" data-c="${c.id}" data-l="${l.id}">+ stijlen, regels of metal studs</button></div>`;
+    } else h += `<div class="subrow">${ms}</div>`;
     h += `</div>`;
   });
   return (
@@ -647,7 +662,7 @@ function conCard(c, uses) {
   const open = conOpen === c.id;
   const r = c.mode === 'lagen' && c.layers.length ? calcLayers(c) : null;
   const Rc = r ? r.Rc : c.U > 0 ? 1 / c.U - RS[c.kind][0] - rseOf(c) : NaN;
-  let h = `<div class="concard ${open ? 'open' : ''}" id="card-${c.id}"><div class="conhead"><button class="consum" data-act="togglecon" data-c="${c.id}" aria-expanded="${open}"><span class="sw" style="background:${esc(c.color)}"></span><span class="nm">${esc(c.name)}</span><span class="val">Rc ${Number.isFinite(Rc) ? fmt(Rc, 2) : '–'} · U ${nv(c.U, 3)}</span><span aria-hidden="true">${open ? '▴' : '▾'}</span></button><button class="xbtn condup" data-act="dupcon" data-c="${c.id}" title="Kopie maken" aria-label="Kopie maken van ${esc(c.name)}">⧉</button></div>`;
+  let h = `<div class="concard ${open ? 'open' : ''}" id="card-${c.id}"><div class="conhead"><button class="consum" data-act="togglecon" data-c="${c.id}" aria-expanded="${open}"><span class="sw" style="background:${esc(c.color)}"></span><span class="nm">${esc(c.name)}</span><span class="val">Rc ${Number.isFinite(Rc) ? fmt(Rc, 2) : '–'} · U ${nv(c.U, 3)}${measU(c) != null ? ' → ' + nv(measU(c), 2) : ''}</span><span aria-hidden="true">${open ? '▴' : '▾'}</span></button><button class="xbtn condup" data-act="dupcon" data-c="${c.id}" title="Kopie maken" aria-label="Kopie maken van ${esc(c.name)}">⧉</button></div>`;
   if (open) {
     h += `<div class="conbody">
     <div class="row"><input type="color" class="colorin" id="f-con-${c.id}-col" data-f="con.${c.id}.color" value="${esc(c.color)}" aria-label="Kleur"><input class="in grow" id="f-con-${c.id}-n" data-f="con.${c.id}.name" value="${esc(c.name)}" aria-label="Naam constructie"></div>
@@ -658,7 +673,7 @@ function conCard(c, uses) {
       .join('')}</select></label>
     <label class="f" for="f-con-${c.id}-mode">Invoer<select class="in" id="f-con-${c.id}-mode" data-f="con.${c.id}.mode"><option value="lagen" ${c.mode === 'lagen' ? 'selected' : ''}>Opbouw in lagen</option><option value="U" ${c.mode === 'U' ? 'selected' : ''}>U-waarde invullen</option></select></label></div>
     <label class="chk"><input type="checkbox" id="f-con-${c.id}-inner" data-f="con.${c.id}.inner" ${c.inner ? 'checked' : ''}> Aan beide kanten binnen (binnenwand of verdiepingsvloer, Rse = Rsi)</label>
-    ${c.mode === 'U' ? `<div class="fields">${numField('f-con-' + c.id + '-u', 'con.' + c.id + '.U', 'U-waarde', 'W/m²K', c.U, 3)}${numField('f-con-' + c.id + '-rc', 'con.' + c.id + '.Rc', 'Rc', 'm²K/W', Rc, 2)}</div><p class="note">Bijvoorbeeld de U-waarde uit <a href="https://www.ubakus.de/u-wert-rechner/" target="_blank" rel="noopener">ubakus.de</a> of van de leverancier.</p>` : layersEditor(c)}
+    ${c.mode === 'U' ? `<div class="fields">${numField('f-con-' + c.id + '-u', 'con.' + c.id + '.U', 'U-waarde', 'W/m²K', c.U, 3)}${numField('f-con-' + c.id + '-rc', 'con.' + c.id + '.Rc', 'Rc', 'm²K/W', Rc, 2)}${numField('f-con-' + c.id + '-una', 'con.' + c.id + '.Una', 'U na maatregel', 'W/m²K, mag leeg', c.Una, 3)}</div><p class="note">Bij <i>U na maatregel</i> vul je de U-waarde in na bijvoorbeeld vervangen of isoleren${c.kind === 'raam' ? ', zoals HR++ glas in een nieuw kozijn (ongeveer 1,1 tot 1,4) of triple glas (ongeveer 0,7 tot 0,9)' : ''}. De besparing staat dan bij de verbeteradviezen.</p><p class="note">Bijvoorbeeld de U-waarde uit <a href="https://www.ubakus.de/u-wert-rechner/" target="_blank" rel="noopener">ubakus.de</a> of van de leverancier.</p>` : layersEditor(c)}
     <div class="row"><span class="note grow">${uses[c.id] ? `Gebruikt op ${uses[c.id].length} plek${uses[c.id].length > 1 ? 'ken' : ''}` : 'Nog niet gebruikt'}</span><button class="btn small" data-act="dupcon" data-c="${c.id}">Kopie maken</button><button class="btn small danger" data-act="delcon" data-c="${c.id}" ${uses[c.id] ? 'disabled title="Nog in gebruik: kies op de plekken hieronder eerst een andere constructie"' : ''}>Verwijderen</button></div>
     ${
       uses[c.id]

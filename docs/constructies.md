@@ -24,9 +24,9 @@ Bij **Invoer** kies je hoe je de isolatiewaarde opgeeft.
 Een paar dingen om op te letten:
 
 - **Luchtspouw**: kies of de spouw niet, zwak of sterk geventileerd is. Een gewone spouwmuur met open stootvoegen is meestal *zwak geventileerd*. Bij een sterk geventileerde spouw, zoals achter een geventileerde gevelbekleding, tellen de spouw en alles daarbuiten niet mee. Zo schrijft NEN-EN-ISO 6946 het voor.
-- **Stijlen of regels**: zit de isolatie tussen houten stijlen, kies dan bij die laag **+ stijlen, regels of metal studs in deze laag** en vul het aandeel hout in, bijvoorbeeld 10 %. De app rekent dan met het gemiddelde van de boven- en ondergrens.
+- **Stijlen of regels**: zit de isolatie tussen houten stijlen, kies dan bij die laag **+ stijlen, regels of metal studs** en vul het aandeel hout in, bijvoorbeeld 10 %. De app rekent dan met het gemiddelde van de boven- en ondergrens.
 - **Metal stud (gipswanden)**: bouw de wand op als gipskartonplaat, isolatie en gipskartonplaat. Voeg aan de isolatielaag stijlen toe met het materiaal *Staal (metal stud-profiel)* en een aandeel van ongeveer 0,1 %. Dat hoort bij een profiel van 0,6 mm dik op 600 mm hart-op-hart. Het staal geleidt zo goed dat de Rc daardoor ongeveer een kwart lager uitvalt. Neem de uitkomst als schatting: NEN-EN-ISO 6946 is niet bedoeld voor metaal dat door de isolatie heen loopt.
-- **Lagen uitzetten**: met het vinkje voor een laag zet je die laag aan of uit. Een laag die uit staat, telt niet mee, alsof hij er niet is. Zo vergelijk je snel een maatregel: zet bij een spouwmuur de luchtspouw uit en een laag spouwmuurisolatie op dezelfde plek aan, en je ziet direct hoeveel lager de U-waarde en het warmteverlies worden. Vink het terug om de oude situatie te zien.
+- **Lagen uitzetten**: met het vinkje voor een laag zet je die laag aan of uit. Een laag die uit staat, telt niet mee, alsof hij er niet is. Handig om snel iets te proberen; wil je de besparing van een maatregel zien, gebruik dan een eigen maatregel (hieronder).
 - **Materialen**: onderaan het tabblad staat de materialenlijst met indicatieve λ-waarden. Pas ze aan of voeg materialen toe. Neem voor isolatie liefst de λD van het productblad.
 - **Binnenwanden**: vink *Aan beide kanten binnen* aan. Dan geldt aan beide kanten de binnen-overgangsweerstand.
 
@@ -35,6 +35,15 @@ De doorsnede bovenaan de kaart toont het temperatuurverloop door de wand bij de 
 **Kopie maken.** Lijkt een constructie veel op een die je al hebt, bijvoorbeeld dezelfde spouwmuur maar met dikkere isolatie, klik dan op ⧉ rechts naast de naam (of op **Kopie maken** in de opengeklapte kaart). De kopie komt direct onder het origineel, met alle lagen en dezelfde instellingen, en klapt meteen open. Geef hem een nieuwe naam en pas aan wat anders is. Het origineel blijft gekoppeld aan de wanden waar het al op zat.
 
 <img src="img/constructie.png" width="360" alt="Een constructie met opbouw in lagen en temperatuurverloop">
+
+### Eigen maatregel
+
+Wil je weten wat een isolatiemaatregel oplevert, geef die dan op bij de constructie zelf. De app rekent dan met twee U-waarden: **nu** en **na de maatregel**.
+
+- **Bij een opbouw in lagen** kies je onder elke laag of het een *bestaande laag* is, een laag die *vervalt bij maatregel*, of een laag die *nieuw bij maatregel* is. Bij een spouwmuur zet je de luchtspouw op *vervalt bij maatregel* en voeg je een laag spouwvulling toe op *nieuw bij maatregel*. Bij een dak of vloer voeg je de extra isolatie toe als *nieuw bij maatregel*; de bestaande isolatie blijft gewoon staan. Een nieuwe laag heeft een blauwe stippellijn. In de doorsnede is hij alleen als stippellijn te zien, want die toont de situatie nu.
+- **Bij een U-waarde** (zoals bij ramen en deuren) vul je de *U na maatregel* in, bijvoorbeeld 1,1 voor HR++ glas in een nieuw kozijn of 0,7 voor triple glas. Laat je het veld leeg, dan is er geen eigen maatregel.
+
+Onder de berekening staat dan ook de Rc en U na de maatregel, en in de kop van de kaart de U-waarde na de pijl. Het warmteverlies van nu verandert niet. Bij de verbeteradviezen onder **Resultaten** komt de maatregel met de besparing in watt, en hij staat meteen aangevinkt. Daaronder zie je wat de aangevinkte maatregelen per jaar schelen in gas of stroom en in euro's (zie [Rekenmethode](rekenmethode.md#verbeteradviezen)). Vink een maatregel uit om hem niet mee te nemen in de warmtepompkeuze en het jaarverbruik.
 
 ## 2. Constructie koppelen aan een wand
 

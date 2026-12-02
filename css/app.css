@@ -1342,6 +1342,12 @@ label.chk input {
 .layer.off .mmwrap {
   text-decoration: line-through;
 }
+.layer.m-new {
+  border: 1px dashed var(--accent);
+}
+.layer.m-gone {
+  border-style: dashed;
+}
 .lon {
   margin: 0;
   accent-color: var(--accent);

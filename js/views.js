@@ -344,15 +344,15 @@ function liveUpdate() {
   if (tab === 'con' && conOpen) {
     const c = conById(conOpen);
     if (c && c.mode === 'lagen') {
-      const r = calcLayers(c);
+      const { r, rA, rows } = layerView(c);
       const el = $('lsum-' + c.id);
-      if (el) el.innerHTML = layerSummary(c, r);
+      if (el) el.innerHTML = layerSummary(c, r, rA);
       c.layers.forEach((l, i) => {
         const s = $('rd-' + l.id);
-        if (s) s.textContent = layerRd(r.layers[i]);
+        if (s) s.textContent = layerRd(rows[i]);
       });
       const v = document.querySelector(`#card-${c.id} .consum .val`);
-      if (v) v.textContent = `Rc ${fmt(r.Rc, 2)} · U ${nv(c.U, 3)}`;
+      if (v) v.textContent = `Rc ${fmt(r.Rc, 2)} · U ${nv(c.U, 3)}${rA ? ' → ' + nv(measU(c), 2) : ''}`;
     }
   }
   const out = $('calc-out');
@@ -707,6 +707,13 @@ const FIELDS = {
       const n = num(v);
       if (n == null || n <= 0) return false;
       c.U = n;
+    } else if (k === 'Una') {
+      const n = num(v);
+      if (n == null) delete c.Una;
+      else if (n > 0) {
+        if (!c.Una) P.advSel[c.id] = true;
+        c.Una = n;
+      } else return false;
     } else if (k === 'Rc') {
       if (c.mode === 'lagen') return false;
       const n = num(v);
@@ -726,6 +733,11 @@ const FIELDS = {
     if (k === 'on') {
       if (el.checked) delete l.off;
       else l.off = true;
+    } else if (k === 'meas') {
+      if (v === 'new' || v === 'gone') {
+        l.meas = v;
+        P.advSel[c.id] = true; // a measure you enter yourself is meant to be counted
+      } else delete l.meas;
     } else if (k === 'mid' || k === 'vent') l[k] = v;
     else if (k === 'mixmid') {
       if (l.mix) l.mix.mid = v;

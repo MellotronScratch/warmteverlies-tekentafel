@@ -13,14 +13,18 @@ function airR(d, kind) {
   }
   return t[t.length - 1][1];
 }
-function calcLayers(c, p) {
+// a layer counts now unless it is switched off or only added by the measure; after the measure unless it is
+// switched off or removed by the measure (for instance the air cavity that is filled)
+const layerIn = (l, after) => !l.off && l.meas !== (after ? 'gone' : 'new');
+const hasMeas = c => c.mode === 'lagen' && (c.layers || []).some(l => !l.off && l.meas);
+function calcLayers(c, p, after) {
   p = p || P;
   const mat = id => p.materials.find(m => m.id === id);
   const rs = RS[c.kind] || RS.wand;
   const rsi = rs[0];
   let rse = c.inner ? rsi : rs[1];
-  // layers switched off (l.off) are left out entirely, as if they were not there
-  const L = (c.layers || []).filter(l => !l.off);
+  // layers that do not count in this situation are left out entirely, as if they were not there
+  const L = (c.layers || []).filter(l => layerIn(l, after));
   const vi = L.findIndex(l => {
     const m = mat(l.mid);
     return m && m.type === 'spouw' && l.vent !== 'niet';
@@ -101,7 +105,7 @@ function calcLayers(c, p) {
     mode,
     cut,
     layers: (c.layers || []).map(l => {
-      if (l.off) return { r: 0, active: false, off: true };
+      if (!layerIn(l, after)) return { r: 0, active: false, out: true, off: !!l.off };
       const r = rows[L.indexOf(l)];
       return { r: r.req, active: r.active };
     })
@@ -112,6 +116,14 @@ function syncU(c, p) {
     const r = calcLayers(c, p);
     if (Number.isFinite(r.U) && r.U > 0) c.U = Math.round(r.U * 10000) / 10000;
   }
+}
+// U-value after the user's own measure: from the layers marked as measure, or the U entered for after the measure
+function measU(c, p) {
+  if (hasMeas(c)) {
+    const r = calcLayers(c, p, true);
+    return Number.isFinite(r.U) && r.U > 0 ? Math.round(r.U * 10000) / 10000 : null;
+  }
+  return c.mode === 'U' && c.Una > 0 ? c.Una : null;
 }
 const matById = id => P.materials.find(m => m.id === id);
 

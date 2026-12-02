@@ -75,9 +75,9 @@ function boilerLossDay() {
   const S = P.settings;
   return (Math.max(0, +S.dhwLossW || 0) * 24 * Math.max(0, S.dhwTemp - 20)) / BOILER_LABEL_DT / 1000;
 }
-function annualCalc(c, hp) {
+function annualCalc(c, hp, save) {
   const S = P.settings,
-    L = lossLine(c, adviceSaving(c)),
+    L = lossLine(c, save === undefined ? adviceSaving(c) : save),
     gain = L.at(S.stook),
     ts = supplyFn(),
     cf = copFactor(hp),
@@ -158,6 +158,32 @@ function annualCalc(c, hp) {
   R.costHp = R.el * priceEl();
   R.costGas = R.gas * priceGas() + S.gasFix;
   return R;
+}
+
+// what the chosen measures save per year: the annual use without and with them, with gas and with the heat pump
+function savingCalc(c, save) {
+  if (!(save > 0) || c.total <= 0 || !climOk()) return null;
+  const hp = curHp(c),
+    R0 = annualCalc(c, hp, 0),
+    R1 = annualCalc(c, hp, save);
+  return {
+    hp,
+    heat: R0.heat - R1.heat,
+    gas: R0.gasHeat - R1.gasHeat,
+    eurGas: (R0.gasHeat - R1.gasHeat) * priceGas(),
+    el: hp ? R0.elHeat - R1.elHeat : 0,
+    eurEl: hp ? (R0.elHeat - R1.elHeat) * priceEl() : 0
+  };
+}
+function savingHtml(c, save, rep) {
+  const D = savingCalc(c, save);
+  if (!D || D.heat <= 0) return '';
+  const eur = v => '€ ' + fmt(v, 0);
+  return `<div class="tablewrap"><table class="calc"><thead><tr><th>Besparing per jaar</th><th></th><th></th></tr></thead><tbody>
+    <tr><td>Warmtevraag<small>voor verwarming, gemiddeld jaar</small></td><td>${fmt(D.heat, 0)} kWh</td><td></td></tr>
+    <tr><td>Met een cv-ketel<small>gas × € ${fmt(priceGas(), 3)}</small></td><td>${fmt(D.gas, 0)} m³</td><td>${eur(D.eurGas)}</td></tr>
+    ${D.hp ? `<tr><td>Met de warmtepomp<small>${esc(D.hp.merk)} ${esc(D.hp.model)}, stroom × € ${fmt(priceEl(), 3)}</small></td><td>${fmt(D.el, 0)} kWh</td><td>${eur(D.eurEl)}</td></tr>` : ''}
+    </tbody></table></div><p class="note">Het verschil in jaarverbruik zonder en met de aangevinkte maatregelen, zonder warm tapwater.${D.hp ? '' : rep ? '' : ' Kies onder <button class="crumb" data-act="gotab" data-tab="wp">Warmtepomp</button> een warmtepomp om ook de besparing op stroom te zien.'}</p>`;
 }
 
 // choice of the gas network operator (data/netbeheer.json); fills in the fixed costs of the gas connection
