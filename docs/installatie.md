@@ -74,7 +74,7 @@ Het **indexcircuit** is de route naar het element met het grootste totale drukve
 - leidingstukken die te klein zijn (boven 0,8 m/s), en zichtbare leidingstukken met stromingsgeluid (0,5 tot 0,8 m/s);
 - elementen die niet zijn aangesloten, en lussen in het net.
 
-Met **Schema van het leidingnet** (onder Installatie of bij de warmtepomp) zie je het hele circuit als schema: van de warmtepomp naar alle aangesloten elementen. Rechte stukken zonder aftakking zijn samengevoegd. Per stuk zie je de maat, de lengte, het debiet, de snelheid en waar een stijgleiding naar een andere verdieping gaat. Per element zie je het vermogen, het debiet, het drukverlies en het inregeladvies. Het indexcircuit is oranje. Een leiding die nergens heen gaat, staat er als *loos eind* in. Klik op een element om het te openen, of druk het schema af.
+Met **Schema van het leidingnet** (onder Installatie of bij de warmtepomp) zie je het hele circuit als schema: van de warmtepomp naar alle aangesloten elementen. Rechte stukken zonder aftakking zijn samengevoegd. Per stuk zie je de maat (wisselt de maat of het materiaal onderweg, dan staan ze na elkaar, zoals *Staal 22 + Staal 15*), de lengte, het debiet, de snelheid en waar een stijgleiding naar een andere verdieping gaat. Per element zie je het vermogen, het debiet, het drukverlies en het inregeladvies. Het indexcircuit is oranje. Een leiding die nergens heen gaat, staat er als *loos eind* in. Klik op een element om het te openen, of druk het schema af.
 
 <img src="img/schema.png" width="800" alt="Het schema van het leidingnet met het indexcircuit in oranje">
 

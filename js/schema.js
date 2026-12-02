@@ -56,7 +56,14 @@ function schemaSvg(N) {
   };
   place(T, 0);
   const fname = id => (P.floors.find(f => f.id === id) || {}).name || '';
-  const label = sg => `${sg.pipes.map(pipeShort).join(' + ') || 'leiding'} · ${fmt(sg.L, 1)} m`,
+  // pipes one after the other with the same material and size are named once: Staal 22 + Staal 15
+  const label = sg =>
+      `${
+        sg.pipes
+          .map(pipeShort)
+          .filter((t, i, a) => i === 0 || t !== a[i - 1])
+          .join(' + ') || 'leiding'
+      } · ${fmt(sg.L, 1)} m`,
     sub = sg =>
       `${fmtW(sg.lh)} l/h · ${fmt(sg.v, 2)} m/s${segState(sg) !== 'ok' ? ' ⚠' : ''}${sg.floors.length ? ' · ↕ ' + sg.floors.map(fname).join(', ') : ''}`;
   const colW = [],
