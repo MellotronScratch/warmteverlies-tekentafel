@@ -726,13 +726,18 @@ function conUses() {
     // that runs up to the roof, the stored ceiling construction plays no part
     const L = calcRoom(r).lines,
       inCalc = (g, cid) => L.some(l => l.group === g && l.cid === cid);
+    // an open connection has no wall and no windows or doors, as in calcRoom; a room that spans floors (stairwell,
+    // vide) still has its wall where the floor beside it is closed, but the openings in it do not count
+    const vide = spans(r);
     r.walls.forEach((w, i) =>
       w.segs.forEach((sg, j) => {
+        if (sg.adj === 'open' && !vide) return;
         const nm = 'Wand ' + (i + 1) + (w.segs.length > 1 ? LET[j] || j : '');
         add(sg.cid, { room: r, fl, label: nm, act: 'selseg', w: i, s: j });
-        sg.openings.forEach(o =>
-          add(o.cid, { room: r, fl, label: nm + ' · ' + (o.name || 'opening'), act: 'selseg', w: i, s: j })
-        );
+        if (sg.adj !== 'open')
+          sg.openings.forEach(o =>
+            add(o.cid, { room: r, fl, label: nm + ' · ' + (o.name || 'opening'), act: 'selseg', w: i, s: j })
+          );
       })
     );
     if (inCalc('floor', r.floor.cid)) add(r.floor.cid, { room: r, fl, label: 'Vloer', act: 'selroom' });
