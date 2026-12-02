@@ -818,6 +818,34 @@ function infTotal() {
   const Ag = P.rooms.filter(r => r.heated !== false).reduce((a, r) => a + Math.abs(polyArea(r.pts)), 0);
   return { Ag, q: 0.46 * S.qv10 * Ag * S.fInf * 3.6 };
 } // m³/h
+// infiltration and an unbalanced fan overlap: an extract fan draws part of its air through the same leaks. Combined
+// with the superposition rule from ASHRAE Fundamentals, Q = Qbalanced + √(Qunbalanced² + Qinfiltration²); the
+// infiltration of each room is scaled by the share that is left on top of the fans. With balanced ventilation (D)
+// the factor is 1.
+let _infKey = '',
+  _inf = null;
+function infOverlap() {
+  const S = P.settings,
+    H = P.rooms.filter(r => r.heated !== false);
+  const key = JSON.stringify([
+    S.ventSys,
+    S.infMode,
+    S.qv10,
+    S.fInf,
+    S.nInf,
+    H.map(r => [r.sup, r.ext, r.pts, r.height, r.spanTo])
+  ]);
+  if (key === _infKey) return _inf;
+  const sup = H.reduce((a, r) => a + r.sup, 0),
+    ext = H.reduce((a, r) => a + r.ext, 0),
+    // with natural supply (A, C) all extract air is unbalanced; with D the difference between supply and extract
+    un = S.ventSys === 'D' ? Math.abs(sup - ext) : ext,
+    inf = S.infMode === 'qv10' ? infTotal().q : H.reduce((a, r) => a + (S.nInf || 0) * roomVolume(r), 0),
+    extra = un > 0 && inf > 0 ? Math.sqrt(un * un + inf * inf) - un : inf;
+  _infKey = key;
+  _inf = { un, inf, extra, f: inf > 0 ? extra / inf : 1 };
+  return _inf;
+}
 function calcRoom(room) {
   const S = P.settings,
     ti = room.temp;
@@ -864,6 +892,7 @@ function calcRoom(room) {
     const envAll = P.rooms.reduce((a, r) => a + (r === room ? env : r.heated === false ? 0 : envOf(transLines(r))), 0);
     qi = envAll > 0 ? (tot.q * env) / envAll : tot.Ag > 0 ? (tot.q * Af) / tot.Ag : 0;
   } else qi = (S.nInf || 0) * V;
+  qi *= infOverlap().f;
   const inf = RHOC * qi * (ti - S.te),
     vent = phiS + phiO;
   return { lines, trans, vent, inf, total: trans + vent + inf, Af, V, missing, env, qi, ts, qo, phiS, phiO, tin, air };

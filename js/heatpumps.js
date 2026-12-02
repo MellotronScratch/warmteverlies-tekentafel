@@ -155,17 +155,33 @@ function computeAdvice(c) {
 function adviceSaving(c, list) {
   return (list || computeAdvice(c)).filter(a => P.advSel[a.con.id]).reduce((s, a) => s + a.dW, 0);
 }
-function lossLine(c, save) {
+// year: for the annual use. The loss to a neighbouring house does not depend on the outdoor temperature; together with
+// the heat of people, appliances and sun it is part of what the heating limit (stookgrens) already covers, so it is
+// left out of the slope of the line. The line still ends at the full design loss at θe.
+function lossLine(c, save, year) {
   const S = P.settings,
-    tot = c.total - (save || 0);
+    tot = c.total - (save || 0),
+    fix = year ? neighbourLoss(c) : 0;
   const w = c.per.reduce((a, x) => a + Math.max(0, x.c.total), 0);
   const tref = w > 0 ? c.per.reduce((a, x) => a + Math.max(0, x.c.total) * x.room.temp, 0) / w : 20;
   return {
     tref,
     te: S.te,
-    at: t => (tot <= 0 || tref <= S.te ? 0 : Math.max(0, (tot * (tref - t)) / (tref - S.te)) / 1000)
+    fix,
+    at: t =>
+      tot <= 0 || tref <= S.te ? 0 : Math.max(0, ((tot - fix) * (tref - t)) / (tref - S.te) + Math.min(fix, tot)) / 1000
   };
 }
+// design loss to neighbouring houses (W), of the heated rooms
+const neighbourLoss = c =>
+  Math.max(
+    0,
+    c.per.reduce(
+      (a, x) =>
+        a + (x.c.unheated ? 0 : (x.c.lines || []).filter(l => l.type === 'buurwoning').reduce((b, l) => b + l.phi, 0)),
+      0
+    )
+  );
 const fmtT = t => (t > 0 ? '+' : t < 0 ? '−' : '') + nv(Math.abs(t), 0) + ' °C';
 // while the heat pump heats the hot water tank it does not heat the house: the rest of the day it has to make up for it
 // hot water per day (kWh heat): the use per occupant plus the standby loss of the tank

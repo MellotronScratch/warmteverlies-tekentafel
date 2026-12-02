@@ -77,7 +77,7 @@ function boilerLossDay() {
 }
 function annualCalc(c, hp, save) {
   const S = P.settings,
-    L = lossLine(c, save === undefined ? adviceSaving(c) : save),
+    L = lossLine(c, save === undefined ? adviceSaving(c) : save, true),
     gain = L.at(S.stook),
     ts = supplyFn(),
     cf = copFactor(hp),
@@ -95,7 +95,8 @@ function annualCalc(c, hp, save) {
     groups: [],
     cf,
     stook: S.stook,
-    gain
+    gain,
+    fix: L.fix
   };
   const edges = [-Infinity, -5, 0, 5, 10, Infinity];
   const G = edges.slice(1).map((hi, i) => ({ lo: edges[i], hi, hours: 0, heat: 0, el: 0 }));
@@ -239,6 +240,7 @@ function annualHtml(c, rep) {
   if (!rep) h += climateFields(); // the report names the station in the first line
   h += `<div class="fields">${numField('f-s-stook', 'set.stook', 'Stookgrens', '°C buiten', S.stook, 1)}</div>
     <p class="note">De stookgrens is de buitentemperatuur waarboven je huis geen verwarming meer nodig heeft door warmte van mensen, apparaten en zon: in een goed geïsoleerd huis lager (13–15 °C), in een oud huis hoger (16–18 °C). Wat dit verbruik kost, staat onder <button class="crumb" data-act="gotab" data-tab="kost">Kosten</button>.</p>
+    ${R.fix > 0.5 ? `<p class="note">Het verlies naar de buurwoning (${fmtW(R.fix)} W bij de ontwerptemperatuur) hangt niet af van het weer buiten. Het telt mee voor het vermogen van de warmtepomp, maar niet in de warmtevraag per buitentemperatuur: samen met de warmte van mensen, apparaten en zon zit het al in de stookgrens.</p>` : ''}
     <p class="note">De COP volgt uit het verschil tussen de aanvoertemperatuur van de stooklijn hierboven en de buitenlucht${R.cf.own ? `, geschaald naar de opgegeven COP-waarden van deze warmtepomp (factor ${fmt(R.cf.f, 2)})` : ', met een gemiddelde lijn voor lucht/water-warmtepompen. Staan er COP-waarden van de fabrikant bij de warmtepomp in de lijst, dan rekent de app daarmee'}. Een lagere stooklijn geeft een hogere COP.</p></div>`;
   return h;
 }

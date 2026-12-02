@@ -22,6 +22,8 @@ Gaat lucht uit één ruimte naar meer dan één andere ruimte, vul dan de vaste 
 
 Onder **Ventilatie → Infiltratie** reken je de luchtlekkage van de woning uit met de **qv10**: de lekkage bij 10 Pa drukverschil, in dm³/s per m² vloeroppervlak. De app rekent met 0,46 × qv10 × vloeroppervlak × correctiefactor, en verdeelt dat over de ruimtes naar hun oppervlak aan de buitenschil. Ken je de qv10 van je huis niet, gebruik dan de richtwaarden bij het veld. Wil je het zeker weten, laat dan een blowerdoortest doen: die meet de echte qv10.
 
+**Infiltratie en afzuiging overlappen.** Een afzuigventilator (systeem C) zuigt een deel van zijn lucht door dezelfde kieren naar binnen als de infiltratie. Daarom tellen afzuiging en infiltratie niet zomaar op. De app combineert ze met de superpositieregel uit ASHRAE Fundamentals: buitenlucht = √(afzuiging² + infiltratie²). Alleen het deel van de infiltratie dat er nog bovenop komt, telt mee; onder het veld staat hoeveel dat is. Bijvoorbeeld 100 m³/h afzuiging en 257 m³/h infiltratie geeft √(100² + 257²) = 276 m³/h buitenlucht, dus 176 m³/h infiltratie bovenop de afzuiging in plaats van 257. Bij balansventilatie (D) tellen ze gewoon op; alleen een verschil tussen inblaas en afzuiging overlapt dan met de infiltratie.
+
 <img src="img/infiltratie.png" width="360" alt="Het onderdeel Infiltratie onder Ventilatie">
 
 ---

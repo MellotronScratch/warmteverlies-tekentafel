@@ -8,7 +8,7 @@ Vereenvoudigde methode op basis van NEN-EN 12831 / ISSO 51:
 
 - transmissie: A × (U + ΔU) × Δθ
 - ventilatie: 0,335 × q × (θi − θtoevoer)
-- infiltratie: 0,335 × qi × (θi − θe)
+- infiltratie: 0,335 × qi × (θi − θe). Bij afzuiging zonder mechanische toevoer (systeem A en C), of een onbalans bij D, telt alleen het deel van qi dat bovenop de afzuiging komt: √(q_onbalans² + qi²) − q_onbalans (superpositie volgens ASHRAE Fundamentals)
 
 Grond rekent met een vaste vervangende temperatuur. Opwarmtoeslag en de exacte correctiefactoren uit ISSO 51 zitten er niet in. **Controleer de uitkomst voordat je erop dimensioneert.**
 

@@ -117,6 +117,13 @@ function balanceHtml() {
     h += `<p class="note">Je hebt ${fmtW(b.auto)} m³/h minder toevoer ingevuld dan er wordt afgezogen. Bij natuurlijke toevoer komt alle afgezogen lucht van buiten, door welk rooster of welke kier ook. De app rekent dat verschil daarom als buitenlucht, ${autoVia() === 'rooster' ? 'verdeeld over de ramen met een ventilatierooster, naar de breedte van het raam' : 'verdeeld naar vloeroppervlak over de verwarmde ruimtes zonder afzuiging'}. Het totale warmteverlies klopt zo altijd. ${autoVia() === 'rooster' ? 'Vul je bij een ruimte zelf de toevoer in, dan krijgt die ruimte niets extra.' : 'Vink bij de ramen aan waar een ventilatierooster zit (klik in de tekening op de wand), of vul de toevoer per ruimte in; dat maakt de verdeling over de ruimtes nauwkeuriger.'}</p>`;
   return h;
 }
+// how much of the infiltration is left on top of the extract fans
+function infOverlapHtml() {
+  const o = infOverlap();
+  if (!(o.un > 0.5) || !(o.inf > 0.5) || o.f > 0.999) return '';
+  return `<div class="det">Met ${fmtW(o.un)} m³/h ${P.settings.ventSys === 'D' ? 'onbalans in de ventilatie' : 'afzuiging'}: √(${fmtW(o.un)}² + ${fmtW(o.inf)}²) − ${fmtW(o.un)} = ${fmtW(o.extra)} m³/h infiltratie erbovenop (${fmt(o.f * 100, 0)}%)</div>
+    <p class="note">Een afzuigventilator zuigt een deel van zijn lucht door dezelfde kieren naar binnen als de infiltratie. Afzuiging en infiltratie tellen daarom niet zomaar op: de app combineert ze met de superpositieregel uit ASHRAE Fundamentals en rekent alleen het deel van de infiltratie dat er nog bovenop komt. Bij balansventilatie (D) tellen ze wel gewoon op.</p>`;
+}
 function ventSettingsHtml() {
   const S = P.settings,
     it = infTotal();
@@ -135,7 +142,7 @@ function ventSettingsHtml() {
     <div class="det">qi = 0,46 × ${nv(S.qv10, 2)} × ${fmt(it.Ag, 1)} m² × ${nv(S.fInf, 2)} = ${fmt(it.q / 3.6, 1)} dm³/s (${fmtW(it.q)} m³/h)</div>
     <p class="note">qv10 is de lekkage bij 10 Pa drukverschil, per m² vloeroppervlak. Bij gewone omstandigheden is het drukverschil kleiner; daarom rekent de norm met 0,46 × qv10 en correctiefactoren voor wind, gebouwtype en ventilatiesysteem. Die factoren staan in ISSO 51 en zijn niet openbaar; met 1 zit je aan de veilige kant. De infiltratie wordt over de ruimtes verdeeld naar hun oppervlak aan de buitenschil. Richtwaarden qv10: nieuwbouw na 2010 ca. 0,4–1,0, woning 1990–2010 ca. 1,0–1,5, ouder dan 1970 ca. 2–4. Wil je het zeker weten, laat dan een blowerdoortest doen: die meet de echte qv10 van je huis.</p>`
         : `<div class="fields">${numField('f-s-n', 'set.nInf', 'Infiltratie n', '1/h', S.nInf, 2)}</div>`
-    }</div>`;
+    }${infOverlapHtml()}</div>`;
 }
 // <option>s of all rooms (per floor) as a destination for air from room
 // rooms that take part in the ventilation: the heated ones, plus an unheated room (crawl space, basement, storage)
