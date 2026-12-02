@@ -208,7 +208,7 @@ function reportHtml() {
           const m = P.materials.find(x => x.id === l.mid),
             mm = l.mix ? P.materials.find(x => x.id === l.mix.mid) : null,
             row = r.layers[i];
-          h += `<tr${row && !row.active ? ' class="off"' : ''}><td>${esc(m ? m.name : '?')}${mm && l.mix.pct > 0 ? `<small>met ${nv(l.mix.pct, 0)}% ${esc(mm.name)}</small>` : ''}${row && !row.active ? '<small>telt niet mee (buiten geventileerde spouw)</small>' : ''}</td><td>${nv(l.d, 0)}</td><td>${m && m.type === 'lambda' ? nv(m.lambda, 3) : '–'}</td><td>${row ? fmt(row.r, 2) : '–'}</td></tr>`;
+          h += `<tr${row && !row.active ? ' class="off"' : ''}><td>${esc(m ? m.name : '?')}${mm && l.mix.pct > 0 ? `<small>met ${nv(l.mix.pct, 0)}% ${esc(mm.name)}</small>` : ''}${row && row.off ? '<small>uitgezet, telt niet mee</small>' : row && !row.active ? '<small>telt niet mee (buiten geventileerde spouw)</small>' : ''}</td><td>${nv(l.d, 0)}</td><td>${m && m.type === 'lambda' ? nv(m.lambda, 3) : '–'}</td><td>${row ? fmt(row.r, 2) : '–'}</td></tr>`;
         });
         h += `<tr><td>Rse</td><td></td><td></td><td>${fmt(r.rse, 2)}</td></tr></tbody></table>`;
       }

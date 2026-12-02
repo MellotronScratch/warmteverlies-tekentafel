@@ -19,7 +19,8 @@ function calcLayers(c, p) {
   const rs = RS[c.kind] || RS.wand;
   const rsi = rs[0];
   let rse = c.inner ? rsi : rs[1];
-  const L = c.layers || [];
+  // layers switched off (l.off) are left out entirely, as if they were not there
+  const L = (c.layers || []).filter(l => !l.off);
   const vi = L.findIndex(l => {
     const m = mat(l.mid);
     return m && m.type === 'spouw' && l.vent !== 'niet';
@@ -99,7 +100,11 @@ function calcLayers(c, p) {
     mixed: M.length > 0,
     mode,
     cut,
-    layers: rows.map(r => ({ r: r.req, active: r.active }))
+    layers: (c.layers || []).map(l => {
+      if (l.off) return { r: 0, active: false, off: true };
+      const r = rows[L.indexOf(l)];
+      return { r: r.req, active: r.active };
+    })
   };
 }
 function syncU(c, p) {

@@ -349,7 +349,7 @@ function liveUpdate() {
       if (el) el.innerHTML = layerSummary(c, r);
       c.layers.forEach((l, i) => {
         const s = $('rd-' + l.id);
-        if (s) s.textContent = r.layers[i].active ? 'R ' + fmt(r.layers[i].r, 2) : 'telt niet';
+        if (s) s.textContent = layerRd(r.layers[i]);
       });
       const v = document.querySelector(`#card-${c.id} .consum .val`);
       if (v) v.textContent = `Rc ${fmt(r.Rc, 2)} · U ${nv(c.U, 3)}`;
@@ -718,12 +718,15 @@ const FIELDS = {
 
     return false;
   },
-  lay({ parts, v }) {
+  lay({ parts, v, el }) {
     const c = conById(parts[1]);
     const l = c && c.layers.find(x => x.id === parts[2]);
     if (!l) return false;
     const k = parts[3];
-    if (k === 'mid' || k === 'vent') l[k] = v;
+    if (k === 'on') {
+      if (el.checked) delete l.off;
+      else l.off = true;
+    } else if (k === 'mid' || k === 'vent') l[k] = v;
     else if (k === 'mixmid') {
       if (l.mix) l.mix.mid = v;
     } else {

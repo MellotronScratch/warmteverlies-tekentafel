@@ -1338,9 +1338,17 @@ label.chk input {
 .layer.ign {
   opacity: 0.55;
 }
+.layer.off .lrow .in,
+.layer.off .mmwrap {
+  text-decoration: line-through;
+}
+.lon {
+  margin: 0;
+  accent-color: var(--accent);
+}
 .lrow {
   display: grid;
-  grid-template-columns: auto minmax(0, 1fr) 78px 58px auto;
+  grid-template-columns: auto auto minmax(0, 1fr) 78px 58px auto;
   gap: 5px;
   align-items: center;
 }

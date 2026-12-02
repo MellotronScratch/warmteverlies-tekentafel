@@ -521,7 +521,8 @@ function normalizeProject(p) {
           mid: l.mid || '',
           d: +l.d || 0,
           vent: ['niet', 'zwak', 'sterk'].includes(l.vent) ? l.vent : 'niet',
-          mix: l.mix && l.mix.mid ? { mid: l.mix.mid, pct: +l.mix.pct || 0 } : null
+          mix: l.mix && l.mix.mid ? { mid: l.mix.mid, pct: +l.mix.pct || 0 } : null,
+          ...(l.off ? { off: true } : {})
         }))
       : [];
     syncU(c, p);

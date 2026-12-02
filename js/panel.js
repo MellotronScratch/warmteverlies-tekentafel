@@ -553,7 +553,7 @@ function xsecSvg(c, r) {
   L.forEach((l, i) => {
     const m = matById(l.mid);
     const w = ws[i];
-    const op = r.layers[i].active ? 1 : 0.35;
+    const op = r.layers[i].off ? 0.12 : r.layers[i].active ? 1 : 0.35;
     if (m && m.type === 'spouw')
       out += `<rect x="${x}" y="${top}" width="${w}" height="${hh}" fill="none" stroke="var(--muted)" stroke-dasharray="2 2" opacity="${op}"/>`;
     else
@@ -578,7 +578,7 @@ function xsecSvg(c, r) {
   ];
   L.forEach((l, i) => {
     if (r.layers[i].active) cur -= q * r.layers[i].r;
-    else cur = te;
+    else if (!r.layers[i].off) cur = te;
     pts.push([xs[i + 1], cur]);
   });
   pts.push([W - 6, te]);
@@ -606,6 +606,7 @@ function layerSummary(c, r) {
     <div class="det">Rsi ${fmt(r.rsi, 2)} + lagen ${fmt(r.Rc, 2)} + Rse ${fmt(r.rse, 2)} = RT ${fmt(r.RT, 2)} m²K/W<br><b>Rc = ${fmt(r.Rc, 2)} m²K/W · U = ${nv(r.U, 3)} W/m²K</b></div>
     ${notes.map(n => `<p class="note">${n}</p>`).join('')}`;
 }
+const layerRd = li => (li.off ? 'uit' : li.active ? 'R ' + fmt(li.r, 2) : 'telt niet');
 function layersEditor(c) {
   const r = calcLayers(c);
   let h = `<div id="lsum-${c.id}" class="sec">${layerSummary(c, r)}</div><div class="layers"><span class="layside">Binnen</span>`;
@@ -614,11 +615,12 @@ function layersEditor(c) {
     const m = matById(l.mid);
     const li = r.layers[i];
     const pre = `lay.${c.id}.${l.id}.`;
-    h += `<div class="layer ${li.active ? '' : 'ign'}"><div class="lrow">
+    h += `<div class="layer ${li.active ? '' : 'ign'}${li.off ? ' off' : ''}"><div class="lrow">
+      <input type="checkbox" class="lon" id="f-lay-${l.id}-on" data-f="${pre}on" ${l.off ? '' : 'checked'} title="Laag telt mee" aria-label="Laag telt mee">
       <div class="lmove"><button data-act="laymove" data-c="${c.id}" data-l="${l.id}" data-dir="-1" aria-label="Laag naar binnen" ${i === 0 ? 'disabled' : ''}>▲</button><button data-act="laymove" data-c="${c.id}" data-l="${l.id}" data-dir="1" aria-label="Laag naar buiten" ${i === c.layers.length - 1 ? 'disabled' : ''}>▼</button></div>
       <select class="in" id="f-lay-${l.id}-m" data-f="${pre}mid" aria-label="Materiaal">${matOptions(l.mid)}</select>
       ${m && m.type === 'R' ? `<span class="mmwrap">vaste R</span>` : `<span class="mmwrap"><input class="in num" id="f-lay-${l.id}-d" data-f="${pre}d" inputmode="decimal" value="${nv(l.d, 1)}" aria-label="Dikte in mm">mm</span>`}
-      <span class="rd" id="rd-${l.id}">${li.active ? 'R ' + fmt(li.r, 2) : 'telt niet'}</span>
+      <span class="rd" id="rd-${l.id}">${layerRd(li)}</span>
       <button class="xbtn" data-act="laydel" data-c="${c.id}" data-l="${l.id}" aria-label="Laag verwijderen">✕</button></div>`;
     if (m && m.type === 'spouw')
       h += `<div class="subrow"><select class="in" id="f-lay-${l.id}-v" data-f="${pre}vent" aria-label="Ventilatie spouw">${[

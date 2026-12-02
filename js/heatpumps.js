@@ -105,7 +105,7 @@ function rerenderHp() {
 function adviceLabel(con, rule) {
   if (con.kind !== 'wand' || !(con.layers || []).length) return rule.label;
   const mat = id => (P.materials || []).find(m => m.id === id);
-  return con.layers.some(l => (mat(l.mid) || {}).type === 'spouw' && l.vent !== 'sterk')
+  return con.layers.some(l => !l.off && (mat(l.mid) || {}).type === 'spouw' && l.vent !== 'sterk')
     ? 'Spouw vullen (spouwmuurisolatie)'
     : 'Gevel isoleren aan de buiten- of binnenkant';
 }
