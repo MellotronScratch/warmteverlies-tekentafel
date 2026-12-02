@@ -727,6 +727,14 @@ const FIELDS = {
       const n = num(v);
       if (n == null || n <= 0) return false;
       c.U = n;
+    } else if (k === 'preset') {
+      const [g, i] = String(v).split('.'),
+        x = (OPENING_U[g] || [])[+i];
+      if (!x || c.mode !== 'U') return false;
+      c.U = +x.U;
+      // a new construction, or one still named after a typical value, takes the name of the choice
+      if (/^Nieuwe /.test(c.name) || [...OPENING_U.deuren, ...OPENING_U.ramen].some(y => y.naam === c.name))
+        c.name = x.naam;
     } else if (k === 'Una') {
       const n = num(v);
       if (n == null) delete c.Una;

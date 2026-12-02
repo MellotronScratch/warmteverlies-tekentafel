@@ -12,6 +12,14 @@ Bij **Invoer** kies je hoe je de isolatiewaarde opgeeft.
 
 **U-waarde invullen.** Ken je de U-waarde of Rc al, uit een bouwtekening, energielabel, productblad of [ubakus.de](https://www.ubakus.de/u-wert-rechner/), vul hem dan direct in. U en Rc rekenen automatisch in elkaar om. Voor ramen en deuren is dit de gebruikelijke manier. Neem de Uw van het hele raam (glas met kozijn) van de leverancier. Het voorbeeldproject rekent voor HR++ glas in een houten kozijn met U = 1,8.
 
+**Richtwaarde voor ramen en deuren.** Weet je de U-waarde niet, kies dan bij **Richtwaarde** een soort raam of deur, bijvoorbeeld *Houten paneeldeur, ongeïsoleerd* of *HR++ glas in nieuw kozijn*. De app vult de U-waarde in en geeft een nieuwe constructie de naam van die keuze. Het zijn richtwaarden voor het hele raam of de hele deur, met kozijn. Heb je de Uw of Ud van de leverancier, vul die dan in.
+
+Een paar dingen over deuren:
+
+- Of een deur **geïsoleerd** is, hangt af van wat er binnenin zit, niet van het materiaal aan de buitenkant. Een geïsoleerde deur heeft een isolerende kern, bijvoorbeeld hardschuim; die kan van hout, kunststof of staal zijn. Een kunststof deur zonder isolerende kern is niet beter dan een houten.
+- Een **ongeïsoleerde houten deur** zit ongeveer tussen U 2,4 (massief, dik deurblad) en 3,4 (dunne panelen). Glas in de deur maakt het met enkel glas slechter en met HR++ glas beter.
+- Hoe goed een deur **afsluit** (kaderprofielen, kieren, tochtstrips) zit niet in de U-waarde. Dat is luchtdichtheid: tocht door kieren rekent de app mee met de infiltratie onder **Ventilatie** (zie [Ventilatie](ventilatie.md#infiltratie)). Een deur die mooi afsluit maar geen isolerende kern heeft, is dus wel tochtdicht, maar niet geïsoleerd.
+
 **Opbouw in lagen.** Weet je waar de muur uit bestaat, bouw hem dan op uit lagen, **van binnen naar buiten**. Voeg per laag een materiaal en de dikte in mm toe. De app rekent per laag R = d / λ uit en telt alles op tot de Rc en de U-waarde. Een spouwmuur ziet er bijvoorbeeld zo uit:
 
 | Laag | Materiaal | Dikte |

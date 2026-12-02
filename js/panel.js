@@ -659,6 +659,17 @@ function layersEditor(c) {
     `<span class="layside">Buiten</span></div><div class="row"><button class="btn small" data-act="addlayer" data-c="${c.id}">+ Laag</button></div>`
   );
 }
+// typical U-values of windows and doors (data/ramen-en-deuren.json): choosing one fills in the U-value
+function openingPresetHtml(c) {
+  const grp = (k, lab) =>
+    OPENING_U[k].length
+      ? `<optgroup label="${lab}">${OPENING_U[k].map((x, i) => `<option value="${k}.${i}">${esc(x.naam)} · U ${nv(+x.U, 2)}</option>`).join('')}</optgroup>`
+      : '';
+  const opts = grp('deuren', 'Deuren') + grp('ramen', 'Ramen');
+  if (!opts) return '';
+  const cur = [...OPENING_U.deuren, ...OPENING_U.ramen].find(x => x.naam === c.name && +x.U === c.U);
+  return `<label class="f" for="f-con-${c.id}-pre">Richtwaarde <span class="u">vult de U-waarde in</span><select class="in" id="f-con-${c.id}-pre" data-f="con.${c.id}.preset"><option value="">Kies een soort raam of deur…</option>${opts}</select></label>${cur && cur.uitleg ? `<p class="note">${esc(cur.uitleg)}</p>` : ''}`;
+}
 function conCard(c, uses) {
   const open = conOpen === c.id;
   const r = c.mode === 'lagen' && c.layers.length ? calcLayers(c) : null;
@@ -674,7 +685,7 @@ function conCard(c, uses) {
       .join('')}</select></label>
     <label class="f" for="f-con-${c.id}-mode">Invoer<select class="in" id="f-con-${c.id}-mode" data-f="con.${c.id}.mode"><option value="lagen" ${c.mode === 'lagen' ? 'selected' : ''}>Opbouw in lagen</option><option value="U" ${c.mode === 'U' ? 'selected' : ''}>U-waarde invullen</option></select></label></div>
     <label class="chk"><input type="checkbox" id="f-con-${c.id}-inner" data-f="con.${c.id}.inner" ${c.inner ? 'checked' : ''}> Aan beide kanten binnen (binnenwand of verdiepingsvloer, Rse = Rsi)</label>
-    ${c.mode === 'U' ? `<div class="fields">${numField('f-con-' + c.id + '-u', 'con.' + c.id + '.U', 'U-waarde', 'W/m²K', c.U, 3)}${numField('f-con-' + c.id + '-rc', 'con.' + c.id + '.Rc', 'Rc', 'm²K/W', Rc, 2)}${numField('f-con-' + c.id + '-una', 'con.' + c.id + '.Una', 'U na maatregel', 'W/m²K, mag leeg', c.Una, 3)}</div><p class="note">Bij <i>U na maatregel</i> vul je de U-waarde in na bijvoorbeeld vervangen of isoleren${c.kind === 'raam' ? ', zoals HR++ glas in een nieuw kozijn (ongeveer 1,1 tot 1,4) of triple glas (ongeveer 0,7 tot 0,9)' : ''}. De besparing staat dan bij de verbeteradviezen.</p><p class="note">Bijvoorbeeld de U-waarde uit <a href="https://www.ubakus.de/u-wert-rechner/" target="_blank" rel="noopener">ubakus.de</a> of van de leverancier.</p>` : layersEditor(c)}
+    ${c.mode === 'U' ? `${c.kind === 'raam' ? openingPresetHtml(c) : ''}<div class="fields">${numField('f-con-' + c.id + '-u', 'con.' + c.id + '.U', 'U-waarde', 'W/m²K', c.U, 3)}${numField('f-con-' + c.id + '-rc', 'con.' + c.id + '.Rc', 'Rc', 'm²K/W', Rc, 2)}${numField('f-con-' + c.id + '-una', 'con.' + c.id + '.Una', 'U na maatregel', 'W/m²K, mag leeg', c.Una, 3)}</div><p class="note">Bij <i>U na maatregel</i> vul je de U-waarde in na bijvoorbeeld vervangen of isoleren${c.kind === 'raam' ? ', zoals HR++ glas in een nieuw kozijn (ongeveer 1,1 tot 1,4) of triple glas (ongeveer 0,7 tot 0,9)' : ''}. De besparing staat dan bij de verbeteradviezen.</p><p class="note">Bijvoorbeeld de U-waarde uit <a href="https://www.ubakus.de/u-wert-rechner/" target="_blank" rel="noopener">ubakus.de</a> of van de leverancier.</p>` : layersEditor(c)}
     <div class="row"><span class="note grow">${uses[c.id] ? `Gebruikt op ${uses[c.id].length} plek${uses[c.id].length > 1 ? 'ken' : ''}` : 'Nog niet gebruikt'}</span><button class="btn small" data-act="dupcon" data-c="${c.id}">Kopie maken</button><button class="btn small danger" data-act="delcon" data-c="${c.id}" ${uses[c.id] ? 'disabled title="Nog in gebruik: kies op de plekken hieronder eerst een andere constructie"' : ''}>Verwijderen</button></div>
     ${
       uses[c.id]

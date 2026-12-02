@@ -1,0 +1,59 @@
+{
+  "toelichting": "Richtwaarden voor ramen en deuren (Constructies › Raam / deur › Richtwaarde). U is de U-waarde van het hele raam of de hele deur, inclusief kozijn, in W/m²K. Het zijn indicatieve waarden voor gangbare uitvoeringen; heb je de Uw (raam) of Ud (deur) van de leverancier, gebruik die dan. 'uitleg' staat als hulptekst bij de keuze. Hoe goed een deur afsluit (kieren, tochtstrips) zit niet in de U-waarde maar in de luchtdichtheid van de woning (Ventilatie › Infiltratie).",
+  "ramen": [
+    { "naam": "Enkel glas in houten kozijn", "U": 5.2, "uitleg": "Eén ruit, vaak in woningen van voor 1970." },
+    {
+      "naam": "Enkel glas in stalen kozijn",
+      "U": 5.8,
+      "uitleg": "Oude stalen ramen, bijvoorbeeld in jaren-30-woningen."
+    },
+    {
+      "naam": "Dubbel glas in houten kozijn",
+      "U": 2.9,
+      "uitleg": "Gewoon dubbel glas zonder coating, ongeveer 1975–1990."
+    },
+    { "naam": "HR+ glas in houten kozijn", "U": 2.2, "uitleg": "Dubbel glas met coating, ongeveer 1990–2000." },
+    {
+      "naam": "HR++ glas in bestaand houten kozijn",
+      "U": 1.8,
+      "uitleg": "HR++ in een ouder kozijn: het kozijn houdt de U-waarde hoger."
+    },
+    { "naam": "HR++ glas in nieuw kozijn", "U": 1.4, "uitleg": "HR++ in een nieuw hout- of kunststofkozijn." },
+    {
+      "naam": "Dubbel glas in aluminium kozijn zonder thermische onderbreking",
+      "U": 3.5,
+      "uitleg": "Oud aluminium: het metaal geleidt de kou dwars door het kozijn."
+    },
+    { "naam": "Triple glas in nieuw kozijn", "U": 0.9, "uitleg": "Drie ruiten (HR+++), nieuwbouw of passiefhuis." }
+  ],
+  "deuren": [
+    {
+      "naam": "Houten paneeldeur, ongeïsoleerd",
+      "U": 3.4,
+      "uitleg": "Een deur met dunne houten panelen en zonder isolatie: de panelen zijn het zwakke punt."
+    },
+    {
+      "naam": "Massieve houten deur, ongeïsoleerd",
+      "U": 2.4,
+      "uitleg": "Een dik, dicht deurblad van hout, zonder isolerende kern."
+    },
+    { "naam": "Houten deur met enkel glas", "U": 4.0, "uitleg": "Een deur met een ruit of glas in lood." },
+    {
+      "naam": "Houten deur met dubbel of HR++ glas",
+      "U": 2.6,
+      "uitleg": "Het glas is beter dan het ongeïsoleerde deurblad eromheen."
+    },
+    {
+      "naam": "Geïsoleerde deur",
+      "U": 1.4,
+      "uitleg": "Een deur met een isolerende kern (bijvoorbeeld hardschuim), van hout, kunststof of staal. Vaak staat er een Ud-waarde bij."
+    },
+    {
+      "naam": "Goed geïsoleerde deur",
+      "U": 0.8,
+      "uitleg": "Een dikke deur met veel isolatie, op het niveau van een passiefhuis."
+    },
+    { "naam": "Aluminium deur zonder thermische onderbreking", "U": 4.5, "uitleg": "Oude aluminium deur of pui." },
+    { "naam": "Stalen garagedeur, ongeïsoleerd", "U": 5.5, "uitleg": "Een kanteldeur of roldeur van enkel plaatstaal." }
+  ]
+}
