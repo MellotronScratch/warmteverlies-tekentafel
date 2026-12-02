@@ -68,6 +68,7 @@ function viewRes() {
   };
   let h = `<div class="sec"><div class="row" style="justify-content:space-between;align-items:center"><h2 style="margin:0">Resultaten</h2><button class="btn small" data-act="report">Rapport (PDF)</button></div><div class="kcard"><div class="kh"><span>Som van alle ruimtes</span><b>${fmt(c.total / 1000, 2)} kW</b></div>${segHtml(tb, true)}</div></div>
   ${sanityHtml(c)}
+  ${checksHtml(c)}
   ${livingHtml()}
   ${P.floors
     .map(f => {

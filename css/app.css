@@ -946,6 +946,17 @@ table.calc tr.miss td {
 .pbody a {
   color: var(--link);
 }
+.checks {
+  margin: 4px 0 0;
+  padding-left: 18px;
+  font-size: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.checks li::marker {
+  color: var(--warn);
+}
 .warnbox {
   font-size: 14px;
   color: var(--ink);

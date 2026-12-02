@@ -17,7 +17,7 @@ Het paneel heeft zeven tabbladen. Is het paneel smal, dan staan ze op twee regel
 - **Installatie**: afgifte, leidingnet, thermostaatkranen en appendages.
 - **Warmtepomp**: stooklijn, warm tapwater, warmtepompkeuze met grafiek, jaarverbruik en systeeminhoud.
 - **Kosten**: wat de warmtepomp per jaar kost tegenover gas, met de stroom- en gasprijs en de vaste kosten van de gasaansluiting.
-- **Resultaten**: het warmteverlies per ruimte, het woonoppervlak en de verbeteradviezen.
+- **Resultaten**: het warmteverlies per ruimte, het woonoppervlak en de verbeteradviezen. Bovenaan staat **Om na te kijken** als de app iets ziet dat vaak per ongeluk gebeurt (zie hieronder).
 - **Project**: verdiepingen, rekenwaarden en je projecten.
 
 Met **Lagen** boven de tekening zet je leidingen en warmtepomp, radiatoren en vloerverwarming, luchtstromen, trappen en de onderlegger aan of uit. Zo werk je rustiger aan de ruimtes en wanden. Kies je een gereedschap voor iets wat uit staat, zoals *Leiding*, dan komt die laag vanzelf terug.
@@ -29,6 +29,17 @@ Met **Ondergrond** kies je welke verdieping lichtgrijs onder de tekening staat, 
 <img src="img/ondergrond.png" width="600" alt="Het menu Ondergrond met de verdiepingen">
 
 Staat iets op de verkeerde verdieping, zoals een leiding, een ruimte of de warmtepomp, kies dan in het paneel bij **Verdieping** de juiste. Radiatoren en vloerverwarming gaan met hun ruimte mee. De warmtepomp kun je ook aanklikken en verslepen.
+
+**Om na te kijken.** De app loopt het project na op dingen die vaak per ongeluk gebeuren of opvallen. Klik op de naam om er meteen heen te gaan. Klopt het toch, dan kun je de melding negeren; hij staat ook in het rapport. De app kijkt onder meer naar:
+
+- een constructie waarvan de naam niet bij de waarde past, zoals *HR++* met een U-waarde van 3, of *Rc 3,7* in de naam terwijl de opbouw iets anders geeft;
+- de volgorde van de lagen: een dampremmende folie hoort aan de warme binnenkant van de isolatie, een dampopen folie aan de buitenkant;
+- dezelfde nieuwe laag twee keer, of spouwvulling die niet even dik is als de spouw die vervalt;
+- een sterk geventileerde spouw in een vloer boven een getekende kruipruimte (die telt dan dubbel);
+- een verwarmde meterkast, berging of kast, en een badkamer onder 22 °C;
+- een raam met een deurconstructie of andersom;
+- een buurwoning boven 17 °C, en een ventilatiesysteem zonder afzuiging of inblaas;
+- een uitkomst die opvalt: infiltratie meer dan 40% van het totaal, één ruimte met meer dan een derde van het verlies, of een verlies per m² dat ongewoon hoog of laag is.
 
 Met **Rapport (PDF)** bovenaan *Resultaten* maak je een rapport van het hele project. Het bevat de uitgangspunten, de plattegronden per verdieping (een trappenhuis met de treden en een pijl naar boven, ook op de verdiepingen erboven, en een vide gearceerd), het warmteverlies per ruimte met de berekening, de constructies met hun laagopbouw, de afgifte en de stooklijn, het leidingnet met schema en inregeladvies, de verbeteradviezen en de warmtepomp. Bij de warmtepomp staan de gekozen warmtepomp en de geschikte alternatieven, zodat je daar later nog uit kunt kiezen. Kies **Afdrukken of bewaren als PDF** en daarna in het printvenster *Opslaan als PDF*.
 

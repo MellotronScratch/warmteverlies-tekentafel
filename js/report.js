@@ -145,7 +145,7 @@ function reportHtml() {
       P.rooms.reduce((a, r) => a + livingArea(r), 0),
       1
     )} m²</b></div><div><span>Per m²</span><b>${Af > 0 ? fmtW(c.total / Af) : '–'} W/m²</b></div><div><span>Ontwerp</span><b>${nv(S.te, 0)} °C buiten</b></div></div></header>`;
-  const warn = sanityHtml(c);
+  const warn = sanityHtml(c) + checksHtml(c, true);
   if (warn) h += `<section class="rsec"><h2>Aandachtspunten</h2>${warn}</section>`;
   // uitgangspunten
   const it = infTotal();
