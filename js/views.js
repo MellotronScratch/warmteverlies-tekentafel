@@ -101,18 +101,20 @@ function viewRes() {
   return h;
 }
 function ventBalance() {
-  const sup = P.rooms.reduce((a, r) => a + r.sup, 0),
-    ext = P.rooms.reduce((a, r) => a + r.ext, 0);
-  return { sup, ext, off: Math.max(sup, ext) > 0 ? Math.abs(sup - ext) / Math.max(sup, ext) : 0 };
+  const H = P.rooms.filter(r => r.heated !== false),
+    sup = H.reduce((a, r) => a + r.sup, 0),
+    ext = H.reduce((a, r) => a + r.ext, 0),
+    auto = H.reduce((a, r) => a + autoSup(r), 0);
+  return { sup, ext, auto, off: Math.max(sup, ext) > 0 ? Math.abs(sup - ext) / Math.max(sup, ext) : 0 };
 }
 function balanceHtml() {
   const S = P.settings,
     b = ventBalance();
-  let h = `<div class="det">Toevoer ${fmtW(b.sup)} m³/h · afvoer ${fmtW(b.ext)} m³/h${S.ventSys === 'D' ? ` · toevoertemperatuur na WTW ${fmt(supplyTemp(), 1)} °C` : ''}</div>`;
+  let h = `<div class="det">Toevoer ${fmtW(b.sup)} m³/h${b.auto > 0 ? ` + ${fmtW(b.auto)} m³/h automatisch` : ''} · afvoer ${fmtW(b.ext)} m³/h${S.ventSys === 'D' ? ` · toevoertemperatuur na WTW ${fmt(supplyTemp(), 1)} °C` : ''}</div>`;
   if (S.ventSys === 'D' && b.off > 0.1)
     h += `<div class="warnbox">Balansventilatie is niet in balans: toevoer en afvoer verschillen ${fmtW(b.off * 100)}%. Het verschil gaat in werkelijkheid via kieren naar binnen of buiten.</div>`;
-  if (S.ventSys !== 'D' && b.ext > 0 && b.sup < b.ext * 0.9)
-    h += `<div class="warnbox">Er wordt meer afgevoerd dan je aan toevoer (roosters) hebt ingevuld. Vul per ruimte de toevoer via roosters in, anders ontbreekt dat verlies.</div>`;
+  if (b.auto > 0)
+    h += `<p class="note">Je hebt ${fmtW(b.auto)} m³/h minder toevoer ingevuld dan er wordt afgezogen. Bij natuurlijke toevoer komt alle afgezogen lucht van buiten, door welk rooster of welke kier ook. De app rekent dat verschil daarom als buitenlucht, verdeeld naar vloeroppervlak over de verwarmde ruimtes zonder afzuiging. Het totale warmteverlies klopt zo altijd. Vul de toevoer per ruimte in als je weet waar de roosters zitten; dat maakt alleen de verdeling over de ruimtes nauwkeuriger.</p>`;
   return h;
 }
 function ventSettingsHtml() {
@@ -136,12 +138,21 @@ function ventSettingsHtml() {
     }</div>`;
 }
 // <option>s of all rooms (per floor) as a destination for air from room
+// rooms that take part in the ventilation: the heated ones, plus an unheated room (crawl space, basement, storage)
+// only when air is set to go in or out of it, so that it can still be seen and corrected
+const ventRoom = r =>
+  r.heated !== false ||
+  r.sup > 0 ||
+  r.ext > 0 ||
+  !!r.flowTo ||
+  P.rooms.some(x => x.flowTo === r.id) ||
+  (P.transfers || []).some(t => t.from === r.id || t.to === r.id);
 function flowOptions(room, selected) {
   return (
     `<option value="">— nergens heen —</option>` +
     P.floors
       .map(f => {
-        const rs = P.rooms.filter(r => r.floorId === f.id && r !== room);
+        const rs = P.rooms.filter(r => r.floorId === f.id && r !== room && (ventRoom(r) || r.id === selected));
         return rs.length
           ? `<optgroup label="${esc(f.name)}">${rs.map(r => `<option value="${r.id}" ${r.id === selected ? 'selected' : ''}>${esc(r.name)}</option>`).join('')}</optgroup>`
           : '';
@@ -151,13 +162,18 @@ function flowOptions(room, selected) {
 }
 function roomAirHtml(room) {
   const a = airBalance(room);
-  const ins = [`toevoer ${nv(room.sup, 0)}`, ...a.tin.map(t => `uit ${esc(t.room.name)} ${nv(t.q, 0)}`)];
+  const au = autoSup(room);
+  const ins = [
+    `toevoer ${nv(room.sup, 0)}`,
+    ...(au > 0 ? [`buitenlucht automatisch ${nv(au, 0)}`] : []),
+    ...a.tin.map(t => `uit ${esc(t.room.name)} ${nv(t.q, 0)}`)
+  ];
   if (a.rest > 0) ins.push(`aanvulling ${nv(a.rest, 0)}`);
   const outs = [`afzuiging ${nv(room.ext, 0)}`, ...a.tout.map(t => `naar ${esc(t.room.name)} ${nv(t.q, 0)}`)];
   return `<label class="f" for="f-room-flow">Lucht stroomt over naar<select class="in" id="f-room-flow" data-f="room.flowTo">${flowOptions(room, room.flowTo)}</select></label>
   <div class="det">Lucht in: ${ins.join(' + ')} = ${nv(a.inn + a.rest, 0)} m³/h<br>Lucht uit: ${outs.join(' + ')} = ${nv(a.out, 0)} m³/h</div>
   ${
-    a.surplus > 1
+    a.surplus - au > 1
       ? `<div class="warnbox">Er komt ${nv(a.surplus, 0)} m³/h meer binnen dan er weggaat (in: ${ins.join(' + ')}; uit: ${outs.join(' + ')}). ${
           room.flowTo
             ? 'Controleer de handmatige overstroom onder Ventilatie.'
@@ -171,7 +187,7 @@ function transferRow(t) {
   const opts = sel =>
     P.floors
       .map(f => {
-        const rs = P.rooms.filter(r => r.floorId === f.id);
+        const rs = P.rooms.filter(r => r.floorId === f.id && (ventRoom(r) || r.id === sel));
         return rs.length
           ? `<optgroup label="${esc(f.name)}">${rs.map(r => `<option value="${r.id}" ${r.id === sel ? 'selected' : ''}>${esc(r.name)}</option>`).join('')}</optgroup>`
           : '';
@@ -189,7 +205,7 @@ function viewVent() {
   ${ventSettingsHtml()}
   <div class="sec"><h3>Debieten per ruimte</h3><div class="tablewrap"><table class="calc"><thead><tr><th>Ruimte</th><th>θi</th><th>${S.ventSys === 'D' ? 'Inblaas' : 'Toevoer'} m³/h</th><th>Afzuig m³/h</th><th>Stroomt naar</th><th>Over&shy;stroom in/uit</th><th>Φ W</th></tr></thead><tbody>`;
   P.floors.forEach(f => {
-    const rs = P.rooms.filter(r => r.floorId === f.id);
+    const rs = P.rooms.filter(r => r.floorId === f.id && ventRoom(r));
     if (!rs.length) return;
     if (P.floors.length > 1)
       h += `<tr><td colspan="7" style="font-family:var(--font-body);font-weight:600;padding-top:10px">${esc(f.name)}</td></tr>`;
@@ -197,13 +213,13 @@ function viewVent() {
       const c = calcRoom(r),
         a = c.air;
       const st =
-        a.surplus > 1
-          ? `<small style="color:var(--warn)">${nv(a.surplus, 0)} m³/h blijft over (in ${nv(r.sup + a.qin, 0)}, uit ${nv(r.ext + a.qout, 0)}): kies <i>Stroomt naar</i></small>`
+        a.surplus - autoSup(r) > 1
+          ? `<small style="color:var(--warn)">${nv(a.surplus, 0)} m³/h blijft over (in ${nv(supOf(r) + a.qin, 0)}, uit ${nv(r.ext + a.qout, 0)}): kies <i>Stroomt naar</i></small>`
           : a.rest > 1
             ? `<small>${nv(a.rest, 0)} m³/h aanvulling uit woning</small>`
             : '';
       h += `<tr><td><button class="crumb" data-act="selroom" data-r="${r.id}">${esc(r.name)}</button>${st}</td><td>${nv(r.temp, 1)}</td>
-      <td><input class="in num" style="width:56px" id="f-vr-${r.id}-s" data-f="vr.${r.id}.sup" inputmode="decimal" value="${nv(r.sup, 0)}" aria-label="${S.ventSys === 'D' ? 'Inblaas' : 'Toevoer'} ${esc(r.name)}"></td>
+      <td><input class="in num" style="width:56px" id="f-vr-${r.id}-s" data-f="vr.${r.id}.sup" inputmode="decimal" value="${nv(r.sup, 0)}" aria-label="${S.ventSys === 'D' ? 'Inblaas' : 'Toevoer'} ${esc(r.name)}">${autoSup(r) > 0 ? `<small>+ ${nv(autoSup(r), 0)} automatisch</small>` : ''}</td>
       <td><input class="in num" style="width:56px" id="f-vr-${r.id}-e" data-f="vr.${r.id}.ext" inputmode="decimal" value="${nv(r.ext, 0)}" aria-label="Afzuiging ${esc(r.name)}"></td><td><select class="in" style="min-width:90px" id="f-vr-${r.id}-to" data-f="vr.${r.id}.flowTo" aria-label="Lucht van ${esc(r.name)} stroomt naar">${flowOptions(r, r.flowTo)}</select></td><td style="white-space:nowrap">${nv(a.qin, 0)}/${nv(a.qout, 0)}</td><td id="vphi-${r.id}">${fmtW(c.vent)}</td></tr>`;
     });
   });

@@ -258,7 +258,7 @@ function airRows(room, c) {
   return [
     [
       'Ventilatie toevoer',
-      `${nv(room.sup, 0)} m³/h van ${fmt(c.ts, 1)} °C${S.ventSys === 'D' ? ` (na WTW, η ${nv(S.eta, 2)})` : ' (buitenlucht)'}`,
+      `${nv(supOf(room), 0)} m³/h van ${fmt(c.ts, 1)} °C${S.ventSys === 'D' ? ` (na WTW, η ${nv(S.eta, 2)})` : autoSup(room) > 0 ? ` (buitenlucht, waarvan ${nv(autoSup(room), 0)} m³/h automatisch verdeeld)` : ' (buitenlucht)'}`,
       c.phiS
     ],
     ...c.tin.map(t => [`Overstroom uit ${esc(t.room.name)}`, `${nv(t.q, 0)} m³/h van ${nv(t.room.temp, 1)} °C`, t.phi]),
@@ -325,7 +325,7 @@ function viewRoom(room) {
       ? `<p class="note" style="margin-top:2px">Woonoppervlak ${fmt(go, 1)} van ${fmt(Af, 1)} m²: de rest is lager dan 1,5 m.</p>`
       : '';
   })()}
-  <div class="fields">${numField('f-room-temp', 'room.temp', room.heated === false ? 'Temperatuur (aangenomen)' : 'Ontwerptemperatuur θi', '°C', room.temp, 1)}${(roofOf(room) && !spans(room)) || videRoof(room) ? '' : numField('f-room-h', 'room.height', spans(room) ? 'Totale hoogte' : 'Hoogte', 'm', room.height, 2)}${numField('f-room-sup', 'room.sup', P.settings.ventSys === 'D' ? 'Inblaas' : 'Toevoer (roosters)', 'm³/h', room.sup, 0)}${numField('f-room-ext', 'room.ext', 'Afzuiging', 'm³/h', room.ext, 0)}</div>
+  <div class="fields">${numField('f-room-temp', 'room.temp', room.heated === false ? 'Temperatuur (aangenomen)' : 'Ontwerptemperatuur θi', '°C', room.temp, 1)}${(roofOf(room) && !spans(room)) || videRoof(room) ? '' : numField('f-room-h', 'room.height', spans(room) ? 'Totale hoogte' : 'Hoogte', 'm', room.height, 2)}${ventRoom(room) ? numField('f-room-sup', 'room.sup', P.settings.ventSys === 'D' ? 'Inblaas' : 'Toevoer (roosters)', 'm³/h', room.sup, 0) + numField('f-room-ext', 'room.ext', 'Afzuiging', 'm³/h', room.ext, 0) : ''}</div>
   <div class="fields">${floorSelect('f-room-fl', 'room.floorId', room.floorId)}</div>
   <div class="fields"><label class="f" for="f-room-kind">Soort ruimte<select class="in" id="f-room-kind" data-f="room.kind">${[
     ['normaal', 'Normale ruimte'],

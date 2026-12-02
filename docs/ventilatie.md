@@ -6,6 +6,10 @@ Onder **Ventilatie** kies je het systeem (A, C of D met WTW) en vul je per ruimt
 
 <img src="img/debieten.png" width="360" alt="De tabel Debieten per ruimte">
 
+Onverwarmde ruimtes, zoals een kruipruimte, kelder of berging, staan niet in de tabel: ze tellen niet mee in het warmteverlies en horen niet bij de ventilatie van de woning. Heb je bij zo'n ruimte toch lucht ingevuld, of stroomt er lucht naartoe, dan staat hij er wel in, zodat je dat kunt zien en aanpassen.
+
+**Natuurlijke toevoer (systeem A en C).** Alle lucht die wordt afgezogen, komt van buiten binnen, door welk rooster of welke kier ook. Vul je minder toevoer in dan er wordt afgezogen, of helemaal niets, dan rekent de app het verschil als buitenlucht. Die verdeelt hij naar vloeroppervlak over de verwarmde ruimtes zonder afzuiging. In de tabel staat dan bij de toevoer *+ … automatisch*. Het totale warmteverlies klopt zo altijd. Weet je waar de roosters zitten, vul dan de toevoer per ruimte in: dat maakt de verdeling over de ruimtes nauwkeuriger, en daarmee de radiatoren per ruimte. Het totaal verandert daardoor alleen een beetje, omdat niet elke ruimte dezelfde temperatuur heeft.
+
 Per ruimte geef je bij **Lucht stroomt over naar** aan waar de lucht heen gaat: via een spleet onder de deur, een overstroomrooster of een open verbinding. Bijvoorbeeld slaapkamer → overloop → badkamer. Je kiest dat bij de ruimte zelf, of in de tabel onder Ventilatie. Hoeveel lucht het is, rekent de app zelf uit: wat er na de afzuiging in die ruimte overblijft, plus wat er uit andere ruimtes binnenkomt. Zo telt een keten vanzelf op. De ontvangende ruimte rekent met de temperatuur van de ruimte waar de lucht vandaan komt.
 
 In het tabblad Ventilatie laat de plattegrond de luchtstromen zien als bewegende pijlen met m³/h, en per ruimte de inblaas en afzuiging. Selecteer je een ruimte, dan zie je de stromen van en naar die ruimte. Stroomt lucht naar een andere verdieping, dan staat dat bij de ruimte (↑ naar Overloop 50 m³/h).

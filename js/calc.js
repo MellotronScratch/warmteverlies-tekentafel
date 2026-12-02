@@ -849,7 +849,7 @@ function calcRoom(room) {
   // whatever is still missing to cover extract + outgoing transfer comes from "the rest of the house" at tRet
   const ts = supplyTemp(),
     air = airBalance(room);
-  const phiS = RHOC * room.sup * (ti - ts);
+  const phiS = RHOC * supOf(room) * (ti - ts);
   const tin = air.tin.map(t => ({ ...t, phi: RHOC * t.q * (ti - t.room.temp) }));
   const qo = air.rest,
     phiO = RHOC * qo * (ti - S.tRet) + tin.reduce((a, t) => a + t.phi, 0);
@@ -897,8 +897,31 @@ function segHtml(c, legend) {
    (P.transfers, advanced) are counted as well. */
 let _flowKey = '',
   _flows = [];
+// with natural supply (A, C) everything that is extracted comes in from outside, whichever grille it passes. Supply
+// not entered per room is spread as outside air over the heated rooms without extraction, by floor area
+let _autoKey = '',
+  _auto = {};
+function autoSupply() {
+  const S = P.settings,
+    H = P.rooms.filter(r => r.heated !== false);
+  const key = JSON.stringify([S.ventSys, H.map(r => [r.id, r.sup, r.ext, r.kind, r.pts])]);
+  if (key === _autoKey) return _auto;
+  _autoKey = key;
+  _auto = {};
+  const short = S.ventSys === 'D' ? 0 : H.reduce((a, r) => a + r.ext - r.sup, 0);
+  if (short <= 0.5) return _auto;
+  let to = H.filter(r => !(r.ext > 0) && r.kind === 'normaal');
+  if (!to.length) to = H.filter(r => !(r.ext > 0));
+  if (!to.length) to = H;
+  const area = r => Math.abs(polyArea(r.pts)),
+    A = to.reduce((a, r) => a + area(r), 0);
+  to.forEach(r => (_auto[r.id] = Math.round((A > 0 ? (short * area(r)) / A : short / to.length) * 10) / 10));
+  return _auto;
+}
+const autoSup = r => autoSupply()[r.id] || 0;
+const supOf = r => r.sup + autoSup(r);
 function airFlows() {
-  const key = JSON.stringify([P.rooms.map(r => [r.id, r.sup, r.ext, r.flowTo]), P.transfers]);
+  const key = JSON.stringify([P.rooms.map(r => [r.id, r.sup, r.ext, r.flowTo]), P.transfers, autoSupply()]);
   if (key === _flowKey) return _flows;
   const manual = (P.transfers || []).filter(t => t.from !== t.to && t.q > 0 && getRoom(t.from) && getRoom(t.to));
   const auto = P.rooms
@@ -910,7 +933,7 @@ function airFlows() {
     auto.forEach(t => {
       const r = getRoom(t.from),
         inn =
-          r.sup +
+          supOf(r) +
           manual.filter(x => x.to === r.id).reduce((a, x) => a + x.q, 0) +
           auto.filter(x => x.to === r.id).reduce((a, x) => a + x.q, 0),
         out = r.ext + manual.filter(x => x.from === r.id).reduce((a, x) => a + x.q, 0),
@@ -938,7 +961,7 @@ function airBalance(room) {
     .filter(t => t.room);
   const qin = tin.reduce((a, t) => a + t.q, 0),
     qout = tout.reduce((a, t) => a + t.q, 0);
-  const inn = room.sup + qin,
+  const inn = supOf(room) + qin,
     out = room.ext + qout;
   return { tin, tout, qin, qout, inn, out, rest: Math.max(0, out - inn), surplus: Math.max(0, inn - out) };
 }
