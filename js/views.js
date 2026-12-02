@@ -110,11 +110,11 @@ function ventBalance() {
 function balanceHtml() {
   const S = P.settings,
     b = ventBalance();
-  let h = `<div class="det">Toevoer ${fmtW(b.sup)} m³/h${b.auto > 0 ? ` + ${fmtW(b.auto)} m³/h automatisch` : ''} · afvoer ${fmtW(b.ext)} m³/h${S.ventSys === 'D' ? ` · toevoertemperatuur na WTW ${fmt(supplyTemp(), 1)} °C` : ''}</div>`;
+  let h = `<div class="det">Toevoer ${fmtW(b.sup)} m³/h${b.auto > 0 ? ` + ${fmtW(b.auto)} m³/h ${autoVia() === 'rooster' ? 'via roosters' : 'automatisch'}` : ''} · afvoer ${fmtW(b.ext)} m³/h${S.ventSys === 'D' ? ` · toevoertemperatuur na WTW ${fmt(supplyTemp(), 1)} °C` : ''}</div>`;
   if (S.ventSys === 'D' && b.off > 0.1)
     h += `<div class="warnbox">Balansventilatie is niet in balans: toevoer en afvoer verschillen ${fmtW(b.off * 100)}%. Het verschil gaat in werkelijkheid via kieren naar binnen of buiten.</div>`;
   if (b.auto > 0)
-    h += `<p class="note">Je hebt ${fmtW(b.auto)} m³/h minder toevoer ingevuld dan er wordt afgezogen. Bij natuurlijke toevoer komt alle afgezogen lucht van buiten, door welk rooster of welke kier ook. De app rekent dat verschil daarom als buitenlucht, verdeeld naar vloeroppervlak over de verwarmde ruimtes zonder afzuiging. Het totale warmteverlies klopt zo altijd. Vul de toevoer per ruimte in als je weet waar de roosters zitten; dat maakt alleen de verdeling over de ruimtes nauwkeuriger.</p>`;
+    h += `<p class="note">Je hebt ${fmtW(b.auto)} m³/h minder toevoer ingevuld dan er wordt afgezogen. Bij natuurlijke toevoer komt alle afgezogen lucht van buiten, door welk rooster of welke kier ook. De app rekent dat verschil daarom als buitenlucht, ${autoVia() === 'rooster' ? 'verdeeld over de ramen met een ventilatierooster, naar de breedte van het raam' : 'verdeeld naar vloeroppervlak over de verwarmde ruimtes zonder afzuiging'}. Het totale warmteverlies klopt zo altijd. ${autoVia() === 'rooster' ? 'Vul je bij een ruimte zelf de toevoer in, dan krijgt die ruimte niets extra.' : 'Vink bij de ramen aan waar een ventilatierooster zit (klik in de tekening op de wand), of vul de toevoer per ruimte in; dat maakt de verdeling over de ruimtes nauwkeuriger.'}</p>`;
   return h;
 }
 function ventSettingsHtml() {
@@ -165,7 +165,7 @@ function roomAirHtml(room) {
   const au = autoSup(room);
   const ins = [
     `toevoer ${nv(room.sup, 0)}`,
-    ...(au > 0 ? [`buitenlucht automatisch ${nv(au, 0)}`] : []),
+    ...(au > 0 ? [`buitenlucht ${autoVia() === 'rooster' ? 'via roosters' : 'automatisch'} ${nv(au, 0)}`] : []),
     ...a.tin.map(t => `uit ${esc(t.room.name)} ${nv(t.q, 0)}`)
   ];
   if (a.rest > 0) ins.push(`aanvulling ${nv(a.rest, 0)}`);
@@ -219,7 +219,7 @@ function viewVent() {
             ? `<small>${nv(a.rest, 0)} m³/h aanvulling uit woning</small>`
             : '';
       h += `<tr><td><button class="crumb" data-act="selroom" data-r="${r.id}">${esc(r.name)}</button>${st}</td><td>${nv(r.temp, 1)}</td>
-      <td><input class="in num" style="width:56px" id="f-vr-${r.id}-s" data-f="vr.${r.id}.sup" inputmode="decimal" value="${nv(r.sup, 0)}" aria-label="${S.ventSys === 'D' ? 'Inblaas' : 'Toevoer'} ${esc(r.name)}">${autoSup(r) > 0 ? `<small>+ ${nv(autoSup(r), 0)} automatisch</small>` : ''}</td>
+      <td><input class="in num" style="width:56px" id="f-vr-${r.id}-s" data-f="vr.${r.id}.sup" inputmode="decimal" value="${nv(r.sup, 0)}" aria-label="${S.ventSys === 'D' ? 'Inblaas' : 'Toevoer'} ${esc(r.name)}">${autoSup(r) > 0 ? `<small>+ ${nv(autoSup(r), 0)} ${autoVia() === 'rooster' ? 'via roosters' : 'automatisch'}</small>` : ''}</td>
       <td><input class="in num" style="width:56px" id="f-vr-${r.id}-e" data-f="vr.${r.id}.ext" inputmode="decimal" value="${nv(r.ext, 0)}" aria-label="Afzuiging ${esc(r.name)}"></td><td><select class="in" style="min-width:90px" id="f-vr-${r.id}-to" data-f="vr.${r.id}.flowTo" aria-label="Lucht van ${esc(r.name)} stroomt naar">${flowOptions(r, r.flowTo)}</select></td><td style="white-space:nowrap">${nv(a.qin, 0)}/${nv(a.qout, 0)}</td><td id="vphi-${r.id}">${fmtW(c.vent)}</td></tr>`;
     });
   });
@@ -634,13 +634,17 @@ const FIELDS = {
 
     return false;
   },
-  op({ parts, v, final, room }) {
+  op({ parts, v, el, final, room }) {
     const sg = selSeg();
     const o = sg && sg.openings.find(o => o.id === parts[1]);
     if (!o) return false;
     const k = parts[2];
     if (k === 'name' || k === 'cid') o[k] = v;
-    else {
+    else if (k === 'vr') {
+      if (el.checked) o.vr = true;
+      else delete o.vr;
+      return true;
+    } else {
       const n = num(v);
       if (n == null || n < 0) return false;
       o[k] = n;

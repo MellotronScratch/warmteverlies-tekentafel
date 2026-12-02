@@ -811,6 +811,7 @@ function normalizeProject(p) {
           h: +o.h || 0,
           cid: o.cid || '',
           ...(o.lk ? { lk: String(o.lk) } : {}),
+          ...(o.vr ? { vr: true } : {}),
           ...(typeof o.at === 'number' && isFinite(o.at) ? { at: o.at } : {}),
           ...(typeof o.sill === 'number' && isFinite(o.sill) && o.sill >= 0 ? { sill: o.sill } : {})
         }));

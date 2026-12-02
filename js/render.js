@@ -1033,6 +1033,12 @@ function canvasWalls(selR, off) {
             p1 = edgePt(e, t1 - 0.02, 0),
             moving = drag && drag.type === 'op' && drag.o === o.id;
           out += `<line x1="${p0.x}" y1="${p0.y}" x2="${p1.x}" y2="${p1.y}" stroke="${heatView ? heatCol(surfLoss(r).open(i, j, o)) : 'var(--heat)'}" stroke-width="${moving ? 9 : 7}"/><line x1="${p0.x}" y1="${p0.y}" x2="${p1.x}" y2="${p1.y}" stroke="var(--paper)" stroke-width="1.2"/>`;
+          // a ventilation grille: a short blue line on the inside of the window
+          if (o.vr) {
+            const g0 = edgePt(e, t0 + 0.08, 7 / view.s),
+              g1 = edgePt(e, t1 - 0.08, 7 / view.s);
+            out += `<line x1="${g0.x}" y1="${g0.y}" x2="${g1.x}" y2="${g1.y}" stroke="var(--c-air)" stroke-width="2.5" stroke-linecap="round" pointer-events="none"/>`;
+          }
           if (tool === 'select')
             out += `<line class="hit" data-k="op" data-r="${r.id}" data-w="${i}" data-s="${j}" data-o="${o.id}" x1="${p0.x}" y1="${p0.y}" x2="${p1.x}" y2="${p1.y}" stroke-width="16" style="cursor:grab"><title>${esc(o.name)}: sleep om te verplaatsen</title></line>`;
           if (moving) {

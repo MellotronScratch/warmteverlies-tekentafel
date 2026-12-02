@@ -554,7 +554,8 @@ function transLines(room) {
       cid: c ? c.id : '',
       nb: o.nb || null,
       t: o.t,
-      ri: o.ri || false
+      ri: o.ri || false,
+      ...(o.oid ? { oid: o.oid, vr: !!o.vr } : {})
     });
   };
   room.pts.forEach((_, i) => {
@@ -595,7 +596,9 @@ function transLines(room) {
           type: tg.type,
           w: i,
           s: j,
-          group: 'open'
+          group: 'open',
+          oid: o.id,
+          vr: !!o.vr
         });
       });
       let parts = [];
@@ -898,18 +901,48 @@ function segHtml(c, legend) {
 let _flowKey = '',
   _flows = [];
 // with natural supply (A, C) everything that is extracted comes in from outside, whichever grille it passes. Supply
-// not entered per room is spread as outside air over the heated rooms without extraction, by floor area
+// not entered per room is spread as outside air: over the window grilles to outside, by window width (rooms with their
+// own supply entered first left out), and without grilles over the heated rooms without extraction, by floor area
+// width of the window grilles to outside in a room (m)
+const grilleW = r =>
+  transLines(r)
+    .lines.filter(l => l.vr && l.type === 'buiten')
+    .reduce((a, l) => {
+      const o = r.walls.flatMap(w => w.segs.flatMap(s => s.openings)).find(x => x.id === l.oid);
+      return a + (o ? o.w : 0);
+    }, 0);
 let _autoKey = '',
-  _auto = {};
+  _auto = {},
+  _autoVia = '';
 function autoSupply() {
   const S = P.settings,
     H = P.rooms.filter(r => r.heated !== false);
-  const key = JSON.stringify([S.ventSys, H.map(r => [r.id, r.sup, r.ext, r.kind, r.pts])]);
+  const key = JSON.stringify([
+    S.ventSys,
+    H.map(r => [r.id, r.sup, r.ext, r.kind, r.pts]),
+    P.rooms.map(r => [
+      r.floorId,
+      r.spanTo,
+      r.pts,
+      r.walls.map(w => [w.cuts, w.segs.map(s => [s.adj, s.openings.filter(o => o.vr).map(o => [o.w, o.at])])])
+    ])
+  ]);
   if (key === _autoKey) return _auto;
   _autoKey = key;
   _auto = {};
+  _autoVia = '';
   const short = S.ventSys === 'D' ? 0 : H.reduce((a, r) => a + r.ext - r.sup, 0);
   if (short <= 0.5) return _auto;
+  const G = H.map(r => ({ r, g: grilleW(r) })).filter(x => x.g > 0);
+  if (G.length) {
+    const own = G.filter(x => !(x.r.sup > 0)),
+      use = own.length ? own : G,
+      gw = use.reduce((a, x) => a + x.g, 0);
+    use.forEach(x => (_auto[x.r.id] = Math.round(((short * x.g) / gw) * 10) / 10));
+    _autoVia = 'rooster';
+    return _auto;
+  }
+  _autoVia = 'opp';
   let to = H.filter(r => !(r.ext > 0) && r.kind === 'normaal');
   if (!to.length) to = H.filter(r => !(r.ext > 0));
   if (!to.length) to = H;
@@ -919,6 +952,7 @@ function autoSupply() {
   return _auto;
 }
 const autoSup = r => autoSupply()[r.id] || 0;
+const autoVia = () => (autoSupply(), _autoVia); // 'rooster': over the window grilles, 'opp': by floor area
 const supOf = r => r.sup + autoSup(r);
 function airFlows() {
   const key = JSON.stringify([P.rooms.map(r => [r.id, r.sup, r.ext, r.flowTo]), P.transfers, autoSupply()]);

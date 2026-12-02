@@ -258,7 +258,7 @@ function airRows(room, c) {
   return [
     [
       'Ventilatie toevoer',
-      `${nv(supOf(room), 0)} m³/h van ${fmt(c.ts, 1)} °C${S.ventSys === 'D' ? ` (na WTW, η ${nv(S.eta, 2)})` : autoSup(room) > 0 ? ` (buitenlucht, waarvan ${nv(autoSup(room), 0)} m³/h automatisch verdeeld)` : ' (buitenlucht)'}`,
+      `${nv(supOf(room), 0)} m³/h van ${fmt(c.ts, 1)} °C${S.ventSys === 'D' ? ` (na WTW, η ${nv(S.eta, 2)})` : autoSup(room) > 0 ? ` (buitenlucht, waarvan ${nv(autoSup(room), 0)} m³/h ${autoVia() === 'rooster' ? 'via de roosters' : 'automatisch verdeeld'})` : ' (buitenlucht)'}`,
       c.phiS
     ],
     ...c.tin.map(t => [`Overstroom uit ${esc(t.room.name)}`, `${nv(t.q, 0)} m³/h van ${nv(t.room.temp, 1)} °C`, t.phi]),
@@ -509,7 +509,8 @@ function viewSeg(room, i, j) {
         sl = opSill(o, top);
       return `<div class="fields">${numField('f-op-' + o.id + '-at', 'op.' + o.id + '.at', 'Begint op', 'm vanaf hoek ' + (i + 1), it ? it.t0 : NaN, 2)}${numField('f-op-' + o.id + '-sill', 'op.' + o.id + '.sill', 'Onderkant', 'm boven vloer', sl, 2)}</div>${sl + o.h > top + 0.01 ? `<p class="note" style="color:var(--warn)">⚠ De bovenkant (${fmt(sl + o.h)} m) komt boven de wand uit (${fmt(top)} m hoog op deze plek).</p>` : ''}`;
     })()}
-    <select class="in" id="f-op-${o.id}-c" data-f="op.${o.id}.cid" aria-label="Constructie opening">${conOptions(o.cid, 'raam')}</select></div>`;
+    <select class="in" id="f-op-${o.id}-c" data-f="op.${o.id}.cid" aria-label="Constructie opening">${conOptions(o.cid, 'raam')}</select>
+    <label class="chk"><input type="checkbox" id="f-op-${o.id}-vr" data-f="op.${o.id}.vr" ${o.vr ? 'checked' : ''}> Ventilatierooster${P.settings.ventSys === 'D' ? ' <span class="note">(telt alleen bij systeem A en C)</span>' : ''}</label></div>`;
   });
   h += `<div class="row"><button class="btn small" data-act="addop">+ Raam of deur</button><span class="note">Het oppervlak gaat van de wand af. Sleep een raam of deur in de tekening om het te verplaatsen.</span></div></div>`;
   const c = calcRoom(room);
