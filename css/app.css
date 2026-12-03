@@ -1865,6 +1865,15 @@ a.linkrow {
 .repblock {
   break-inside: avoid;
 }
+.repplans {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 12px 18px;
+  align-items: start;
+}
+.repfig.wide {
+  grid-column: 1 / -1;
+}
 .repfig {
   margin: 0 0 14px;
   break-inside: avoid;
@@ -2014,6 +2023,9 @@ a.linkrow {
   }
   .rsec > h2 {
     break-after: avoid;
+  }
+  .appxstart + .appx {
+    break-before: page;
   }
   .repdoc table.calc tr {
     break-inside: avoid;
