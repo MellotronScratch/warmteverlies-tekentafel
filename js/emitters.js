@@ -12,7 +12,7 @@ const EM_NOM = { rad: [75, 65, 20], conv: [75, 65, 20], fan: [35, 30, 20] }; // 
 const designLoad = () =>
   calcAll().per.reduce((a, x) => {
     const z = zoneOf(x.room);
-    return a + ((z ? z.ems.length : (x.room.emitters || []).length) ? Math.max(0, x.c.total) : 0);
+    return a + ((z ? z.ems.length : (x.room.emitters || []).length) ? roomNeed(x.room) : 0);
   }, 0);
 let _dtMemo = null;
 function sysDT() {
@@ -307,7 +307,7 @@ function fanNeed(em, room) {
     ts = S.twSup,
     tr = tRet(),
     z = zoneOf(room),
-    need = z && z.ems.length ? zoneNeed(z) : calcRoom(room).total,
+    need = z && z.ems.length ? zoneNeed(z) : roomNeed(room),
     others = z && z.ems.length ? zoneEmit(z, ts, tr) - emOutput(em, room, ts, tr) : roomEmit(room) - emOutput(em, room),
     rest = Math.max(0, need - others),
     at = pct => emOutput({ ...em, fan: { ...em.fan, pct } }, room, ts, tr);
@@ -419,7 +419,57 @@ function heatZones() {
 const zoneOf = room => heatZones().get(room.id) || null;
 // all zones, in the order of their first room
 const zoneList = () => [...new Set(P.rooms.map(r => zoneOf(r)).filter(Boolean))];
-const zoneNeed = z => z.rooms.reduce((a, r) => a + Math.max(0, calcRoom(r).total), 0);
+// the heat loss the installation is designed for: with ticked improvement measures (Resultaten › Verbeteradviezen)
+// the loss after those measures. Per construction with a ticked measure: its own U after the measure, otherwise the
+// U from the advice rules (only when the construction is above the threshold, as in computeAdvice).
+function designTo() {
+  const R = P.settings.advice || {},
+    to = {};
+  Object.keys(P.advSel || {}).forEach(id => {
+    const con = conById(id);
+    if (!con) return;
+    const own = measU(con),
+      r = R[con.kind],
+      u = own != null ? own : r && con.U > r.on ? r.to : null;
+    if (u != null && u < con.U) to[id] = u;
+  });
+  return to;
+}
+const designAfter = () => Object.keys(designTo()).length > 0;
+// heat loss of a room after the measures in to (construction id → U after): per line (U − U after) × A × ΔT less
+function roomNeedAfter(room, to) {
+  const c = calcRoom(room);
+  if (c.unheated) return 0;
+  const save = (c.lines || []).reduce((a, l) => {
+    const con = l.cid && to[l.cid] != null ? conById(l.cid) : null;
+    return con && l.dT > 0 && l.A > 0 ? a + l.A * (con.U - to[l.cid]) * l.dT : a;
+  }, 0);
+  return Math.max(0, c.total - Math.max(0, save));
+}
+const roomNeedNow = room => Math.max(0, calcRoom(room).total);
+const roomNeed = (room, to) => {
+  to = to || designTo();
+  return Object.keys(to).length ? roomNeedAfter(room, to) : roomNeedNow(room);
+};
+const zoneNeed = z => {
+  const to = designTo();
+  return z.rooms.reduce((a, r) => a + roomNeed(r, to), 0);
+};
+const zoneNeedNow = z => z.rooms.reduce((a, r) => a + roomNeedNow(r), 0);
+// the notice wherever the installation is designed for the loss after the measures
+function designNote(short) {
+  if (!designAfter()) return '';
+  const L = [
+    ...new Set(
+      computeAdvice(calcAll())
+        .filter(a => P.advSel[a.con.id])
+        .map(a => a.label.toLowerCase())
+    )
+  ];
+  return short
+    ? `<p class="note"><b>Na isoleren:</b> gerekend met het warmteverlies na de aangevinkte verbeteradviezen.</p>`
+    : `<div class="warnbox"><b>Gerekend voor na het isoleren.</b> De afgifte, de aanvoertemperatuur, de stooklijn en de leidingdebieten gaan uit van het warmteverlies ná de aangevinkte verbeteradviezen (${L.map(esc).join(', ')}). Dat klopt pas als die maatregelen zijn uitgevoerd; tot die tijd is er meer afgifte of een hogere aanvoertemperatuur nodig. Vink de adviezen uit onder <button class="crumb" data-act="gotab" data-tab="res">Resultaten</button> om met het huis van nu te rekenen.</div>`;
+}
 const zoneEmit = (z, ts, tr) => z.ems.reduce((a, x) => a + emOutput(x.em, x.room, ts, tr), 0);
 // lowest supply temperature at which the emitters of a zone cover its heat loss
 function zoneNeededSupply(z, need, dT) {
@@ -558,9 +608,9 @@ function roomEmitHtml(room, c) {
   const multi = z && z.multi,
     others = multi ? z.ems.filter(x => x.room !== room) : [];
   if (!ems.length && !others.length)
-    return `<h3>Afgifte</h3><p class="note">Nog geen afgifte in deze ruimte. Teken een radiator met <b>Radiator</b> (A) of vloerverwarming met <b>Vloerverw.</b> (H).</p>${radAdviceHtml(room, multi ? zoneNeed(z) : c.total)}${fillBtn}`;
+    return `<h3>Afgifte</h3><p class="note">Nog geen afgifte in deze ruimte. Teken een radiator met <b>Radiator</b> (A) of vloerverwarming met <b>Vloerverw.</b> (H).</p>${radAdviceHtml(room, multi ? zoneNeed(z) : roomNeed(room))}${fillBtn}`;
   const emit = multi ? zoneEmit(z) : roomEmit(room),
-    need = multi ? zoneNeed(z) : c.total,
+    need = multi ? zoneNeed(z) : roomNeed(room),
     ns = multi ? zoneNeededSupply(z, need) : neededSupply(room, need),
     ok = emit >= need - 1;
   const row = (em, r) => {
@@ -578,7 +628,7 @@ function roomEmitHtml(room, c) {
           )}: samen één verwarmingszone. De afgifte van alle ruimtes in de zone telt samen tegen het warmteverlies van de hele zone.</p>`
       : ''
   }<div class="kcard"><div class="kh"><span>${multi ? 'Afgifte zone' : 'Afgifte'} bij ${nv(S.twSup, 1)}/${fmt(tRet(), 1)} °C</span><b>${fmt(emit / 1000, 2)} kW</b></div>
-    <div class="seglegend"><span style="--c:transparent">warmteverlies ${multi ? 'zone ' : ''}${fmt(need / 1000, 2)} kW${multi ? ` (deze ruimte ${fmt(c.total / 1000, 2)})` : ''}</span></div>
+    <div class="seglegend"><span style="--c:transparent">warmteverlies ${multi ? 'zone ' : ''}${designAfter() ? 'na isoleren ' : ''}${fmt(need / 1000, 2)} kW${multi ? ` (deze ruimte ${fmt(roomNeed(room) / 1000, 2)})` : ''}${designAfter() ? ` · nu ${fmt((multi ? zoneNeedNow(z) : roomNeedNow(room)) / 1000, 2)} kW` : ''}</span></div>
     <div class="row">${ok ? `<span class="chip ok">✓ voldoende${need > 0 ? ` (${fmtW((emit / need) * 100)}%)` : ''}</span>` : `<span class="chip bad">⚠ tekort ${fmt((need - emit) / 1000, 2)} kW</span>`}</div>
     <span class="note">${ns == null ? '' : ns === Infinity ? 'Ook bij 90 °C aanvoer niet voldoende: meer of grotere afgifte nodig.' : `Minimaal nodige aanvoertemperatuur ${multi ? 'in deze zone' : 'in deze ruimte'}: ${fmt(ns, 1)} °C (bij ΔT ${fmt(sysDT(), 1)} K).`}</span></div>
     ${ems.map(em => row(em, room)).join('')}${others.map(x => row(x.em, x.room)).join('')}
@@ -824,7 +874,7 @@ function emitOverviewHtml(c) {
     })
     .map(x => (typeof x === 'string' ? x : x.html(x.ns != null && x.ns === maxNs && maxNs > 0)))
     .join('');
-  return `<div class="sec"><h3>Afgifte</h3>${twFieldsHtml()}
+  return `<div class="sec"><h3>Afgifte</h3>${designNote()}${twFieldsHtml()}
     ${
       any
         ? `<div class="kcard"><div class="kh"><span>Minimaal nodige aanvoertemperatuur</span><b>${maxNs === Infinity ? '> 90' : fmt(maxNs, 0)} °C</b></div>

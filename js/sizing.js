@@ -12,7 +12,7 @@ function heatingCurve() {
     tMax = Math.max(30, +S.tMax || 55), // a heat pump cannot go higher than this
     // per heating zone (rooms joined by open connections): the heat loss of its rooms, which falls with (θi − θe)
     zones = zoneList()
-      .map(z => ({ z, rs: z.rooms.map(r => ({ r, W: calcRoom(r).total })).filter(x => x.W > 0 && x.r.temp > S.te) }))
+      .map(z => ({ z, rs: z.rooms.map(r => ({ r, W: roomNeed(r) })).filter(x => x.W > 0 && x.r.temp > S.te) }))
       .filter(x => x.rs.length),
     needAt = (x, t) => x.rs.reduce((a, o) => a + (o.W * Math.max(0, o.r.temp - t)) / (o.r.temp - S.te), 0),
     loadAt = t => zones.reduce((a, x) => a + (x.z.ems.length ? needAt(x, t) : 0), 0),
@@ -55,7 +55,7 @@ function curveHtml() {
   const S = P.settings,
     K = heatingCurve(),
     D = K.design;
-  let h = `<div class="sec"><h3>Stooklijn</h3>`;
+  let h = `<div class="sec"><h3>Stooklijn</h3>${designNote(true)}`;
   if (!D || D.ts == null)
     return (
       h +
@@ -373,27 +373,13 @@ function emitFixes(z, need) {
   }
   return { short, sh, fixes };
 }
-// heat loss of a room after the ticked improvement measures: per line, the part of a construction with a measure
-// (to: construction id → U after the measure) loses (U − U after) × A × ΔT less
-function roomNeedAfter(room, to) {
-  const c = calcRoom(room);
-  if (c.unheated) return 0;
-  const save = (c.lines || []).reduce((a, l) => {
-    const con = l.cid && to[l.cid] != null ? conById(l.cid) : null;
-    return con && l.dT > 0 && l.A > 0 ? a + l.A * (con.U - to[l.cid]) * l.dT : a;
-  }, 0);
-  return Math.max(0, c.total - Math.max(0, save));
-}
 function shortageSummaryHtml(c) {
   const S = P.settings,
-    sel = computeAdvice(c).filter(a => P.advSel[a.con.id]),
-    to = Object.fromEntries(sel.map(a => [a.con.id, a.to])),
-    after = sel.length > 0,
-    needOf = z => (after ? z.rooms.reduce((a, r) => a + roomNeedAfter(r, to), 0) : zoneNeed(z)),
+    after = designAfter(),
     zones = zoneList().filter(z => z.ems.length),
     // short now (without measures) but enough after them
-    solved = after ? zones.filter(z => zoneEmit(z) < zoneNeed(z) - 1 && zoneEmit(z) >= needOf(z) - 1) : [],
-    list = zones.map(z => ({ z, F: emitFixes(z, needOf(z)) })).filter(x => x.F);
+    solved = after ? zones.filter(z => zoneEmit(z) < zoneNeedNow(z) - 1 && zoneEmit(z) >= zoneNeed(z) - 1) : [],
+    list = zones.map(z => ({ z, F: emitFixes(z, zoneNeed(z)) })).filter(x => x.F);
   if (!list.length && !solved.length) return '';
   const items = list
     .map(({ z, F }) => {
@@ -415,5 +401,5 @@ function shortageSummaryHtml(c) {
       return `<li>${zoneLinks(z)}: ${head}${opts.length ? `<ul>${opts.map(o => `<li>${o}</li>`).join('')}</ul>` : ''}${extra ? `<span class="note">${extra}</span>` : ''}</li>`;
     })
     .join('');
-  return `<div class="sec"><h3>Te weinig afgifte: wat kun je doen</h3><p class="note">Bij ${nv(S.twSup, 0)}/${fmt(tRet(), 0)} °C geeft de afgifte in deze ruimtes te weinig warmte${after ? `, gerekend met het warmteverlies <b>na de aangevinkte verbeteradviezen</b> (${[...new Set(sel.map(a => a.label.toLowerCase()))].map(esc).join(', ')}). Wie eerst isoleert, heeft kleinere radiatoren nodig. Vink de adviezen onder <button class="crumb" data-act="gotab" data-tab="res">Resultaten</button> uit om met het huis van nu te rekenen` : ''}. Per ruimte een paar mogelijkheden, met wat ze opleveren; één ervan is genoeg, tenzij er <i>te weinig</i> staat. De voorstellen voor de radiatoren zelf zijn zonder boosters; boosters staan er apart bij. Een hogere aanvoertemperatuur helpt ook, maar kost rendement (zie de kolom <i>Nodig °C</i> hierboven). Bij de ruimte zelf, onder <i>Selectie</i>, staat een tabel met maten voor een extra radiator.</p>${solved.length ? `<p class="note">Na de aangevinkte maatregelen is de afgifte <b>genoeg</b> in ${solved.map(zoneLinks).join(', ')}: daar hoeft geen radiator te worden vervangen.</p>` : ''}${items ? `<ul class="checks fixes">${items}</ul>` : ''}</div>`;
+  return `<div class="sec"><h3>Te weinig afgifte: wat kun je doen</h3><p class="note">Bij ${nv(S.twSup, 0)}/${fmt(tRet(), 0)} °C geeft de afgifte in deze ruimtes te weinig warmte${after ? ', na het isoleren (zie de melding hierboven). Wie eerst isoleert, heeft kleinere radiatoren nodig' : ''}. Per ruimte een paar mogelijkheden, met wat ze opleveren; één ervan is genoeg, tenzij er <i>te weinig</i> staat. De voorstellen voor de radiatoren zelf zijn zonder boosters; boosters staan er apart bij. Een hogere aanvoertemperatuur helpt ook, maar kost rendement (zie de kolom <i>Nodig °C</i> hierboven). Bij de ruimte zelf, onder <i>Selectie</i>, staat een tabel met maten voor een extra radiator.</p>${solved.length ? `<p class="note">Na de aangevinkte maatregelen is de afgifte <b>genoeg</b> in ${solved.map(zoneLinks).join(', ')}: daar hoeft geen radiator te worden vervangen.</p>` : ''}${items ? `<ul class="checks fixes">${items}</ul>` : ''}</div>`;
 }

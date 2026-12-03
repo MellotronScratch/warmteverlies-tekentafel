@@ -54,7 +54,7 @@ Onder **Installatie → Te weinig afgifte: wat kun je doen** staan alle ruimtes 
 
 De voorstellen voor de radiatoren zelf zijn altijd **zonder boosters**, ook als er nu boosters onder zitten: boosters staan er als apart alternatief bij. Een ruimte waar alleen de boosters het tekort dekken, staat er ook in, met wat er zonder boosters nodig is.
 
-Heb je onder *Resultaten* **verbeteradviezen** aangevinkt, dan rekenen de voorstellen met het warmteverlies na die maatregelen. Wie eerst isoleert, heeft kleinere radiatoren nodig; ruimtes waar isoleren al genoeg is, staan apart vermeld. Vink de adviezen uit om met het huis van nu te rekenen. Een langere radiator stelt de app voor tot 2 m; is meer nodig, dan wordt het een extra radiator.
+Heb je onder *Resultaten* **verbeteradviezen** aangevinkt, dan rekenen de voorstellen met het warmteverlies na die maatregelen (zie *Ontwerpen voor na het isoleren* hieronder). Wie eerst isoleert, heeft kleinere radiatoren nodig; ruimtes waar isoleren al genoeg is, staan apart vermeld. Een langere radiator stelt de app voor tot 2 m; is meer nodig, dan wordt het een extra radiator.
 
 Bij een voorstel dat alleen niet genoeg is, staat *te weinig*. De lengtes komen uit een vuistregel per paneeltype (±10 %). Kies uiteindelijk uit de tabel van de fabrikant.
 
@@ -67,6 +67,18 @@ De vorm pas je aan door de vloerverwarming te selecteren:
 - sleep een hoekpunt om het te verplaatsen;
 - klik op een **+** halverwege een zijde om een hoekpunt toe te voegen;
 - dubbelklik op een hoekpunt om het weg te halen.
+
+## Ontwerpen voor na het isoleren
+
+Ga je eerst isoleren en daarna de radiatoren aanpassen, vink dan onder **Resultaten → Verbeteradviezen** de maatregelen aan die je gaat uitvoeren. De hele installatie rekent dan met het warmteverlies ná die maatregelen:
+
+- de afgifte per ruimte en de controle op een tekort;
+- de minimaal nodige aanvoertemperatuur en de stooklijn;
+- de leidingdebieten, het indexcircuit en de voorinstelling van de kranen;
+- de voorstellen bij te weinig afgifte;
+- de keuze van de warmtepomp en het jaarverbruik.
+
+Onder *Installatie*, bij de stooklijn en bij elke ruimte staat dan duidelijk dat het om de situatie na het isoleren gaat, met bij een ruimte ook het verlies van nu. Dat klopt pas als de maatregelen zijn uitgevoerd: tot die tijd is er meer afgifte of een hogere aanvoertemperatuur nodig. Vink de adviezen uit om met het huis van nu te rekenen. Het warmteverlies onder *Resultaten* blijft altijd dat van nu.
 
 ---
 
