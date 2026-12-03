@@ -228,7 +228,7 @@ function reportHtml() {
     });
     h += `</tbody></table>${emitOverviewHtml(c)
       .replace(twFieldsHtml(), '')
-      .replace('<h3>Afgifte</h3>', '')}${curveHtml()}</section>`;
+      .replace('<h3>Afgifte</h3>', '')}${shortageSummaryHtml(c)}${curveHtml()}</section>`;
   }
   // leidingnet
   if (N && N.root)

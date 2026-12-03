@@ -102,7 +102,14 @@ function inputChecks(c, rep) {
 
   // rooms
   P.rooms.forEach(r => {
-    if (r.heated === false) return;
+    if (r.heated === false) {
+      // an unheated room keeps the temperature you give it; at room temperature the rooms next to it lose nothing to it
+      if (r.temp >= 18)
+        out.push(
+          `${room(r)} is onverwarmd, maar staat op ${nv(r.temp, 0)} °C. De ruimtes ernaast rekenen met die temperatuur en verliezen er dan bijna niets naartoe. Een onverwarmde meterkast of berging is eerder 12 à 16 °C, een kruipruimte 8 à 12 °C.`
+        );
+      return;
+    }
     if (/meterkast|\bkast\b|berging|schuur|garage|kruipruimte|kelder|technische|stookhok/i.test(r.name))
       out.push(
         `${room(r)} staat als verwarmde ruimte op ${nv(r.temp, 0)} °C. Is die echt verwarmd? Zo niet, haal dan het vinkje <i>Verwarmde ruimte</i> weg.`
