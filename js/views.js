@@ -50,6 +50,7 @@ function viewWp() {
   const c = calcAll(),
     save = adviceSaving(c);
   return `<div class="sec"><h2>Warmtepomp</h2><p class="note">Op welke aanvoertemperatuur de warmtepomp moet draaien en welke past, bij ${fmt(c.total / 1000, 2)} kW warmteverlies${save > 0 ? ` (na de aangevinkte verbeteradviezen ${fmt((c.total - save) / 1000, 2)} kW)` : ''}. Wat hij per jaar verbruikt en kost, staat onder <button class="crumb" data-act="gotab" data-tab="kost">Verbruik</button>.</p></div>
+  ${fitHtml(c)}
   ${curveHtml()}
   ${dhwHtml()}
   ${hpSectionHtml(c)}`;

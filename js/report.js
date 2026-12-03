@@ -107,6 +107,7 @@ function reportHpHtml(c) {
   if (cur && !list.includes(cur)) list.unshift(cur);
   let h = `<section class="rsec"><h2>Warmtepomp</h2>
     <p>${save > 0 ? `Beoordeeld op het warmteverlies na de gekozen maatregelen. ` : ''}Warmteverlies bij ${nv(te, 0)} °C: <b>${fmt(L.at(te), 2)} kW</b>; bij +10 °C: <b>${fmt(L.at(10), 2)} kW</b>. Een geschikte warmtepomp levert bij ${nv(te, 0)} °C minstens het warmteverlies, en kan bij +10 °C terugregelen tot onder het warmteverlies, zodat de kans op pendelen klein is.</p>`;
+  h += `<h3>Geschikt voor een warmtepomp?</h3>${fitHtml(c, true)}`;
   if (cur)
     h += `<h3>Gekozen: ${esc(cur.h.merk)} ${esc(cur.h.model)}</h3>${hpChartHtml(cur.h, cur.j, L, L0)}${cur.h.bron ? `<p class="note">Bron: ${esc(cur.h.bron)}</p>` : ''}`;
   const alt = `<div class="repblock"><h3>${good.length ? 'Geschikte warmtepompen en alternatieven' : 'Warmtepompen die het verlies dekken'}</h3>

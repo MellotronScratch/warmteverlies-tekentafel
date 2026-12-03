@@ -367,12 +367,18 @@ function roomEmit(room, ts, tr) {
    stairwell) share their warmth. For the emitters they count as one zone: the heat loss of all rooms together against the
    output of all radiators and floor heating in them. ISSO 51 also allows open-connected rooms to be taken as one room. */
 let _zoneKey = '',
-  _zones = null;
+  _zones = null,
+  _zoneObjs = [];
 function heatZones() {
   const key = JSON.stringify(
-    P.rooms.map(r => [r.id, r.floorId, r.spanTo, r.heated, r.pts, r.walls.map(w => [w.cuts, w.segs.map(s => s.adj)])])
-  );
-  if (key === _zoneKey && _zones) return _zones;
+      P.rooms.map(r => [r.id, r.floorId, r.spanTo, r.heated, r.pts, r.walls.map(w => [w.cuts, w.segs.map(s => s.adj)])])
+    ),
+    // the zones hold the room and emitter objects themselves: after undo, another project or a new or removed
+    // emitter those are other objects, also when the drawing is the same
+    objs = P.rooms.flatMap(r => [r, ...(r.emitters || [])]);
+  if (key === _zoneKey && _zones && objs.length === _zoneObjs.length && objs.every((o, i) => o === _zoneObjs[i]))
+    return _zones;
+  _zoneObjs = objs;
   const heated = P.rooms.filter(r => r.heated !== false),
     up = {};
   heated.forEach(r => (up[r.id] = r.id));
@@ -419,13 +425,15 @@ function heatZones() {
 const zoneOf = room => heatZones().get(room.id) || null;
 // all zones, in the order of their first room
 const zoneList = () => [...new Set(P.rooms.map(r => zoneOf(r)).filter(Boolean))];
-// the heat loss the installation is designed for: with ticked improvement measures (Resultaten › Verbeteradviezen)
+// the heat loss the installation is designed for (sel: another choice of measures than the ticked ones): with ticked improvement measures (Resultaten › Verbeteradviezen)
 // the loss after those measures. Per construction with a ticked measure: its own U after the measure, otherwise the
 // U from the advice rules (only when the construction is above the threshold, as in computeAdvice).
-function designTo() {
+function designTo(sel) {
   const R = P.settings.advice || {},
-    to = {};
-  Object.keys(P.advSel || {}).forEach(id => {
+    to = {},
+    on = sel || P.advSel || {};
+  Object.keys(on).forEach(id => {
+    if (!on[id]) return;
     const con = conById(id);
     if (!con) return;
     const own = measU(con),

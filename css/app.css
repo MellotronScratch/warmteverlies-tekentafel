@@ -1000,6 +1000,20 @@ table.calc tr.miss td {
   border-radius: var(--r);
   padding: 6px 9px;
 }
+.okbox {
+  font-size: 14px;
+  color: var(--ink);
+  border-left: 4px solid var(--ok);
+  background: color-mix(in srgb, var(--ok) 8%, transparent);
+  border-radius: var(--r);
+  padding: 6px 9px;
+}
+.fit p {
+  margin: 0 0 6px;
+}
+.fit p:last-child {
+  margin: 0;
+}
 .det {
   display: flex;
   flex-direction: column;
