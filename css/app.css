@@ -1891,6 +1891,12 @@ a.linkrow {
 .rsec {
   margin-top: 26px;
 }
+/* where a new page starts when printed; on screen a thin line */
+.rsec.page {
+  margin-top: 36px;
+  padding-top: 14px;
+  border-top: 1px dashed var(--line);
+}
 .repblock {
   break-inside: avoid;
 }
@@ -1994,7 +2000,21 @@ a.linkrow {
 }
 @media print {
   @page {
-    margin: 14mm;
+    margin: 14mm 14mm 16mm;
+    @bottom-left {
+      content: 'Warmtepomp Tekentafel';
+      font:
+        9px 'Source Sans 3',
+        sans-serif;
+      color: #535353;
+    }
+    @bottom-right {
+      content: 'Pagina ' counter(page) ' van ' counter(pages);
+      font:
+        9px 'Source Sans 3',
+        sans-serif;
+      color: #535353;
+    }
   }
   body.rep-open > *:not(.report) {
     display: none !important;
@@ -2058,6 +2078,12 @@ a.linkrow {
   }
   .rsec {
     break-before: auto;
+  }
+  .rsec.page {
+    break-before: page;
+    margin-top: 0;
+    padding-top: 0;
+    border-top: 0;
   }
   .rsec > h2 {
     break-after: avoid;

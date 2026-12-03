@@ -105,8 +105,8 @@ function reportHpHtml(c) {
     if (list.length < 4 && !list.includes(r)) list.push(r);
   });
   if (cur && !list.includes(cur)) list.unshift(cur);
-  let h = `<section class="rsec"><h2>Warmtepomp</h2>
-    <p>${save > 0 ? `Beoordeeld op het warmteverlies na de gekozen maatregelen. ` : ''}Warmteverlies bij ${nv(te, 0)} °C: <b>${fmt(L.at(te), 2)} kW</b>; bij +10 °C: <b>${fmt(L.at(10), 2)} kW</b>. Een geschikte warmtepomp levert bij ${nv(te, 0)} °C minstens het warmteverlies, en kan bij +10 °C terugregelen tot onder het warmteverlies, zodat de kans op pendelen klein is.</p>`;
+  let h = `<section class="rsec page"><h2>Warmtepomp</h2>
+    <p>${save > 0 ? `Beoordeeld op het warmteverlies na de gekozen maatregelen. ` : ''}Warmteverlies bij ${nv(te, 0)} °C: <b>${fmt(L.at(te), 2)} kW</b>; bij +10 °C: <b>${fmt(L.at(10), 2)} kW</b>. Een geschikte warmtepomp levert bij ${nv(te, 0)} °C minstens het warmteverlies, en kan bij +10 °C terugregelen tot onder het warmteverlies, zodat de kans op pendelen klein is. ${good.length ? 'Andere warmtepompen die passen' : 'Warmtepompen die het verlies dekken'} staan in de bijlage <i>Alternatieve warmtepompen</i>.</p>`;
   h += `<h3>Geschikt voor een warmtepomp?</h3>${fitHtml(c, true)}`;
   if (cur)
     h += `<h3>Gekozen: ${esc(cur.h.merk)} ${esc(cur.h.model)}</h3>${hpChartHtml(cur.h, cur.j, L, L0)}${cur.h.bron ? `<p class="note">Bron: ${esc(cur.h.bron)}</p>` : ''}`;
@@ -121,7 +121,7 @@ function reportHpHtml(c) {
       .join('')}
     </tbody></table></div>
     <p class="note">Gesorteerd op hoe goed de warmtepomp past: hoeveel te groot bij de ontwerptemperatuur, en hoeveel het minimum bij +10 °C boven het verlies ligt. <i>Kans op pendelen vanaf</i>: vanaf die buitentemperatuur is het minimale vermogen groter dan het warmteverlies en gaat de warmtepomp af en toe uit. Met genoeg waterinhoud in het systeem zijn die periodes lang en valt het mee. * doorgerekend buiten de opgegeven meetpunten.</p>`;
-  h += `<p class="note">${good.length ? 'Andere warmtepompen die passen' : 'Warmtepompen die het verlies dekken'} staan in de bijlage <i>Alternatieve warmtepompen</i>.</p></section>`;
+  h += `</section>`;
   return { main: h, alt: `<section class="rsec appx"><h2>Alternatieve warmtepompen</h2>${alt}</section>` };
 }
 
@@ -162,7 +162,7 @@ function reportHtml() {
     </tbody></table>${balanceHtml()}</section>`;
   // plattegronden
   if (box)
-    h += `<section class="rsec"><h2>Plattegronden</h2><div class="repplans">${P.floors
+    h += `<section class="rsec page"><h2>Plattegronden</h2><div class="repplans">${P.floors
       .filter(f => P.rooms.some(r => r.floorId === f.id))
       .map(f => {
         // side by side when two fit next to each other on the page (about 370 wide each), otherwise the full width
@@ -174,7 +174,7 @@ function reportHtml() {
         ''
       )}</div><p class="note">Blauw: radiatoren, convectoren en vloerverwarming. Rood: leidingen${N && N.index ? ', oranje het indexcircuit' : ''}. Gestippeld: onverwarmde ruimte.</p></section>`;
   // overzicht
-  h += `<section class="rsec"><h2>Warmteverlies per ruimte</h2><table class="calc"><thead><tr><th>Ruimte</th><th>θi °C</th><th>A m²</th><th>Transmissie W</th><th>Lucht W</th><th>Totaal W</th><th>W/m²</th></tr></thead><tbody>`;
+  h += `<section class="rsec page"><h2>Warmteverlies per ruimte</h2><table class="calc"><thead><tr><th>Ruimte</th><th>θi °C</th><th>A m²</th><th>Transmissie W</th><th>Lucht W</th><th>Totaal W</th><th>W/m²</th></tr></thead><tbody>`;
   P.floors.forEach(f => {
     const per = c.per.filter(x => x.room.floorId === f.id);
     if (!per.length) return;
@@ -187,6 +187,18 @@ function reportHtml() {
   });
   h += `<tr class="sum"><td>Totaal</td><td></td><td>${fmt(Af, 1)}</td><td>${fmtW(c.per.reduce((a, x) => a + x.c.trans, 0))}</td><td>${fmtW(c.per.reduce((a, x) => a + x.c.vent + x.c.inf, 0))}</td><td>${fmtW(c.total)}</td><td>${Af > 0 ? fmtW(c.total / Af) : ''}</td></tr></tbody></table>
     <p class="note">Vereenvoudigde methode naar NEN-EN 12831 / ISSO 51: transmissie A × (U + ΔU) × Δθ, ventilatie 0,335 × q × (θi − θtoevoer), infiltratie 0,335 × qi × (θi − θe). Zonder opwarmtoeslag. De som is een bovengrens voor de opwekker. De berekening per ruimte en de opbouw van de constructies staan in de bijlagen achterin.</p></section>`;
+  // verbeteradviezen
+  const adv = computeAdvice(c),
+    chosen = adv.filter(a => P.advSel[a.con.id]);
+  if (adv.length)
+    h += `<section class="rsec"><h2>Verbeteradviezen</h2><table class="calc"><thead><tr><th>Maatregel</th><th>U nu → na</th><th>A m²</th><th>Besparing W</th></tr></thead><tbody>${adv
+      .map(
+        a =>
+          `<tr${P.advSel[a.con.id] ? ' class="sum"' : ''}><td>${esc(a.label)}${P.advSel[a.con.id] ? ' <small>meegenomen</small>' : ''}<small>${esc(a.con.name)} · ${[...a.rooms].map(esc).join(', ')}</small></td><td>${nv(a.con.U, 3)} → ${nv(a.to, 3)}${a.own ? '<small>eigen maatregel</small>' : ''}</td><td>${fmt(a.A, 1)}</td><td>${fmtW(a.dW)}</td></tr>`
+      )
+      .join(
+        ''
+      )}</tbody></table>${chosen.length ? `<p>Met de meegenomen maatregelen: ${fmt((c.total - adviceSaving(c, adv)) / 1000, 2)} kW in plaats van ${fmt(c.total / 1000, 2)} kW.</p>${savingHtml(c, adviceSaving(c, adv), true)}` : ''}</section>`;
   // appendices: the details nobody reads first (calculation per room, constructions, other heat pumps)
   const mainH = h;
   h = '';
@@ -233,7 +245,7 @@ function reportHtml() {
   // afgifte
   const ems = P.rooms.flatMap(r => (r.emitters || []).map(em => ({ r, em })));
   if (ems.length) {
-    h += `<section class="rsec"><h2>Afgifte</h2><table class="calc"><thead><tr><th>Ruimte / element</th><th>Soort</th><th>Nominaal</th><th>Bij ${nv(S.twSup, 0)}/${fmt(tRet(), 0)} °C</th><th>Aansluitleiding</th></tr></thead><tbody>`;
+    h += `<section class="rsec page"><h2>Afgifte</h2><table class="calc"><thead><tr><th>Ruimte / element</th><th>Soort</th><th>Nominaal</th><th>Bij ${nv(S.twSup, 0)}/${fmt(tRet(), 0)} °C</th><th>Aansluitleiding</th></tr></thead><tbody>`;
     ems.forEach(({ r, em }) => {
       const o = emOutput(em, r),
         pc = pipeCheck(em, o, N);
@@ -245,25 +257,13 @@ function reportHtml() {
   }
   // leidingnet
   if (N && N.root)
-    h += `<section class="rsec"><h2>Leidingnet</h2><div class="repschema">${schemaSvg(N)}</div>${networkHtml(true)}${volumeHtml()}</section>`;
-  // verbeteradviezen
-  const adv = computeAdvice(c),
-    chosen = adv.filter(a => P.advSel[a.con.id]);
-  if (adv.length)
-    h += `<section class="rsec"><h2>Verbeteradviezen</h2><table class="calc"><thead><tr><th>Maatregel</th><th>U nu → na</th><th>A m²</th><th>Besparing W</th></tr></thead><tbody>${adv
-      .map(
-        a =>
-          `<tr${P.advSel[a.con.id] ? ' class="sum"' : ''}><td>${esc(a.label)}${P.advSel[a.con.id] ? ' <small>meegenomen</small>' : ''}<small>${esc(a.con.name)} · ${[...a.rooms].map(esc).join(', ')}</small></td><td>${nv(a.con.U, 3)} → ${nv(a.to, 3)}${a.own ? '<small>eigen maatregel</small>' : ''}</td><td>${fmt(a.A, 1)}</td><td>${fmtW(a.dW)}</td></tr>`
-      )
-      .join(
-        ''
-      )}</tbody></table>${chosen.length ? `<p>Met de meegenomen maatregelen: ${fmt((c.total - adviceSaving(c, adv)) / 1000, 2)} kW in plaats van ${fmt(c.total / 1000, 2)} kW.</p>${savingHtml(c, adviceSaving(c, adv), true)}` : ''}</section>`;
+    h += `<section class="rsec page"><h2>Leidingnet</h2><div class="repschema">${schemaSvg(N)}</div>${networkHtml(true)}${volumeHtml()}</section>`;
   const hp = reportHpHtml(c);
   h += hp.main;
   if (hp.alt) appx.push(hp.alt);
   const yr = annualHtml(c, true);
   if (yr)
-    h += `<section class="rsec"><h2>Jaarverbruik en kosten</h2>${yr.replace('<h3>Jaarverbruik</h3>', '').replace(' Wat dit verbruik kost, staat hieronder.', '')}<h3>Kosten per jaar</h3>${costTableHtml(c, true)}<p class="note">Gerekend met stroom € ${fmt(priceEl(), 3)} per kWh, gas € ${fmt(priceGas(), 3)} per m³${S.pEl == null || S.pGas == null ? ` (${S.pEl == null && S.pGas == null ? '' : 'deels '}gemiddelde van het CBS${PRICES.maandNaam ? ' over ' + esc(PRICES.maandNaam) : ''})` : ''}${S.gasFix > 0 ? `, vaste kosten gas € ${fmt(S.gasFix, 0)} per jaar` : ''}, een cv-ketel met ${fmt(S.etaGas * 100, 0)}% rendement en een stookgrens van ${nv(S.stook, 1)} °C.</p></section>`;
+    h += `<section class="rsec page"><h2>Jaarverbruik en kosten</h2>${yr.replace('<h3>Jaarverbruik</h3>', '').replace(' Wat dit verbruik kost, staat hieronder.', '')}<h3>Kosten per jaar</h3>${costTableHtml(c, true)}<p class="note">Gerekend met stroom € ${fmt(priceEl(), 3)} per kWh, gas € ${fmt(priceGas(), 3)} per m³${S.pEl == null || S.pGas == null ? ` (${S.pEl == null && S.pGas == null ? '' : 'deels '}gemiddelde van het CBS${PRICES.maandNaam ? ' over ' + esc(PRICES.maandNaam) : ''})` : ''}${S.gasFix > 0 ? `, vaste kosten gas € ${fmt(S.gasFix, 0)} per jaar` : ''}, een cv-ketel met ${fmt(S.etaGas * 100, 0)}% rendement en een stookgrens van ${nv(S.stook, 1)} °C.</p></section>`;
   // the appendices, numbered A, B, C
   let n = 0;
   const bij = appx
