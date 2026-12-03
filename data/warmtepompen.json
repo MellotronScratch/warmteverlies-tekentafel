@@ -2098,6 +2098,81 @@
           "cop": 2.13
         }
       ]
+    },
+    {
+      "id": "daikin-altherma-4-h-06",
+      "merk": "Daikin",
+      "model": "Altherma 4 H EPSK06AV3 (6 kW)",
+      "type": "lucht/water",
+      "aanvoer": 35,
+      "bron": "Heat Pump Keymark-rapport DAIKIN ALTHERMA 4 H ECH2O 06-10 kW 300L (1ph), EN 14825, gemiddeld klimaat, 35 °C: maximum bij −10 °C = geleverd vermogen bij TOL (−10 °C); minimum bij +7 en +12 °C = geleverd vermogen daar (hoger dan de vraag, dus het laagste waar hij naartoe kan); maximum bij +7 °C = nominaal vermogen A7/W35 volgens Daikin (ondergrens, het echte maximum is hoger); minimum bij −10 °C gelijk aan dat bij +12 °C (geschat)",
+      "punten": [
+        {
+          "buiten": -10,
+          "min": 2.9,
+          "max": 5.8
+        },
+        {
+          "buiten": 7,
+          "min": 2.5,
+          "max": 5.81
+        },
+        {
+          "buiten": 12,
+          "min": 2.9,
+          "max": 5.81
+        }
+      ]
+    },
+    {
+      "id": "daikin-altherma-4-h-08",
+      "merk": "Daikin",
+      "model": "Altherma 4 H EPSK08AV3 (8 kW)",
+      "type": "lucht/water",
+      "aanvoer": 35,
+      "bron": "Heat Pump Keymark-rapport DAIKIN ALTHERMA 4 H ECH2O 06-10 kW 300L (1ph), EN 14825, gemiddeld klimaat, 35 °C: maximum bij −10 °C = geleverd vermogen bij TOL (−10 °C); minimum bij +7 en +12 °C = geleverd vermogen daar (hoger dan de vraag, dus het laagste waar hij naartoe kan); maximum bij +7 °C = nominaal vermogen A7/W35 volgens Daikin (ondergrens, het echte maximum is hoger); minimum bij −10 °C gelijk aan dat bij +12 °C (geschat)",
+      "punten": [
+        {
+          "buiten": -10,
+          "min": 2.9,
+          "max": 7.4
+        },
+        {
+          "buiten": 7,
+          "min": 2.7,
+          "max": 7.62
+        },
+        {
+          "buiten": 12,
+          "min": 2.9,
+          "max": 7.62
+        }
+      ]
+    },
+    {
+      "id": "daikin-altherma-4-h-10",
+      "merk": "Daikin",
+      "model": "Altherma 4 H EPSK10AV3 (10 kW)",
+      "type": "lucht/water",
+      "aanvoer": 35,
+      "bron": "Heat Pump Keymark-rapport DAIKIN ALTHERMA 4 H ECH2O 06-10 kW 300L (1ph), EN 14825, gemiddeld klimaat, 35 °C: maximum bij −10 °C = geleverd vermogen bij TOL (−10 °C); minimum bij +7 en +12 °C = geleverd vermogen daar (hoger dan de vraag, dus het laagste waar hij naartoe kan); maximum bij +7 °C = nominaal vermogen A7/W35 volgens Daikin (ondergrens, het echte maximum is hoger); minimum bij −10 °C gelijk aan dat bij +12 °C (geschat)",
+      "punten": [
+        {
+          "buiten": -10,
+          "min": 2.9,
+          "max": 8.3
+        },
+        {
+          "buiten": 7,
+          "min": 2.9,
+          "max": 8.3
+        },
+        {
+          "buiten": 12,
+          "min": 2.9,
+          "max": 8.3
+        }
+      ]
     }
   ]
 }
