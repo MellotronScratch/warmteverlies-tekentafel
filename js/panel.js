@@ -545,7 +545,7 @@ function matOptions(sel) {
       .join('')
   );
 }
-function xsecSvg(c, r) {
+function xsecSvg(c, r, rA) {
   const L = c.layers;
   if (!L.length) return '';
   const W = 360,
@@ -587,19 +587,30 @@ function xsecSvg(c, r) {
   const ti = 20,
     te = P.settings.te,
     y = t => top + ((ti - t) / Math.max(1, ti - te)) * hh;
-  const q = (ti - te) / r.Rlo;
-  let cur = ti - q * r.rsi;
-  const pts = [
-    [6, ti],
-    [pl, cur]
-  ];
-  L.forEach((l, i) => {
-    if (r.layers[i].active) cur -= q * r.layers[i].r;
-    else if (!r.layers[i].out) cur = te;
-    pts.push([xs[i + 1], cur]);
-  });
-  pts.push([W - 6, te]);
-  out += `<polyline points="${pts.map(p => p[0].toFixed(1) + ',' + y(p[1]).toFixed(1)).join(' ')}" fill="none" stroke="var(--heat)" stroke-width="2"/>`;
+  // the temperature through the wall: now, and with a measure a dashed line through the layers after the measure
+  const path = rr => {
+    const q = (ti - te) / rr.Rlo;
+    let cur = ti - q * rr.rsi;
+    const pts = [
+      [6, ti],
+      [pl, cur]
+    ];
+    L.forEach((l, i) => {
+      if (rr.layers[i].active) cur -= q * rr.layers[i].r;
+      else if (!rr.layers[i].out) cur = te;
+      pts.push([xs[i + 1], cur]);
+    });
+    pts.push([W - 6, te]);
+    return pts;
+  };
+  const pts = path(r),
+    line = (p, dash) =>
+      `<polyline points="${p.map(v => v[0].toFixed(1) + ',' + y(v[1]).toFixed(1)).join(' ')}" fill="none" stroke="var(--heat)" stroke-width="2" ${dash ? 'stroke-dasharray="5 3" opacity="0.85"' : ''}/>`;
+  out += line(pts);
+  if (rA) {
+    out += line(path(rA), true);
+    out += `<text x="${W - 4}" y="11" text-anchor="end">— nu · - - na maatregel</text>`;
+  }
   out += `<text x="4" y="${H - 8}">binnen ${nv(ti, 0)} °C</text><text x="${W - 4}" y="${H - 8}" text-anchor="end">buiten ${nv(te, 0)} °C</text>`;
   out += `<text x="${pl + 3}" y="11">${nv(pts[1][1], 1)} °C</text>`;
   return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Doorsnede met temperatuurverloop">${out}</svg>`;
@@ -625,7 +636,7 @@ function layerSummary(c, r, rA) {
     notes.push(
       `Inhomogene laag (stijlen of regels): gemiddelde van bovengrens ${fmt(r.Rup, 2)} en ondergrens ${fmt(r.Rlo, 2)} m²K/W.`
     );
-  return `<div class="xsec">${xsecSvg(c, r)}</div>
+  return `<div class="xsec">${xsecSvg(c, r, rA)}</div>
     <div class="det">Rsi ${fmt(r.rsi, 2)} + lagen ${fmt(r.Rc, 2)} + Rse ${fmt(r.rse, 2)} = RT ${fmt(r.RT, 2)} m²K/W<br><b>Rc = ${fmt(r.Rc, 2)} m²K/W · U = ${nv(r.U, 3)} W/m²K</b>${rA ? `<br>Na de maatregel: <b>Rc = ${fmt(rA.Rc, 2)} m²K/W · U = ${nv(rA.U, 3)} W/m²K</b>` : ''}</div>${rA ? `<p class="note">Het effect op het warmteverlies en de stookkosten staat bij de verbeteradviezen onder <button class="crumb" data-act="gotab" data-tab="res">Resultaten</button>.</p>` : ''}
     ${notes.map(n => `<p class="note">${n}</p>`).join('')}`;
 }
