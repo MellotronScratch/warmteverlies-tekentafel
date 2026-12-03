@@ -248,7 +248,7 @@ function reportHtml() {
   h += reportHpHtml(c);
   const yr = annualHtml(c, true);
   if (yr)
-    h += `<section class="rsec"><h2>Jaarverbruik en kosten</h2>${yr.replace('<h3>Jaarverbruik</h3>', '').replace(/ Wat dit verbruik kost, staat onder <button[^>]*>Kosten<\/button>\./, '')}<h3>Kosten per jaar</h3>${costTableHtml(c, true)}<p class="note">Gerekend met stroom € ${fmt(priceEl(), 3)} per kWh, gas € ${fmt(priceGas(), 3)} per m³${S.pEl == null || S.pGas == null ? ` (${S.pEl == null && S.pGas == null ? '' : 'deels '}gemiddelde van het CBS${PRICES.maandNaam ? ' over ' + esc(PRICES.maandNaam) : ''})` : ''}${S.gasFix > 0 ? `, vaste kosten gas € ${fmt(S.gasFix, 0)} per jaar` : ''}, een cv-ketel met ${fmt(S.etaGas * 100, 0)}% rendement en een stookgrens van ${nv(S.stook, 1)} °C.</p></section>`;
+    h += `<section class="rsec"><h2>Jaarverbruik en kosten</h2>${yr.replace('<h3>Jaarverbruik</h3>', '').replace(' Wat dit verbruik kost, staat hieronder.', '')}<h3>Kosten per jaar</h3>${costTableHtml(c, true)}<p class="note">Gerekend met stroom € ${fmt(priceEl(), 3)} per kWh, gas € ${fmt(priceGas(), 3)} per m³${S.pEl == null || S.pGas == null ? ` (${S.pEl == null && S.pGas == null ? '' : 'deels '}gemiddelde van het CBS${PRICES.maandNaam ? ' over ' + esc(PRICES.maandNaam) : ''})` : ''}${S.gasFix > 0 ? `, vaste kosten gas € ${fmt(S.gasFix, 0)} per jaar` : ''}, een cv-ketel met ${fmt(S.etaGas * 100, 0)}% rendement en een stookgrens van ${nv(S.stook, 1)} °C.</p></section>`;
   h += `<footer class="repfoot">Gemaakt met Warmtepomp Tekentafel · ${esc(date)}. Indicatieve berekening; controleer de uitkomst voordat je erop dimensioneert.</footer>`;
   return h;
 }
@@ -323,6 +323,8 @@ function balanceSheetHtml() {
 function openReport(kind) {
   const el = $('report');
   el.innerHTML = `<div class="reptools"><button class="btn primary" id="rep-print">Afdrukken of bewaren als PDF</button><button class="btn" id="rep-close">Sluiten ✕</button></div><article class="repdoc">${kind === 'inregel' ? balanceSheetHtml() : reportHtml()}</article>`;
+  // folded explanations are unfolded in the report
+  el.querySelectorAll('details.fold').forEach(d => (d.open = true));
   el.hidden = false;
   document.body.classList.add('rep-open');
   el.scrollTop = 0;

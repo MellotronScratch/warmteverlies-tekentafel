@@ -37,6 +37,23 @@ const OPEN_TIPS = new Set();
 const itip = (id, what) =>
   `<button type="button" class="itip" data-act="itip" data-tip="${id}" aria-expanded="${OPEN_TIPS.has(id)}" aria-controls="itx-${id}" title="Hoe komt de app hieraan?" aria-label="Uitleg: ${what}">i</button>`;
 const itipBox = (id, html) => `<div class="itxt" id="itx-${id}" ${OPEN_TIPS.has(id) ? '' : 'hidden'}>${html}</div>`;
+// a part that is folded away until you open it (longer explanations, the materials list); stays open when the panel
+// redraws. In the report everything is unfolded (see openReport).
+const OPEN_FOLDS = new Set();
+const fold = (id, summary, html) =>
+  `<details class="fold" data-fold="${id}" ${OPEN_FOLDS.has(id) ? 'open' : ''}><summary>${summary}</summary>${html}</details>`;
+const more = (id, html) => fold(id, 'Meer uitleg', html);
+document.addEventListener(
+  'toggle',
+  e => {
+    const d = e.target;
+    if (d && d.matches && d.matches('details.fold')) {
+      if (d.open) OPEN_FOLDS.add(d.dataset.fold);
+      else OPEN_FOLDS.delete(d.dataset.fold);
+    }
+  },
+  true
+);
 function numField(id, f, label, unit, val, d) {
   return `<label class="f" for="${id}">${label} <span class="u">${unit}</span><input class="in num" id="${id}" data-f="${f}" inputmode="decimal" value="${nv(val, d == null ? 3 : d)}"></label>`;
 }
@@ -292,7 +309,7 @@ function viewNone() {
   const c = calcAll();
   const fl = P.floors[floorIdx(curFloor)] || P.floors[0];
   const per = c.per.filter(x => x.room.floorId === curFloor);
-  return `${sanityHtml(c)}<div class="sec"><h2>${esc(P.name)}</h2><p class="note">Klik in de tekening op een ruimte of een wanddeel. Een nieuwe ruimte teken je met <b>Rechthoek</b> (R) of <b>Veelhoek</b> (P). Een wand die uit twee materialen bestaat, splits je met <b>Splits</b> (S). Een ruimte opdelen doe je met <b>Wand</b> (W): trek een lijn van rand naar rand. Wissel van verdieping met de knoppen boven de tekening of met PageUp en PageDown.</p></div>
+  return `<div class="sec"><h2>${esc(P.name)}</h2><p class="note">Klik in de tekening op een ruimte of een wanddeel. Een nieuwe ruimte teken je met <b>Rechthoek</b> (R) of <b>Veelhoek</b> (P). Een wand die uit twee materialen bestaat, splits je met <b>Splits</b> (S). Een ruimte opdelen doe je met <b>Wand</b> (W): trek een lijn van rand naar rand. Wissel van verdieping met de knoppen boven de tekening of met PageUp en PageDown.</p></div>
   ${per.length ? roomTableHtml(c, fl) : `<div class="sec"><h3>Ruimtes op ${esc(fl.name)}</h3><p class="note">Nog geen ruimtes. Kies Rechthoek en sleep in het tekenvlak.</p></div>`}
   ${P.example ? `<div class="sec"><p class="note">Dit is een voorbeeldproject met verzonnen waarden. Pas het aan, of start een leeg project onder <b>Project</b>.</p></div>` : ''}`;
 }
@@ -710,7 +727,7 @@ function viewMats() {
     })
   );
   const used = { has: id => !!usedIn[id] };
-  let h = `<div class="sec"><h3>Materialen</h3><p class="note">De λ-waarden zijn indicatieve rekenwaarden in W/mK. Gebruik voor isolatie de λD van het productblad of de waarde uit ubakus.</p>`;
+  let h = `<p class="note">De λ-waarden zijn indicatieve rekenwaarden in W/mK. Gebruik voor isolatie de λD van het productblad of de waarde uit ubakus.</p>`;
   P.materials.forEach(m => {
     h += `<div class="matrow"><input type="color" class="colorin" id="f-mat-${m.id}-c" data-f="mat.${m.id}.color" value="${esc(m.color)}" aria-label="Kleur"><input class="in grow" style="flex-basis:150px" id="f-mat-${m.id}-n" data-f="mat.${m.id}.name" value="${esc(m.name)}" aria-label="Naam materiaal">
     <select class="in" id="f-mat-${m.id}-t" data-f="mat.${m.id}.type" aria-label="Soort"><option value="lambda" ${m.type === 'lambda' ? 'selected' : ''}>λ</option><option value="R" ${m.type === 'R' ? 'selected' : ''}>vaste R</option><option value="spouw" ${m.type === 'spouw' ? 'selected' : ''}>luchtspouw</option></select>
@@ -721,7 +738,10 @@ function viewMats() {
         : ''
     }`;
   });
-  return h + `<div class="row"><button class="btn small" data-act="addmat">+ Materiaal</button></div></div>`;
+  h += `<div class="row"><button class="btn small" data-act="addmat">+ Materiaal</button></div>`;
+  const n = P.materials.length,
+    nu = P.materials.filter(m => used.has(m.id)).length;
+  return `<div class="sec"><h3>Materialen</h3>${fold('mats', `Materialen bekijken en aanpassen (${n}, waarvan ${nu} in gebruik)`, h)}</div>`;
 }
 // every place a construction is used: wall parts, windows and doors, floors, ceilings and sloped roof surfaces
 function conUses() {

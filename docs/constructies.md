@@ -35,7 +35,7 @@ Een paar dingen om op te letten:
 - **Stijlen of regels**: zit de isolatie tussen houten stijlen, kies dan bij die laag **+ stijlen, regels of metal studs** en vul het aandeel hout in, bijvoorbeeld 10 %. De app rekent dan met het gemiddelde van de boven- en ondergrens.
 - **Metal stud (gipswanden)**: bouw de wand op als gipskartonplaat, isolatie en gipskartonplaat. Voeg aan de isolatielaag stijlen toe met het materiaal *Staal (metal stud-profiel)* en een aandeel van ongeveer 0,1 %. Dat hoort bij een profiel van 0,6 mm dik op 600 mm hart-op-hart. Het staal geleidt zo goed dat de Rc daardoor ongeveer een kwart lager uitvalt. Neem de uitkomst als schatting: NEN-EN-ISO 6946 is niet bedoeld voor metaal dat door de isolatie heen loopt.
 - **Lagen uitzetten**: met het vinkje voor een laag zet je die laag aan of uit. Een laag die uit staat, telt niet mee, alsof hij er niet is. Handig om snel iets te proberen; wil je de besparing van een maatregel zien, gebruik dan een eigen maatregel (hieronder).
-- **Materialen**: onderaan het tabblad staat de materialenlijst met indicatieve λ-waarden. Pas ze aan of voeg materialen toe. Neem voor isolatie liefst de λD van het productblad.
+- **Materialen**: onderaan het tabblad staat de materialenlijst met indicatieve λ-waarden; klik op **Materialen bekijken en aanpassen** om hem te openen. Pas ze aan of voeg materialen toe. Neem voor isolatie liefst de λD van het productblad.
 - **Binnenwanden**: vink *Aan beide kanten binnen* aan. Dan geldt aan beide kanten de binnen-overgangsweerstand.
 
 De doorsnede bovenaan de kaart toont het temperatuurverloop door de wand bij de ontwerptemperatuur. Lagen die niet meetellen worden lichter weergegeven.

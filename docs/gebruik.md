@@ -16,11 +16,13 @@ Het paneel heeft zeven tabbladen. Is het paneel smal, dan staan ze op twee regel
 - **Selectie**: wat je in de tekening hebt aangeklikt. Is er niets aangeklikt, dan staat hier een tabel met de ruimtes op de verdieping waar je bent.
 - **Constructies**: wanden, ramen, vloeren en daken met hun U-waarde.
 - **Ventilatie**: ventilatie en infiltratie.
-- **Installatie**: afgifte, leidingnet, thermostaatkranen en appendages.
-- **Warmtepomp**: stooklijn, warm tapwater, warmtepompkeuze met grafiek, jaarverbruik en systeeminhoud.
-- **Kosten**: wat de warmtepomp per jaar kost tegenover gas, met de stroom- en gasprijs en de vaste kosten van de gasaansluiting.
-- **Resultaten**: het warmteverlies per ruimte in één tabel per verdieping (met een balkje voor het aandeel van schil, ramen en deuren, en lucht), het woonoppervlak en de verbeteradviezen. Bovenaan staat **Om na te kijken** als de app iets ziet dat vaak per ongeluk gebeurt (zie hieronder).
-- **Project**: verdiepingen, rekenwaarden en je projecten.
+- **Installatie**: afgifte, voorstellen bij te weinig afgifte, leidingnet, thermostaatkranen, appendages en systeeminhoud.
+- **Warmtepomp**: stooklijn, warm tapwater en de warmtepompkeuze met grafiek.
+- **Verbruik**: het jaarverbruik aan warmte, stroom en gas, en wat dat kost met de warmtepomp tegenover een cv-ketel, met de stroom- en gasprijs en de vaste kosten van de gasaansluiting.
+- **Resultaten**: de aandachtspunten (staat er een ⚠ op de tab, dan is er iets om na te kijken), het warmteverlies per ruimte in één tabel per verdieping (met een balkje voor het aandeel van schil, ramen en deuren, en lucht), het woonoppervlak en de verbeteradviezen. Bovenaan staat **Om na te kijken** als de app iets ziet dat vaak per ongeluk gebeurt (zie hieronder).
+- **Project**: verdiepingen, rekenwaarden en je projecten, met importeren en exporteren (JSON, CSV en heatlossjs).
+
+Lange uitleg staat in het paneel ingeklapt: de eerste zin is zichtbaar, de rest opent met **Meer uitleg**. In het rapport en in deze handleiding staat alles voluit.
 
 Met **Lagen** boven de tekening zet je leidingen en warmtepomp, radiatoren en vloerverwarming, luchtstromen, trappen en de onderlegger aan of uit. Zo werk je rustiger aan de ruimtes en wanden. Kies je een gereedschap voor iets wat uit staat, zoals *Leiding*, dan komt die laag vanzelf terug.
 

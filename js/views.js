@@ -10,7 +10,8 @@ function sanityHtml(c) {
     );
   if (!(+S.flow > 0) && S.twSup <= S.twRet)
     w.push('De aanvoertemperatuur is niet hoger dan de retourtemperatuur. Controleer het afgiftesysteem.');
-  const neg = c.per.filter(x => x.c.total < -1);
+  // a little negative is fine: heat from a warmer room next door (a bathroom at 22 °C beside a landing at 20 °C)
+  const neg = c.per.filter(x => x.c.total < -50);
   if (neg.length)
     w.push(
       `Negatief warmteverlies in ${neg.map(x => `<button class="crumb" data-act="selroom" data-r="${x.room.id}">${esc(x.room.name)}</button>`).join(', ')}. Dat wijst op een invoerfout, bijvoorbeeld een te hoge temperatuur van een buurruimte of van de ventilatielucht.`
@@ -38,25 +39,26 @@ function livingHtml() {
 // Installatie: afgifte, leidingnet, thermostaatkranen en appendages
 function viewInst() {
   const c = calcAll();
-  return `<div class="sec"><h2>Installatie</h2><p class="note">Hoe de warmte in de ruimtes komt: radiatoren, convectoren en vloerverwarming, de aanvoertemperatuur en het leidingnet. Stooklijn, warmtepompkeuze, jaarverbruik en systeeminhoud staan onder <button class="crumb" data-act="gotab" data-tab="wp">Warmtepomp</button>.</p></div>
+  return `<div class="sec"><h2>Installatie</h2><p class="note">Hoe de warmte in de ruimtes komt: radiatoren, convectoren en vloerverwarming, de aanvoertemperatuur en het leidingnet. De stooklijn en de warmtepompkeuze staan onder <button class="crumb" data-act="gotab" data-tab="wp">Warmtepomp</button>.</p></div>
   ${emitOverviewHtml(c)}
   ${shortageSummaryHtml(c)}
-  ${networkHtml()}`;
+  ${networkHtml()}
+  ${volumeHtml()}`;
 }
-// Warmtepomp: stooklijn, keuze met grafiek, jaarverbruik en kosten, systeeminhoud
+// Warmtepomp: stooklijn, warm tapwater en de keuze van de warmtepomp
 function viewWp() {
   const c = calcAll(),
     save = adviceSaving(c);
-  return `<div class="sec"><h2>Warmtepomp</h2><p class="note">Welke warmtepomp past, op welke aanvoertemperatuur hij moet draaien en wat hij per jaar verbruikt. Wat dat kost, staat onder <button class="crumb" data-act="gotab" data-tab="kost">Kosten</button>. Hij rekent met het warmteverlies onder <button class="crumb" data-act="gotab" data-tab="res">Resultaten</button> (${fmt(c.total / 1000, 2)} kW${save > 0 ? `, na de aangevinkte verbeteradviezen ${fmt((c.total - save) / 1000, 2)} kW` : ''}) en met de afgifte onder <button class="crumb" data-act="gotab" data-tab="inst">Installatie</button>.</p></div>
+  return `<div class="sec"><h2>Warmtepomp</h2><p class="note">Op welke aanvoertemperatuur de warmtepomp moet draaien en welke past, bij ${fmt(c.total / 1000, 2)} kW warmteverlies${save > 0 ? ` (na de aangevinkte verbeteradviezen ${fmt((c.total - save) / 1000, 2)} kW)` : ''}. Wat hij per jaar verbruikt en kost, staat onder <button class="crumb" data-act="gotab" data-tab="kost">Verbruik</button>.</p></div>
   ${curveHtml()}
   ${dhwHtml()}
-  ${hpSectionHtml(c)}
-  ${annualHtml(c)}
-  ${volumeHtml()}`;
+  ${hpSectionHtml(c)}`;
 }
+// Verbruik: jaarverbruik, kosten, prijzen en de vergelijking met gas
 function viewCost() {
   const c = calcAll();
-  return `<div class="sec"><h2>Kosten</h2><p class="note">Wat verwarmen en warm tapwater per jaar kosten met de warmtepomp, en ter vergelijking met gas. Het verbruik zelf staat onder <button class="crumb" data-act="gotab" data-tab="wp">Warmtepomp</button>.</p></div>
+  return `<div class="sec"><h2>Verbruik en kosten</h2><p class="note">Wat het huis per jaar verbruikt aan warmte, stroom en gas, en wat dat kost met de warmtepomp en ter vergelijking met een cv-ketel.</p></div>
+  ${annualHtml(c)}
   ${costHtml(c)}`;
 }
 // the heat loss per room as one compact table, per floor: under each name a thin bar as long as the room's share of the
@@ -109,11 +111,7 @@ function viewRes() {
   ${roomTableHtml(c)}
   ${livingHtml()}
   ${adviceHtml(c)}
-  <div class="sec"><p class="note">Afgifte en het leidingnet staan onder <button class="crumb" data-act="gotab" data-tab="inst">Installatie</button>; stooklijn, warmtepompkeuze, jaarverbruik en systeeminhoud onder <button class="crumb" data-act="gotab" data-tab="wp">Warmtepomp</button>; de kosten onder <button class="crumb" data-act="gotab" data-tab="kost">Kosten</button>.</p></div>
-  <div class="sec"><h3>Ventilatie</h3>${balanceHtml()}</div>
-  <div class="row"><button class="btn small" data-act="csv">Download als CSV</button><button class="btn small" data-act="export-hljs">Exporteren naar heatlossjs</button></div>
-  <p class="note">Het totaal per ruimte is het vermogen dat de radiator of vloerverwarming daar moet leveren. De som is een bovengrens voor de opwekker: verlies tussen verwarmde ruimtes onderling valt in de praktijk deels tegen elkaar weg.</p>
-  <p class="note">Vereenvoudigde methode: transmissie (A × (U + ΔU) × Δθ), ventilatie (0,335 × q × (θi − θtoevoer)) en infiltratie (0,335 × qi × (θi − θe)). Grond rekent met een vaste vervangende temperatuur. Opwarmtoeslag en de exacte factoren uit ISSO 51 / NEN-EN 12831 zitten er nog niet in. Controleer de uitkomst voordat je erop dimensioneert.</p>`;
+  <div class="sec"><p class="note">Het totaal per ruimte is wat de afgifte daar moet leveren; de som is een bovengrens voor de warmtepomp. Hoe de app rekent, staat in de <a href="handleiding/rekenmethode/" target="_blank" rel="noopener">handleiding</a>. Exporteren (ook als CSV) doe je onder <button class="crumb" data-act="gotab" data-tab="set">Project</button>.</p></div>`;
   return h;
 }
 function ventBalance() {
@@ -143,8 +141,10 @@ function infOverlapHtml() {
 function ventSettingsHtml() {
   const S = P.settings,
     it = infTotal();
-  return `<div class="sec"><h3>Ventilatie</h3>
-    <label class="f" for="f-s-vs">Systeem<select class="in" id="f-s-vs" data-f="set.ventSys">${Object.entries(VENT_SYS)
+  return `<div class="sec"><h3>Systeem</h3>
+    <label class="f" for="f-s-vs">Ventilatiesysteem<select class="in" id="f-s-vs" data-f="set.ventSys">${Object.entries(
+      VENT_SYS
+    )
       .map(([k, v]) => `<option value="${k}" ${S.ventSys === k ? 'selected' : ''}>${v}</option>`)
       .join('')}</select></label>
     <div class="fields">${S.ventSys === 'D' ? numField('f-s-eta', 'set.eta', 'WTW-rendement η', '0–1', S.eta, 3) : ''}${numField('f-s-tr', 'set.tRet', 'Afvoer- en overstroomlucht', '°C', S.tRet, 1)}</div>
@@ -224,7 +224,6 @@ function transferRow(t) {
 function viewVent() {
   const S = P.settings;
   let h = `<div class="sec"><h2>Ventilatie</h2><p class="note">Kies het ventilatiesysteem en vul per ruimte de luchthoeveelheden in. Dat kan hieronder in één overzicht, of per ruimte onder Selectie.</p></div>
-  ${sanityHtml(calcAll())}
   ${ventSettingsHtml()}
   <div class="sec"><h3>Debieten per ruimte</h3><div class="tablewrap"><table class="calc"><thead><tr><th>Ruimte</th><th>θi</th><th>${S.ventSys === 'D' ? 'Inblaas' : 'Toevoer'} m³/h</th><th>Afzuig m³/h</th><th>Stroomt naar</th><th>Over&shy;stroom in/uit</th><th>Φ W</th></tr></thead><tbody>`;
   P.floors.forEach(f => {
@@ -281,7 +280,7 @@ function viewSet() {
     <p class="note">Teken ruimtes hart-op-hart (wanden vallen samen) of op binnenmaat. Twee evenwijdige wanden binnen de maximale wanddikte gelden als gedeelde wand.</p></div>
   <div class="sec"><h3>Projecten</h3>${list.map(p => `<button class="linkrow" data-act="openproj" data-p="${p.id}"><span>${esc(p.name)}${p.id === P.id ? ' <span class="note">· geopend</span>' : ''}</span><span class="note">${p.rooms.length} ruimte${p.rooms.length === 1 ? '' : 's'}</span></button>`).join('')}
     <div class="row"><button class="btn small" data-act="newproj">+ Leeg project</button><button class="btn small" data-act="dupproj">Kopie maken</button><button class="btn small" data-act="import">Importeren (.json)</button><button class="btn small" data-act="export">Exporteren (.json)</button></div>
-    <div class="row"><button class="btn small" data-act="export-hljs">Exporteren naar heatlossjs</button></div>
+    <div class="row"><button class="btn small" data-act="csv">Warmteverlies als CSV</button><button class="btn small" data-act="export-hljs">Exporteren naar heatlossjs</button></div>
     <p class="note">Het heatlossjs-bestand open je in <a href="https://github.com/trystanLea/heatlossjs" target="_blank" rel="noopener">heatlossjs</a> met Open. Daar kun je radiatoren, vloerverwarming en de warmtepomp doorrekenen. De tekening zit in het bestand: importeer je het hier weer, dan komt alles terug en worden in heatlossjs gewijzigde temperaturen en U-waarden overgenomen. Een heatlossjs-bestand zonder tekening levert alleen de constructietypen op.</p>
     <div class="row">${confirmDel ? `<span class="note">“${esc(P.name)}” definitief verwijderen?</span><button class="btn small danger" data-act="delproj-yes">Ja, verwijderen</button><button class="btn small" data-act="delproj-no">Annuleren</button>` : `<button class="btn small danger" data-act="delproj" ${list.length < 2 ? 'disabled title="Er moet minstens één project blijven"' : ''}>Project verwijderen</button>`}</div>
     <p class="note" id="store-note">${storeNote()}</p></div>
@@ -293,10 +292,61 @@ function viewSet() {
       : ''
   }`;
 }
+// a ⚠ on the tab Resultaten when there are warnings or points to check, which are only shown there
+function resBadge() {
+  const b = document.querySelector('[data-tab="res"]');
+  if (!b) return;
+  let n = 0;
+  try {
+    const c = calcAll();
+    n = (sanityHtml(c) ? 1 : 0) + inputChecks(c).length;
+  } catch (_) {
+    n = 0;
+  }
+  b.classList.toggle('warn', n > 0);
+  b.title = n ? 'Er staan aandachtspunten onder Resultaten' : '';
+}
+// long explanations in the panel: the first sentence stays, the rest goes behind "Meer uitleg" (the report and the
+// manual keep the whole text). Warnings and the explanation boxes behind an (i) are left alone.
+const FOLD_NOTE = 300;
+function foldNotes(root) {
+  root.querySelectorAll('p.note').forEach(p => {
+    if (p.textContent.length < FOLD_NOTE || p.style.color || p.closest('details, .itxt, .warnbox')) return;
+    // the first ". " in a text node directly in the paragraph ends the first sentence
+    let cut = null;
+    for (const n of p.childNodes) {
+      if (n.nodeType !== 3) continue;
+      const i = n.textContent.search(/[.:] (?=[A-Z0-9À-Ý(])/);
+      if (i >= 0 && p.textContent.indexOf(n.textContent) < 220) {
+        cut = { n, i: i + 1 };
+        break;
+      }
+    }
+    if (!cut) return;
+    const rest = cut.n.splitText(cut.i),
+      id = 'n:' + p.textContent.slice(0, 40),
+      d = document.createElement('details'),
+      body = document.createElement('p');
+    d.className = 'fold inl';
+    d.dataset.fold = id;
+    if (OPEN_FOLDS.has(id)) d.open = true;
+    d.innerHTML = '<summary>Meer uitleg</summary>';
+    body.className = 'note';
+    let x = rest;
+    while (x) {
+      const nx = x.nextSibling;
+      body.appendChild(x);
+      x = nx;
+    }
+    d.appendChild(body);
+    p.after(d);
+  });
+}
 let conFocus = null;
 let panelKey = '';
 function renderPanel() {
   document.querySelectorAll('[data-tab]').forEach(b => b.setAttribute('aria-selected', String(b.dataset.tab === tab)));
+  resBadge();
   // keep the scroll position while editing the same thing; start at the top when something else is shown
   const key = tab + '|' + (tab === 'sel' && sel ? [sel.t, sel.r, sel.w, sel.s, sel.e, sel.i].join(':') : '');
   const st = key === panelKey ? pbody.scrollTop : 0,
@@ -325,6 +375,7 @@ function renderPanel() {
   else if (tab === 'res') h = viewRes();
   else h = viewSet();
   pbody.innerHTML = h;
+  foldNotes(pbody);
   pbody.scrollTop = st;
   const hl2 = pbody.querySelector('.hplist');
   if (hl2) {
@@ -1747,6 +1798,7 @@ const ACTIONS = {
     pushUndo();
     const m = { id: rid(), name: 'Nieuw materiaal', type: 'lambda', lambda: 0.04, R: 0, color: '#BBBBBB' };
     P.materials.push(m);
+    OPEN_FOLDS.add('mats');
     markDirty();
     renderAll();
     setTimeout(() => {

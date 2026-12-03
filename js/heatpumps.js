@@ -261,13 +261,13 @@ function adviceHtml(c) {
     h += `<p class="note">Geen adviezen: alle constructies aan de buitenkant, de grond of een onverwarmde ruimte zijn al beter dan de uitgangspunten hieronder.</p>`;
   else {
     h += `<p class="note">Constructies aan de buitenkant met een slechtere U-waarde dan de drempel. Vink een maatregel aan om hem mee te nemen; de warmtepompkeuze onder <button class="crumb" data-act="gotab" data-tab="wp">Warmtepomp</button> rekent dan met het warmteverlies na de maatregelen.</p>`;
-    list.forEach(a => {
-      const pct = c.total > 0 ? (a.dW / c.total) * 100 : 0;
-      const on = !!P.advSel[a.con.id];
-      h += `<div class="card ${on ? 'cur' : ''}"><div class="kh" style="display:flex;justify-content:space-between;gap:10px;align-items:baseline"><b>${esc(a.label)}</b><b style="font-size:18px;color:var(--ok);white-space:nowrap">−${fmtW(a.dW)} W</b></div>
-        <span class="note">${esc(a.con.name)}${a.own ? ', eigen maatregel' : ''}: U ${nv(a.con.U, 3)} → ${nv(a.to, 3)} W/m²K · ${fmt(a.A, 1)} m² in ${[...a.rooms].map(esc).join(', ')} · ${fmt(pct, 0)}% van het totaal</span>
-        <label class="chk"><input type="checkbox" id="f-adv-${a.con.id}" data-f="advsel.${a.con.id}" ${on ? 'checked' : ''}> Meenemen in de berekening</label></div>`;
-    });
+    // one compact row per measure: tick, what, U now → after, area, saving
+    h += `<div class="tablewrap"><table class="calc advtab"><thead><tr><th></th><th>Maatregel</th><th>U nu → na</th><th>m²</th><th>W</th></tr></thead><tbody>${list
+      .map(a => {
+        const on = !!P.advSel[a.con.id];
+        return `<tr class="${on ? 'on' : ''}"><td><input type="checkbox" id="f-adv-${a.con.id}" data-f="advsel.${a.con.id}" ${on ? 'checked' : ''} aria-label="${esc(a.label)} meenemen"></td><td class="txt"><label for="f-adv-${a.con.id}">${esc(a.label)}</label><small><button class="crumb" data-act="gocon" data-c="${a.con.id}">${esc(a.con.name)}</button>${a.own ? ' · eigen maatregel' : ''} · ${a.rooms.size} ${a.rooms.size === 1 ? 'ruimte' : 'ruimtes'}</small></td><td>${nv(a.con.U, 2)} → ${nv(a.to, 2)}</td><td>${fmt(a.A, 1)}</td><td class="sav">−${fmtW(a.dW)}</td></tr>`;
+      })
+      .join('')}</tbody></table></div>`;
     const after = c.total - save;
     h += `<div class="kcard"><div class="kh"><span>${save > 0 ? 'Na de aangevinkte maatregelen' : 'Vink maatregelen aan om het effect te zien'}</span><b>${fmt(after / 1000, 2)} kW</b></div>
       <div class="seglegend"><span style="--c:transparent">Nu ${fmt(c.total / 1000, 2)} kW</span>${save > 0 ? `<span style="--c:var(--ok)">besparing ${fmt(save / 1000, 2)} kW (−${fmt((save / c.total) * 100, 0)}%)</span>` : ''}</div></div>${save > 0 ? savingHtml(c, save) : ''}`;

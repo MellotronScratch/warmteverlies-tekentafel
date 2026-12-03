@@ -595,6 +595,51 @@ select:focus-visible,
   color: var(--accent);
   text-decoration: underline;
 }
+.advtab td:nth-child(2),
+.advtab th:nth-child(2) {
+  text-align: left;
+}
+.advtab td:nth-child(3),
+.advtab td.sav,
+.savtab td:not(:first-child) {
+  white-space: nowrap;
+}
+.advtab td.sav {
+  color: var(--ok);
+  font-weight: 600;
+}
+.advtab tr:not(.on) td {
+  color: var(--muted);
+}
+.advtab td:first-child {
+  width: 22px;
+}
+details.fold.inl {
+  margin-top: -4px;
+}
+details.fold.inl > summary {
+  font-size: 13px;
+}
+details.fold {
+  margin: 4px 0;
+}
+details.fold > summary {
+  cursor: pointer;
+  color: var(--link);
+  font-size: 14px;
+  text-decoration: underline;
+  padding: 2px 0;
+}
+details.fold[open] > summary {
+  margin-bottom: 6px;
+}
+.report details.fold > summary {
+  display: none;
+}
+.tab.warn::after {
+  content: ' ⚠';
+  color: var(--warn);
+}
 .tab[aria-selected='true'] {
   color: var(--ink);
   font-weight: 700;

@@ -150,11 +150,15 @@ function curvePtsHtml(K) {
         return `<tr><td>${t > 0 ? '+' : ''}${nv(t, 1)}</td><td>${v}</td><td class="txt">${p.room ? esc(p.room.name) : ''}${t < S.te ? ' <small>onder de ontwerptemperatuur, doorgetrokken</small>' : ''}</td></tr>`;
       })
       .join('');
-  return `<div class="sec"><h3>Stooklijn in punten</h3>
+  return `<div class="sec">${fold(
+    'curvepts',
+    'Stooklijn in punten, om in te stellen op de warmtepomp',
+    `
     <p class="note">Kan je warmtepomp of regeling de stooklijn met losse punten instellen? Kies hoeveel punten, en vul de buitentemperatuur van elk punt in. Een leeg vakje telt niet mee.</p>
     <div class="fields">${numField('f-cp-n', 'set.curveN', 'Aantal punten', '2 tot 10', cp.length, 0)}</div>
     <div class="row">${fields}</div>
-    ${rows ? `<div class="tablewrap"><table class="calc"><thead><tr><th>Buiten °C</th><th>Aanvoer °C</th><th>Maatgevend</th></tr></thead><tbody>${rows}</tbody></table></div><p class="note">De aanvoer is per punt uitgerekend en naar boven afgerond op een halve graad. Tussen de punten trekt de regeling meestal een rechte lijn; dat ligt dicht bij wat nodig is.</p>` : ''}</div>`;
+    ${rows ? `<div class="tablewrap"><table class="calc"><thead><tr><th>Buiten °C</th><th>Aanvoer °C</th><th>Maatgevend</th></tr></thead><tbody>${rows}</tbody></table></div><p class="note">De aanvoer is per punt uitgerekend en naar boven afgerond op een halve graad. Tussen de punten trekt de regeling meestal een rechte lijn; dat ligt dicht bij wat nodig is.</p>` : ''}`
+  )}</div>`;
 }
 
 /* ---------- radiator advice ----------
