@@ -35,7 +35,7 @@ Onder **Resultaten** staan verbeteradviezen: constructies aan de buitenkant, aan
 
 Naast wat je zelf invult, rekent de app met een aantal vaste tabellen:
 
-- **Warmtepompen**: minimaal en maximaal vermogen bij een paar buitentemperaturen, en waar bekend de minimale systeeminhoud, de restopvoerhoogte, het minimale debiet en de COP. Het gaat om R290-warmtepompen van onder meer Itho Daalderop, Vaillant, WeHeat, NIBE, Viessmann, Bosch en Stiebel Eltron, met waarden uit de installatiehandleidingen en datasheets. Bij elke warmtepomp staat de bron, en welke waarden geschat zijn.
+- **Warmtepompen**: minimaal en maximaal vermogen bij een paar buitentemperaturen, en waar bekend de minimale systeeminhoud, de restopvoerhoogte, het minimale debiet en de COP. Het gaat om R290-warmtepompen van onder meer Itho Daalderop, Vaillant, WeHeat, NIBE, Viessmann, Bosch, Stiebel Eltron, Mitsubishi Electric, Panasonic en Remeha, met waarden uit de installatiehandleidingen, datasheets en brochures. Publiceert een fabrikant het minimale vermogen niet, dan komt het uit het Heat Pump Keymark-rapport: het vermogen dat de warmtepomp bij +12 °C levert, terwijl het huis dan veel minder vraagt, is het laagste waar hij naartoe kan. Bij elke warmtepomp staat de bron, en welke waarden geschat zijn.
 - **Materialen** voor de laagopbouw van constructies: λ-waarde, vaste R of luchtspouw.
 - **Leidingen**: koper, alupex en staal, met per maat de binnendiameter.
 - **Radiatoren**: paneeltypes T10 tot en met T33, met vermogen en waterinhoud per meter, en kolomradiatoren (staal en gietijzer) met vermogen, waterinhoud en breedte per lid.

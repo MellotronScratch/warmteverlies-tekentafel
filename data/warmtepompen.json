@@ -1364,6 +1364,740 @@
           "max": 10.75
         }
       ]
+    },
+    {
+      "id": "remeha-confida-mb-400-4",
+      "merk": "Remeha",
+      "model": "Confida MB 400-4 (230V)",
+      "type": "lucht/water",
+      "aanvoer": 35,
+      "bron": "Remeha, brochure Confida MB 400 (03-2025), Technische Daten: modulatiebereik bij A7/W35, A-7/W35, A7/W55 en A-7/W55 (EN 14511); nominaal debiet als minDebiet niet opgegeven",
+      "punten": [
+        {
+          "buiten": -7,
+          "min": 2.36,
+          "max": 5.7
+        },
+        {
+          "buiten": 7,
+          "min": 2.93,
+          "max": 6.86
+        }
+      ],
+      "punten55": [
+        {
+          "buiten": -7,
+          "min": 2.86,
+          "max": 4.95
+        },
+        {
+          "buiten": 7,
+          "min": 4.23,
+          "max": 6.2
+        }
+      ],
+      "koelen": {
+        "aanvoer": 18,
+        "punten": [
+          {
+            "buiten": 35,
+            "min": 3.18,
+            "max": 7.84
+          }
+        ]
+      },
+      "cop": [
+        {
+          "buiten": 7,
+          "aanvoer": 35,
+          "cop": 5.2
+        },
+        {
+          "buiten": -7,
+          "aanvoer": 35,
+          "cop": 3.2
+        },
+        {
+          "buiten": 7,
+          "aanvoer": 55,
+          "cop": 3.2
+        },
+        {
+          "buiten": -7,
+          "aanvoer": 55,
+          "cop": 2.3
+        }
+      ]
+    },
+    {
+      "id": "remeha-confida-mb-400-6",
+      "merk": "Remeha",
+      "model": "Confida MB 400-6 (230V)",
+      "type": "lucht/water",
+      "aanvoer": 35,
+      "bron": "Remeha, brochure Confida MB 400 (03-2025), Technische Daten: modulatiebereik bij A7/W35, A-7/W35, A7/W55 en A-7/W55 (EN 14511); nominaal debiet als minDebiet niet opgegeven",
+      "punten": [
+        {
+          "buiten": -7,
+          "min": 2.36,
+          "max": 6.38
+        },
+        {
+          "buiten": 7,
+          "min": 2.93,
+          "max": 7.7
+        }
+      ],
+      "punten55": [
+        {
+          "buiten": -7,
+          "min": 2.86,
+          "max": 5.61
+        },
+        {
+          "buiten": 7,
+          "min": 4.55,
+          "max": 6.97
+        }
+      ],
+      "koelen": {
+        "aanvoer": 18,
+        "punten": [
+          {
+            "buiten": 35,
+            "min": 3.18,
+            "max": 9.75
+          }
+        ]
+      },
+      "cop": [
+        {
+          "buiten": 7,
+          "aanvoer": 35,
+          "cop": 4.9
+        },
+        {
+          "buiten": -7,
+          "aanvoer": 35,
+          "cop": 3
+        },
+        {
+          "buiten": 7,
+          "aanvoer": 55,
+          "cop": 3.2
+        },
+        {
+          "buiten": -7,
+          "aanvoer": 55,
+          "cop": 2.1
+        }
+      ]
+    },
+    {
+      "id": "remeha-confida-mb-400-9",
+      "merk": "Remeha",
+      "model": "Confida MB 400-9 (230V)",
+      "type": "lucht/water",
+      "aanvoer": 35,
+      "bron": "Remeha, brochure Confida MB 400 (03-2025), Technische Daten: modulatiebereik bij A7/W35, A-7/W35, A7/W55 en A-7/W55 (EN 14511); nominaal debiet als minDebiet niet opgegeven",
+      "punten": [
+        {
+          "buiten": -7,
+          "min": 3.6,
+          "max": 9.37
+        },
+        {
+          "buiten": 7,
+          "min": 4.4,
+          "max": 11.05
+        }
+      ],
+      "punten55": [
+        {
+          "buiten": -7,
+          "min": 4.61,
+          "max": 8.39
+        },
+        {
+          "buiten": 7,
+          "min": 6.52,
+          "max": 10.17
+        }
+      ],
+      "koelen": {
+        "aanvoer": 18,
+        "punten": [
+          {
+            "buiten": 35,
+            "min": 4.69,
+            "max": 12.13
+          }
+        ]
+      },
+      "cop": [
+        {
+          "buiten": 7,
+          "aanvoer": 35,
+          "cop": 5
+        },
+        {
+          "buiten": -7,
+          "aanvoer": 35,
+          "cop": 2.9
+        },
+        {
+          "buiten": 7,
+          "aanvoer": 55,
+          "cop": 3.2
+        },
+        {
+          "buiten": -7,
+          "aanvoer": 55,
+          "cop": 2.1
+        }
+      ]
+    },
+    {
+      "id": "remeha-confida-mb-400-12",
+      "merk": "Remeha",
+      "model": "Confida MB 400-12 (400V)",
+      "type": "lucht/water",
+      "aanvoer": 35,
+      "bron": "Remeha, brochure Confida MB 400 (03-2025), Technische Daten: modulatiebereik bij A7/W35, A-7/W35, A7/W55 en A-7/W55 (EN 14511); nominaal debiet als minDebiet niet opgegeven",
+      "punten": [
+        {
+          "buiten": -7,
+          "min": 5.25,
+          "max": 11.93
+        },
+        {
+          "buiten": 7,
+          "min": 5.87,
+          "max": 14.72
+        }
+      ],
+      "punten55": [
+        {
+          "buiten": -7,
+          "min": 6.53,
+          "max": 11.35
+        },
+        {
+          "buiten": 7,
+          "min": 9.75,
+          "max": 13.61
+        }
+      ],
+      "koelen": {
+        "aanvoer": 18,
+        "punten": [
+          {
+            "buiten": 35,
+            "min": 6.08,
+            "max": 16.4
+          }
+        ]
+      },
+      "cop": [
+        {
+          "buiten": 7,
+          "aanvoer": 35,
+          "cop": 4.9
+        },
+        {
+          "buiten": -7,
+          "aanvoer": 35,
+          "cop": 2.8
+        },
+        {
+          "buiten": 7,
+          "aanvoer": 55,
+          "cop": 3.2
+        },
+        {
+          "buiten": -7,
+          "aanvoer": 55,
+          "cop": 2.2
+        }
+      ]
+    },
+    {
+      "id": "remeha-confida-mb-400-14",
+      "merk": "Remeha",
+      "model": "Confida MB 400-14 (400V)",
+      "type": "lucht/water",
+      "aanvoer": 35,
+      "bron": "Remeha, brochure Confida MB 400 (03-2025), Technische Daten: modulatiebereik bij A7/W35, A-7/W35, A7/W55 en A-7/W55 (EN 14511); nominaal debiet als minDebiet niet opgegeven",
+      "punten": [
+        {
+          "buiten": -7,
+          "min": 5.25,
+          "max": 14.43
+        },
+        {
+          "buiten": 7,
+          "min": 5.87,
+          "max": 17.57
+        }
+      ],
+      "punten55": [
+        {
+          "buiten": -7,
+          "min": 6.53,
+          "max": 13.13
+        },
+        {
+          "buiten": 7,
+          "min": 9.75,
+          "max": 16.4
+        }
+      ],
+      "koelen": {
+        "aanvoer": 18,
+        "punten": [
+          {
+            "buiten": 35,
+            "min": 6.08,
+            "max": 18.64
+          }
+        ]
+      },
+      "cop": [
+        {
+          "buiten": 7,
+          "aanvoer": 35,
+          "cop": 4.6
+        },
+        {
+          "buiten": -7,
+          "aanvoer": 35,
+          "cop": 2.7
+        },
+        {
+          "buiten": 7,
+          "aanvoer": 55,
+          "cop": 3.2
+        },
+        {
+          "buiten": -7,
+          "aanvoer": 55,
+          "cop": 2.1
+        }
+      ]
+    },
+    {
+      "id": "mitsubishi-ecodan-r290-50",
+      "merk": "Mitsubishi Electric",
+      "model": "Ecodan R290 PUZ-WZ50VAA",
+      "type": "lucht/water",
+      "aanvoer": 35,
+      "bron": "Mitsubishi Electric, productbladen Ecodan R290 Monobloc (UK 2024–2025 en Ierland): maximaal vermogen bij A-7/W35, A2/W35 en A7/W35 en minimale waterinhoud; minimum benaderd met het geleverde vermogen bij +12 °C uit het Heat Pump Keymark-rapport (EN 14825, gemiddeld klimaat, 35 °C), omdat de warmtepomp daar niet verder kan terugregelen dan de vraag (Ecodan Power Inverter … Packaged R290); minimum bij −7 °C gelijk aan dat bij +12 °C (geschat)",
+      "punten": [
+        {
+          "buiten": -7,
+          "min": 1.68,
+          "max": 5.2
+        },
+        {
+          "buiten": 2,
+          "min": 1.68,
+          "max": 5.8
+        },
+        {
+          "buiten": 7,
+          "min": 1.68,
+          "max": 6.2
+        },
+        {
+          "buiten": 12,
+          "min": 1.68,
+          "max": 6.2
+        }
+      ],
+      "minInhoud": 24,
+      "cop": [
+        {
+          "buiten": 7,
+          "aanvoer": 35,
+          "cop": 5.12
+        },
+        {
+          "buiten": -7,
+          "aanvoer": 35,
+          "cop": 2.68
+        }
+      ]
+    },
+    {
+      "id": "mitsubishi-ecodan-r290-60",
+      "merk": "Mitsubishi Electric",
+      "model": "Ecodan R290 PUZ-WZ60VAA",
+      "type": "lucht/water",
+      "aanvoer": 35,
+      "bron": "Mitsubishi Electric, productbladen Ecodan R290 Monobloc (UK 2024–2025 en Ierland): maximaal vermogen bij A-7/W35, A2/W35 en A7/W35 en minimale waterinhoud; minimum benaderd met het geleverde vermogen bij +12 °C uit het Heat Pump Keymark-rapport (EN 14825, gemiddeld klimaat, 35 °C), omdat de warmtepomp daar niet verder kan terugregelen dan de vraag (Ecodan Power Inverter … Packaged R290); minimum bij −7 °C gelijk aan dat bij +12 °C (geschat)",
+      "punten": [
+        {
+          "buiten": -7,
+          "min": 1.8,
+          "max": 6.2
+        },
+        {
+          "buiten": 2,
+          "min": 1.8,
+          "max": 6.8
+        },
+        {
+          "buiten": 7,
+          "min": 1.8,
+          "max": 7.2
+        },
+        {
+          "buiten": 12,
+          "min": 1.8,
+          "max": 7.2
+        }
+      ],
+      "minInhoud": 21
+    },
+    {
+      "id": "mitsubishi-ecodan-r290-80",
+      "merk": "Mitsubishi Electric",
+      "model": "Ecodan R290 PUZ-WZ80VAA",
+      "type": "lucht/water",
+      "aanvoer": 35,
+      "bron": "Mitsubishi Electric, productbladen Ecodan R290 Monobloc (UK 2024–2025 en Ierland): maximaal vermogen bij A-7/W35, A2/W35 en A7/W35 en minimale waterinhoud; minimum benaderd met het geleverde vermogen bij +12 °C uit het Heat Pump Keymark-rapport (EN 14825, gemiddeld klimaat, 35 °C), omdat de warmtepomp daar niet verder kan terugregelen dan de vraag (Ecodan Power Inverter … Packaged R290); maximum boven −7 °C niet gepubliceerd, gelijk gehouden aan dat bij −7 °C; minimum bij −7 °C gelijk aan dat bij +12 °C (geschat)",
+      "punten": [
+        {
+          "buiten": -7,
+          "min": 2.14,
+          "max": 8.2
+        },
+        {
+          "buiten": 7,
+          "min": 2.14,
+          "max": 8.2
+        },
+        {
+          "buiten": 12,
+          "min": 2.14,
+          "max": 8.2
+        }
+      ]
+    },
+    {
+      "id": "mitsubishi-ecodan-r290-85",
+      "merk": "Mitsubishi Electric",
+      "model": "Ecodan R290 PUZ-WZ85V/YAA",
+      "type": "lucht/water",
+      "aanvoer": 35,
+      "bron": "Mitsubishi Electric, productbladen Ecodan R290 Monobloc (UK 2024–2025 en Ierland): maximaal vermogen bij A-7/W35, A2/W35 en A7/W35 en minimale waterinhoud; minimum benaderd met het geleverde vermogen bij +12 °C uit het Heat Pump Keymark-rapport (EN 14825, gemiddeld klimaat, 35 °C), omdat de warmtepomp daar niet verder kan terugregelen dan de vraag (Ecodan Power Inverter … Packaged R290); minimum bij −7 °C gelijk aan dat bij +12 °C (geschat)",
+      "punten": [
+        {
+          "buiten": -7,
+          "min": 3.5,
+          "max": 8.5
+        },
+        {
+          "buiten": 2,
+          "min": 3.5,
+          "max": 9.4
+        },
+        {
+          "buiten": 7,
+          "min": 3.5,
+          "max": 12
+        },
+        {
+          "buiten": 12,
+          "min": 3.5,
+          "max": 12
+        }
+      ],
+      "minInhoud": 29,
+      "cop": [
+        {
+          "buiten": 7,
+          "aanvoer": 35,
+          "cop": 4.8
+        },
+        {
+          "buiten": -7,
+          "aanvoer": 35,
+          "cop": 2.6
+        }
+      ]
+    },
+    {
+      "id": "mitsubishi-ecodan-r290-100",
+      "merk": "Mitsubishi Electric",
+      "model": "Ecodan R290 PUZ-WZ100V/YAA",
+      "type": "lucht/water",
+      "aanvoer": 35,
+      "bron": "Mitsubishi Electric, productbladen Ecodan R290 Monobloc (UK 2024–2025 en Ierland): maximaal vermogen bij A-7/W35, A2/W35 en A7/W35 en minimale waterinhoud; minimum benaderd met het geleverde vermogen bij +12 °C uit het Heat Pump Keymark-rapport (EN 14825, gemiddeld klimaat, 35 °C), omdat de warmtepomp daar niet verder kan terugregelen dan de vraag (Ecodan Power Inverter … Packaged R290); minimum bij −7 °C gelijk aan dat bij +12 °C (geschat)",
+      "punten": [
+        {
+          "buiten": -7,
+          "min": 4.15,
+          "max": 10
+        },
+        {
+          "buiten": 2,
+          "min": 4.15,
+          "max": 11.3
+        },
+        {
+          "buiten": 7,
+          "min": 4.15,
+          "max": 16
+        },
+        {
+          "buiten": 12,
+          "min": 4.15,
+          "max": 16
+        }
+      ],
+      "minInhoud": 29,
+      "cop": [
+        {
+          "buiten": 7,
+          "aanvoer": 35,
+          "cop": 5.1
+        },
+        {
+          "buiten": -7,
+          "aanvoer": 35,
+          "cop": 2.7
+        }
+      ]
+    },
+    {
+      "id": "mitsubishi-ecodan-r290-120",
+      "merk": "Mitsubishi Electric",
+      "model": "Ecodan R290 PUZ-WZ120V/YAA",
+      "type": "lucht/water",
+      "aanvoer": 35,
+      "bron": "Mitsubishi Electric, productbladen Ecodan R290 Monobloc (UK 2024–2025 en Ierland): maximaal vermogen bij A-7/W35, A2/W35 en A7/W35 en minimale waterinhoud; minimum benaderd met het geleverde vermogen bij +12 °C uit het Heat Pump Keymark-rapport (EN 14825, gemiddeld klimaat, 35 °C), omdat de warmtepomp daar niet verder kan terugregelen dan de vraag (Ecodan Power Inverter … Packaged R290); minimum bij −7 °C gelijk aan dat bij +12 °C (geschat)",
+      "punten": [
+        {
+          "buiten": -7,
+          "min": 4.15,
+          "max": 11.5
+        },
+        {
+          "buiten": 2,
+          "min": 4.15,
+          "max": 13.4
+        },
+        {
+          "buiten": 7,
+          "min": 4.15,
+          "max": 18.3
+        },
+        {
+          "buiten": 12,
+          "min": 4.15,
+          "max": 18.3
+        }
+      ],
+      "minInhoud": 29,
+      "cop": [
+        {
+          "buiten": 7,
+          "aanvoer": 35,
+          "cop": 5.1
+        },
+        {
+          "buiten": -7,
+          "aanvoer": 35,
+          "cop": 2.45
+        }
+      ]
+    },
+    {
+      "id": "panasonic-aquarea-l-05",
+      "merk": "Panasonic",
+      "model": "Aquarea L WH-WDG05LE5 (5 kW)",
+      "type": "lucht/water",
+      "aanvoer": 35,
+      "bron": "Panasonic, brochure Aquarea L (NL): vermogen en COP bij A7, A2 en A-7, W35 en W55 (EN 14511); minimum benaderd met het geleverde vermogen bij +12 °C uit het Heat Pump Keymark-rapport (EN 14825, gemiddeld klimaat, 35 °C), omdat de warmtepomp daar niet verder kan terugregelen dan de vraag (Aquarea Hydro Split … (L Series)); minimum bij −7 °C gelijk aan dat bij +7 °C (geschat)",
+      "punten": [
+        {
+          "buiten": -7,
+          "min": 2.6,
+          "max": 5
+        },
+        {
+          "buiten": 2,
+          "min": 2.6,
+          "max": 5
+        },
+        {
+          "buiten": 7,
+          "min": 2.6,
+          "max": 5
+        },
+        {
+          "buiten": 12,
+          "min": 3,
+          "max": 5
+        }
+      ],
+      "cop": [
+        {
+          "buiten": 7,
+          "aanvoer": 35,
+          "cop": 5.05
+        },
+        {
+          "buiten": 2,
+          "aanvoer": 35,
+          "cop": 3.52
+        },
+        {
+          "buiten": -7,
+          "aanvoer": 35,
+          "cop": 3.01
+        },
+        {
+          "buiten": 7,
+          "aanvoer": 55,
+          "cop": 3.07
+        },
+        {
+          "buiten": 2,
+          "aanvoer": 55,
+          "cop": 2.34
+        },
+        {
+          "buiten": -7,
+          "aanvoer": 55,
+          "cop": 2.12
+        }
+      ]
+    },
+    {
+      "id": "panasonic-aquarea-l-07",
+      "merk": "Panasonic",
+      "model": "Aquarea L WH-WDG07LE5 (7 kW)",
+      "type": "lucht/water",
+      "aanvoer": 35,
+      "bron": "Panasonic, brochure Aquarea L (NL): vermogen en COP bij A7, A2 en A-7, W35 en W55 (EN 14511); minimum benaderd met het geleverde vermogen bij +12 °C uit het Heat Pump Keymark-rapport (EN 14825, gemiddeld klimaat, 35 °C), omdat de warmtepomp daar niet verder kan terugregelen dan de vraag (Aquarea Hydro Split … (L Series)); minimum bij −7 °C gelijk aan dat bij +7 °C (geschat)",
+      "punten": [
+        {
+          "buiten": -7,
+          "min": 2.9,
+          "max": 5.8
+        },
+        {
+          "buiten": 2,
+          "min": 2.9,
+          "max": 6.85
+        },
+        {
+          "buiten": 7,
+          "min": 2.9,
+          "max": 7
+        },
+        {
+          "buiten": 12,
+          "min": 3.4,
+          "max": 7
+        }
+      ],
+      "cop": [
+        {
+          "buiten": 7,
+          "aanvoer": 35,
+          "cop": 4.93
+        },
+        {
+          "buiten": 2,
+          "aanvoer": 35,
+          "cop": 3.43
+        },
+        {
+          "buiten": -7,
+          "aanvoer": 35,
+          "cop": 3.01
+        },
+        {
+          "buiten": 7,
+          "aanvoer": 55,
+          "cop": 2.98
+        },
+        {
+          "buiten": 2,
+          "aanvoer": 55,
+          "cop": 2.34
+        },
+        {
+          "buiten": -7,
+          "aanvoer": 55,
+          "cop": 2.12
+        }
+      ]
+    },
+    {
+      "id": "panasonic-aquarea-l-09",
+      "merk": "Panasonic",
+      "model": "Aquarea L WH-WDG09LE5 (9 kW)",
+      "type": "lucht/water",
+      "aanvoer": 35,
+      "bron": "Panasonic, brochure Aquarea L (NL): vermogen en COP bij A7, A2 en A-7, W35 en W55 (EN 14511); minimum benaderd met het geleverde vermogen bij +12 °C uit het Heat Pump Keymark-rapport (EN 14825, gemiddeld klimaat, 35 °C), omdat de warmtepomp daar niet verder kan terugregelen dan de vraag (Aquarea Hydro Split … (L Series)); minimum bij −7 °C gelijk aan dat bij +7 °C (geschat)",
+      "punten": [
+        {
+          "buiten": -7,
+          "min": 2.8,
+          "max": 7
+        },
+        {
+          "buiten": 2,
+          "min": 2.8,
+          "max": 7
+        },
+        {
+          "buiten": 7,
+          "min": 2.8,
+          "max": 9
+        },
+        {
+          "buiten": 12,
+          "min": 3.3,
+          "max": 9
+        }
+      ],
+      "cop": [
+        {
+          "buiten": 7,
+          "aanvoer": 35,
+          "cop": 4.55
+        },
+        {
+          "buiten": 2,
+          "aanvoer": 35,
+          "cop": 3.41
+        },
+        {
+          "buiten": -7,
+          "aanvoer": 35,
+          "cop": 2.8
+        },
+        {
+          "buiten": 7,
+          "aanvoer": 55,
+          "cop": 3.03
+        },
+        {
+          "buiten": 2,
+          "aanvoer": 55,
+          "cop": 2.41
+        },
+        {
+          "buiten": -7,
+          "aanvoer": 55,
+          "cop": 2.13
+        }
+      ]
     }
   ]
 }
