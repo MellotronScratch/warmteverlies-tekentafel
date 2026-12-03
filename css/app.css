@@ -232,6 +232,20 @@ select {
   font-weight: 700;
   font-size: 20px;
 }
+.total .tafter {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 5px;
+}
+.total .tafter b {
+  font-size: 16px;
+  color: var(--ok);
+}
+@media (max-width: 760px) {
+  .total .tafter {
+    display: none;
+  }
+}
 select.proj {
   max-width: 260px;
   padding: 6px 10px;

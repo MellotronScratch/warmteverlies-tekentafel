@@ -81,8 +81,20 @@ function roomTableHtml(c, fl) {
     tot = heated.reduce((a, x) => a + x.c.total, 0);
   return (
     h +
-    `<tr class="sum"><td>${fl ? 'Totaal ' + esc(fl.name) : 'Totaal'}</td><td></td><td>${fmt(Af, 1)}</td><td>${fmtW(tot)}</td><td>${Af ? fmtW(tot / Af) : ''}</td></tr></tbody></table></div><p class="note">Klik op een ruimte voor de berekening per wand, raam en vloer. Het balkje toont het aandeel van schil, ramen en deuren, en lucht, naar verhouding van de grootste ruimte.</p></div>`
+    (heated.length
+      ? `<tr class="sum"><td>${fl ? 'Totaal ' + esc(fl.name) : 'Totaal'}</td><td></td><td>${fmt(Af, 1)}</td><td>${fmtW(tot)}</td><td>${Af ? fmtW(tot / Af) : ''}</td></tr>`
+      : '') +
+    `</tbody></table></div><p class="note">Klik op een ruimte voor de berekening per wand, raam en vloer. Het balkje toont het aandeel van schil, ramen en deuren, en lucht, naar verhouding van de grootste ruimte.</p></div>`
   );
+}
+// the total at the top: the heat loss now and, with ticked improvement measures, the loss after them
+function totalHtml(c) {
+  const save = c.total > 0 ? adviceSaving(c) : 0;
+  return `Warmteverlies <b>${fmt(c.total / 1000, 2)} kW</b>${
+    save > 0.5
+      ? `<span class="tafter" title="Na de aangevinkte verbeteradviezen onder Resultaten">na isoleren <b>${fmt((c.total - save) / 1000, 2)} kW</b> (−${fmt((save / c.total) * 100, 0)}%)</span>`
+      : ''
+  }`;
 }
 function viewRes() {
   const c = calcAll();
@@ -329,7 +341,7 @@ function renderPanel() {
 }
 function renderHeader() {
   const c = calcAll();
-  $('total').innerHTML = `Warmteverlies <b>${fmt(c.total / 1000, 2)} kW</b>`;
+  $('total').innerHTML = totalHtml(c);
   const sel_ = $('proj-sel');
   const list = Object.values(all).sort((a, b) => (b.updatedAt || 0) - (a.updatedAt || 0));
   sel_.innerHTML = list
@@ -388,7 +400,7 @@ function liveUpdate() {
     if (room && sel.t !== 'seg') out.innerHTML = roomCalcHtml(room);
   }
   const c = calcAll();
-  $('total').innerHTML = `Warmteverlies <b>${fmt(c.total / 1000, 2)} kW</b>`;
+  $('total').innerHTML = totalHtml(c);
 }
 
 function selRoom() {
