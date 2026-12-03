@@ -229,11 +229,162 @@ function radAdviceHtml(room, need, other) {
     }
     <p class="note">Lengtes zijn afgerond op 100 mm en komen uit een vuistregel per paneeltype (±10 %). Kies uiteindelijk in de tabel van de fabrikant. Een lagere aanvoertemperatuur vraagt meer radiator; zie de stooklijn onder Warmtepomp.</p></div>`;
 }
+// concrete proposals per zone with too little output: what to change on the emitters that are there, each with the
+// output it adds at the current supply and return temperatures. Panel radiators: thicker at the same size, longer,
+// higher; boosters; a bigger convector. Shown under Installatie.
+const PANEL_ORDER = ['T10', 'T11', 'T20', 'T21', 'T22', 'T33'];
+function emitFixes(z, need) {
+  const short = need - zoneEmit(z);
+  if (!(short > 1)) return null;
+  const S = P.settings,
+    fixes = [],
+    out = x => emOutput(x.em, x.room),
+    as = (x, ch) => {
+      const em = { ...x.em, ...ch };
+      if (em.kind === 'rad' && RAD_TYPES[em.rt]) em.p = radP(em.rt, em.rh, em.rl);
+      return emOutput(em, x.room) - out(x);
+    },
+    name = x => `<b>${esc(x.em.name)}</b>${z.multi ? ` (${esc(x.room.name)})` : ''}`,
+    rads = z.ems.filter(x => x.em.kind === 'rad' && RAD_TYPES[x.em.rt] && x.em.rh > 0 && x.em.rl > 0),
+    panels = rads.filter(x => PANEL_ORDER.includes(x.em.rt)),
+    thicker = x => PANEL_ORDER.slice(PANEL_ORDER.indexOf(x.em.rt) + 1).filter(t => RAD_TYPES[t]);
+  if (lmtd(S.twSup, tRet(), Math.min(...z.rooms.map(r => r.temp))) <= 0) return { short, fixes, impossible: true };
+  // 1. the same size, a thicker type: the thinnest type that is enough, per radiator
+  panels.forEach(x => {
+    const t = thicker(x).find(t => as(x, { rt: t }) >= short);
+    if (t)
+      fixes.push({
+        gain: as(x, { rt: t }),
+        html: `Vervang ${name(x)} (${radText(x.em)}) door een <b>${t}</b> van dezelfde maat, ${fmtW(x.em.rh)}×${fmtW(x.em.rl)} mm. Past op dezelfde plek, alleen dikker`
+      });
+  });
+  // ... or all of them together, if one alone is not enough
+  if (!fixes.length && panels.length > 1)
+    for (const t of ['T21', 'T22', 'T33'].filter(t => RAD_TYPES[t])) {
+      const up = panels.filter(x => PANEL_ORDER.indexOf(x.em.rt) < PANEL_ORDER.indexOf(t)),
+        g = up.reduce((a, x) => a + as(x, { rt: t }), 0);
+      if (up.length && g >= short) {
+        fixes.push({
+          gain: g,
+          html: `Vervang ${up.map(name).join(' en ')} door een <b>${t}</b> van dezelfde maat`
+        });
+        break;
+      }
+    }
+  // 2. longer or higher: the radiator that gives most now, the same type
+  const big = rads.slice().sort((a, b) => out(b) - out(a))[0];
+  if (big) {
+    const perMm = out(big) / big.em.rl,
+      L = perMm > 0 ? Math.ceil((big.em.rl + short / perMm) / 100) * 100 : 0;
+    if (L > big.em.rl && L <= 3000)
+      fixes.push({
+        gain: as(big, { rl: L }),
+        html: `Vervang ${name(big)} door een langere ${big.em.rt} van ${fmtW(big.em.rh)}×<b>${fmtW(L)}</b> mm (nu ${fmtW(big.em.rl)} mm lang). Kijk of er ruimte voor is`
+      });
+    const H = [600, 900].find(h => h > big.em.rh && as(big, { rh: h }) >= short);
+    if (H)
+      fixes.push({
+        gain: as(big, { rh: H }),
+        html: `Vervang ${name(big)} door een hogere ${big.em.rt} van <b>${fmtW(H)}</b>×${fmtW(big.em.rl)} mm (nu ${fmtW(big.em.rh)} mm hoog). Past onder een raam alleen als de borstwering hoog genoeg is`
+      });
+    // a thicker and longer one, when the same length is not enough even as T33
+    if (
+      RAD_TYPES.T22 &&
+      PANEL_ORDER.includes(big.em.rt) &&
+      PANEL_ORDER.indexOf(big.em.rt) < PANEL_ORDER.indexOf('T22')
+    ) {
+      const per22 = (as(big, { rt: 'T22' }) + out(big)) / big.em.rl,
+        L22 = per22 > 0 ? Math.max(big.em.rl, Math.ceil((out(big) + short) / per22 / 100) * 100) : 0;
+      if (L22 > big.em.rl && L22 <= 3000 && L22 < L)
+        fixes.push({
+          gain: as(big, { rt: 'T22', rl: L22 }),
+          html: `Vervang ${name(big)} door een <b>T22</b> van ${fmtW(big.em.rh)}×<b>${fmtW(L22)}</b> mm: dikker en iets langer`
+        });
+    }
+  }
+  // 3. a bigger convector, or radiator without a type (stated as its nominal output at 75/65/20)
+  z.ems
+    .filter(x => (x.em.kind === 'conv' || (x.em.kind === 'rad' && !RAD_TYPES[x.em.rt])) && x.em.p > 0)
+    .forEach(x => {
+      // more than twice as big is no longer a replacement on the same spot: then an extra radiator is the advice
+      const f = out(x) > 0 ? (out(x) + short) / out(x) : 0;
+      if (f > 0 && f <= 2)
+        fixes.push({
+          gain: short,
+          html: `Vervang ${name(x)} (${fmtW(x.em.p)} W bij 75/65/20 °C) door een ${x.em.kind === 'conv' ? 'convector' : 'radiator'} van minstens <b>${fmtW(Math.ceil((x.em.p * f) / 50) * 50)} W</b> bij 75/65/20 °C`
+        });
+    });
+  // 4. boosters on the radiators and convectors that have none
+  const nb = z.ems.filter(x => (x.em.kind === 'rad' || x.em.kind === 'conv') && !x.em.boost),
+    bg = nb.reduce((a, x) => a + emOutput({ ...x.em, boost: true, boostPct: 40 }, x.room) - out(x), 0);
+  if (nb.length && bg > 1)
+    fixes.push({
+      gain: bg,
+      html: `Zet <b>boosters</b> (ventilatoren) onder ${nb.map(name).join(' en ')}: ongeveer 40% meer afgifte${bg >= short ? '' : ', niet genoeg voor het hele tekort'}`
+    });
+  // nothing that is enough on its own: the most the same places can give, and an extra radiator of a concrete size
+  if (!fixes.some(f => f.gain >= short - 1)) {
+    const same = panels
+      .map(x => ({ x, t: thicker(x).pop() }))
+      .filter(o => o.t)
+      .map(o => ({ ...o, g: as(o.x, { rt: o.t }) }))
+      .filter(o => o.g > 1);
+    if (same.length)
+      fixes.unshift({
+        gain: same.reduce((a, o) => a + o.g, 0),
+        html: `Vervang ${same.map(o => `${name(o.x)} door een <b>${o.t}</b> van dezelfde maat`).join(' en ')}`
+      });
+    const f = Math.pow(lmtd(S.twSup, tRet(), z.lead.temp) / lmtd(75, 65, 20), 1.3),
+      rest = Math.max(0, short - (same.length ? same.reduce((a, o) => a + o.g, 0) : 0)),
+      // the first common size that gives nom (W at 75/65/20) within 2 m length
+      pick = nom => {
+        for (const [t, h] of [
+          ['T22', 600],
+          ['T33', 600],
+          ['T22', 500],
+          ['T33', 500],
+          ['T22', 900],
+          ['T33', 900]
+        ]) {
+          const L = RAD_TYPES[t] ? radLenFor(t, h, nom) : null;
+          if (L && L <= 2000) return `${t} van ${fmtW(h)}×${fmtW(L)} mm`;
+        }
+        return null;
+      },
+      all = pick(short / f),
+      part = same.length && rest > 1 ? pick(rest / f) : null;
+    let n = 2,
+      several = null;
+    if (!all) for (; n <= 4 && !several; n++) several = pick(short / f / n);
+    fixes.push({
+      gain: short,
+      html: all
+        ? `Plaats er een radiator bij, bijvoorbeeld een <b>${all}</b>${part ? ` (samen met de dikkere radiator hierboven is een ${part} genoeg)` : ''}`
+        : several
+          ? `Plaats er <b>${n - 1} radiatoren</b> bij, bijvoorbeeld elk een <b>${several}</b>`
+          : `Het tekort is te groot om met radiatoren bij ${nv(S.twSup, 0)} °C op te lossen. Verhoog de aanvoertemperatuur, of isoleer eerst (zie de verbeteradviezen)`
+    });
+  }
+  return { short, fixes };
+}
 function shortageSummaryHtml(c) {
   const S = P.settings,
     list = zoneList().filter(z => z.ems.length && zoneEmit(z) < zoneNeed(z) - 1);
   if (!list.length) return '';
-  return `<p class="note" style="color:var(--warn)">⚠ Tekort bij ${nv(S.twSup, 0)}/${fmt(tRet(), 0)} °C in ${list
-    .map(z => zoneLinks(z))
-    .join(', ')}. Bij elke ruimte staat welke radiator erbij of in de plaats kan.</p>`;
+  const items = list
+    .map(z => {
+      const F = emitFixes(z, zoneNeed(z));
+      if (!F) return '';
+      const opts = F.impossible
+        ? [
+            `Bij ${nv(S.twSup, 0)} °C aanvoer kan geen afgifte deze ruimte op temperatuur krijgen. Verhoog de aanvoertemperatuur.`
+          ]
+        : F.fixes.map(f => `${f.html}: <b>+${fmtW(f.gain)} W</b>${f.gain >= F.short - 1 ? '' : ' (te weinig)'}.`);
+      const extra = z.ems.some(x => x.em.kind === 'vv')
+        ? 'Vloerverwarming kun je achteraf moeilijk vergroten; een extra radiator of convector erbij kan wel.'
+        : '';
+      return `<li>${zoneLinks(z)}: <b>${fmtW(F.short)} W tekort</b>${opts.length ? `<ul>${opts.map(o => `<li>${o}</li>`).join('')}</ul>` : ''}${extra ? `<span class="note">${extra}</span>` : ''}</li>`;
+    })
+    .join('');
+  return `<div class="sec"><h3>Te weinig afgifte: wat kun je doen</h3><p class="note">Bij ${nv(S.twSup, 0)}/${fmt(tRet(), 0)} °C geeft de afgifte in deze ruimtes te weinig warmte. Per ruimte een paar mogelijkheden, met wat ze opleveren; één ervan is genoeg, tenzij er <i>te weinig</i> staat. Een hogere aanvoertemperatuur helpt ook, maar kost rendement (zie de kolom <i>Nodig °C</i> hierboven). Bij de ruimte zelf, onder <i>Selectie</i>, staat een tabel met maten voor een extra radiator.</p><ul class="checks fixes">${items}</ul></div>`;
 }

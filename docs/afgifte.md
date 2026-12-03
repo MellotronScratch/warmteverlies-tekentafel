@@ -43,7 +43,16 @@ Is de afgifte in een ruimte te klein bij de ingestelde aanvoer- en retourtempera
 - **vervangen**: dezelfde tabel voor één radiator die de hele ruimte verwarmt;
 - **boosters**: of ventilatoren onder de bestaande radiator het tekort zouden dekken.
 
-Onder Installatie staat welke ruimtes een tekort hebben. De lengtes komen uit een vuistregel per paneeltype (±10 %). Kies uiteindelijk uit de tabel van de fabrikant.
+Onder **Installatie → Te weinig afgifte: wat kun je doen** staan alle ruimtes met een tekort, met per ruimte concrete voorstellen en wat ze opleveren in watt:
+
+- **dikker op dezelfde plek**: een paneelradiator van dezelfde hoogte en lengte, maar een dikker type (bijvoorbeeld T10 → T21 of T22 → T33). Dat is vaak het eenvoudigst, want de aansluitingen blijven zitten;
+- **langer** of **hoger**: hetzelfde type met de lengte of hoogte die nodig is, als daar ruimte voor is;
+- **dikker en iets langer**: een T22 die net wat langer is dan de huidige radiator;
+- **een grotere convector** of radiator, als minimaal vermogen bij 75/65/20 °C, zoals het in de catalogus staat;
+- **boosters** onder de radiatoren die ze nog niet hebben;
+- en als niets daarvan genoeg is: een **extra radiator** met een concrete maat, of hoeveel radiatoren er nodig zijn. Is het tekort ook daarvoor te groot, dan is een hogere aanvoertemperatuur of eerst isoleren de oplossing.
+
+Bij een voorstel dat alleen niet genoeg is, staat *te weinig*. De lengtes komen uit een vuistregel per paneeltype (±10 %). Kies uiteindelijk uit de tabel van de fabrikant.
 
 ## Vloerverwarming
 
