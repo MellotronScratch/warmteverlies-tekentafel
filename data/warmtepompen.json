@@ -645,6 +645,267 @@
       "minDebiet": 1075
     },
     {
+      "id": "vaillant-arotherm-pro-55-7-1",
+      "merk": "Vaillant",
+      "model": "aroTHERM pro VWL 55/7.1 A 230V",
+      "type": "lucht/water",
+      "aanvoer": 35,
+      "bron": "Vaillant, Installatie- en onderhoudshandleiding aroTHERM pro VWL 55/7.1 A 230V … VWL 115/7.1 A (8000049358_02, 1 juli 2026), technische gegevens (EN 14511); minimum bij −7 °C geschat met de verhouding min/max bij +2 °C; restopvoerhoogte afgelezen uit de pompgrafiek (100 %) bij het nominale debiet (ΔT 5 K bij A7/W35); minInhoud zonder elektrische hulpverwarming",
+      "minInhoud": 25,
+      "restopvoerhoogte": 60,
+      "punten": [
+        {
+          "buiten": -7,
+          "min": 1.84,
+          "max": 4.84
+        },
+        {
+          "buiten": 2,
+          "min": 2.08,
+          "max": 5.48
+        },
+        {
+          "buiten": 7,
+          "min": 1.71,
+          "max": 6.06
+        }
+      ],
+      "punten55": [
+        {
+          "buiten": -7,
+          "min": 1.45,
+          "max": 4.77
+        },
+        {
+          "buiten": 2,
+          "min": 1.62,
+          "max": 5.32
+        },
+        {
+          "buiten": 7,
+          "min": 1.32,
+          "max": 6.34
+        }
+      ],
+      "koelen": {
+        "aanvoer": 18,
+        "punten": [
+          {
+            "buiten": 35,
+            "min": 3.19,
+            "max": 7.58
+          }
+        ]
+      },
+      "minDebiet": 520,
+      "cop": [
+        {
+          "buiten": 7,
+          "aanvoer": 35,
+          "cop": 4.93
+        },
+        {
+          "buiten": 2,
+          "aanvoer": 35,
+          "cop": 4.21
+        },
+        {
+          "buiten": -7,
+          "aanvoer": 35,
+          "cop": 2.91
+        },
+        {
+          "buiten": 7,
+          "aanvoer": 55,
+          "cop": 2.99
+        },
+        {
+          "buiten": 2,
+          "aanvoer": 55,
+          "cop": 2.56
+        },
+        {
+          "buiten": -7,
+          "aanvoer": 55,
+          "cop": 2.14
+        }
+      ]
+    },
+    {
+      "id": "vaillant-arotherm-pro-75-7-1",
+      "merk": "Vaillant",
+      "model": "aroTHERM pro VWL 75/7.1 A 230V",
+      "type": "lucht/water",
+      "aanvoer": 35,
+      "bron": "Vaillant, Installatie- en onderhoudshandleiding aroTHERM pro VWL 55/7.1 A 230V … VWL 115/7.1 A (8000049358_02, 1 juli 2026), technische gegevens (EN 14511); minimum bij −7 °C geschat met de verhouding min/max bij +2 °C; restopvoerhoogte afgelezen uit de pompgrafiek (100 %) bij het nominale debiet (ΔT 5 K bij A7/W35); minInhoud zonder elektrische hulpverwarming",
+      "minInhoud": 35,
+      "restopvoerhoogte": 77,
+      "punten": [
+        {
+          "buiten": -7,
+          "min": 1.41,
+          "max": 6.37
+        },
+        {
+          "buiten": 2,
+          "min": 1.87,
+          "max": 8.45
+        },
+        {
+          "buiten": 7,
+          "min": 2.11,
+          "max": 10.51
+        }
+      ],
+      "punten55": [
+        {
+          "buiten": -7,
+          "min": 1.3,
+          "max": 6.04
+        },
+        {
+          "buiten": 2,
+          "min": 1.53,
+          "max": 7.1
+        },
+        {
+          "buiten": 7,
+          "min": 1.77,
+          "max": 7.78
+        }
+      ],
+      "koelen": {
+        "aanvoer": 18,
+        "punten": [
+          {
+            "buiten": 35,
+            "min": 4.47,
+            "max": 9.51
+          }
+        ]
+      },
+      "minDebiet": 640,
+      "cop": [
+        {
+          "buiten": 7,
+          "aanvoer": 35,
+          "cop": 4.83
+        },
+        {
+          "buiten": 2,
+          "aanvoer": 35,
+          "cop": 4.15
+        },
+        {
+          "buiten": -7,
+          "aanvoer": 35,
+          "cop": 2.66
+        },
+        {
+          "buiten": 7,
+          "aanvoer": 55,
+          "cop": 2.92
+        },
+        {
+          "buiten": 2,
+          "aanvoer": 55,
+          "cop": 2.55
+        },
+        {
+          "buiten": -7,
+          "aanvoer": 55,
+          "cop": 2.08
+        }
+      ]
+    },
+    {
+      "id": "vaillant-arotherm-pro-115-7-1",
+      "merk": "Vaillant",
+      "model": "aroTHERM pro VWL 115/7.1 A 400V",
+      "type": "lucht/water",
+      "aanvoer": 35,
+      "bron": "Vaillant, Installatie- en onderhoudshandleiding aroTHERM pro VWL 55/7.1 A 230V … VWL 115/7.1 A (8000049358_02, 1 juli 2026), technische gegevens (EN 14511); minimum bij −7 °C geschat met de verhouding min/max bij +2 °C; restopvoerhoogte afgelezen uit de pompgrafiek (100 %) bij het nominale debiet (ΔT 5 K bij A7/W35); minInhoud zonder elektrische hulpverwarming",
+      "minInhoud": 70,
+      "restopvoerhoogte": 76,
+      "punten": [
+        {
+          "buiten": -7,
+          "min": 1.8,
+          "max": 11.08
+        },
+        {
+          "buiten": 2,
+          "min": 2.15,
+          "max": 13.26
+        },
+        {
+          "buiten": 7,
+          "min": 2.48,
+          "max": 14.9
+        }
+      ],
+      "punten55": [
+        {
+          "buiten": -7,
+          "min": 2.36,
+          "max": 9.45
+        },
+        {
+          "buiten": 2,
+          "min": 2.89,
+          "max": 11.59
+        },
+        {
+          "buiten": 7,
+          "min": 3.3,
+          "max": 12.37
+        }
+      ],
+      "koelen": {
+        "aanvoer": 18,
+        "punten": [
+          {
+            "buiten": 35,
+            "min": 7.64,
+            "max": 14.34
+          }
+        ]
+      },
+      "minDebiet": 1225,
+      "cop": [
+        {
+          "buiten": 7,
+          "aanvoer": 35,
+          "cop": 5.03
+        },
+        {
+          "buiten": 2,
+          "aanvoer": 35,
+          "cop": 4.17
+        },
+        {
+          "buiten": -7,
+          "aanvoer": 35,
+          "cop": 2.55
+        },
+        {
+          "buiten": 7,
+          "aanvoer": 55,
+          "cop": 3.1
+        },
+        {
+          "buiten": 2,
+          "aanvoer": 55,
+          "cop": 2.67
+        },
+        {
+          "buiten": -7,
+          "aanvoer": 55,
+          "cop": 2.07
+        }
+      ]
+    },
+    {
       "id": "nibe-s2125-8",
       "merk": "NIBE",
       "model": "S2125-8",
