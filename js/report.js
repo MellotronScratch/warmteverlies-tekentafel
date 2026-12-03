@@ -106,20 +106,20 @@ function reportHpHtml(c) {
   });
   if (cur && !list.includes(cur)) list.unshift(cur);
   let h = `<section class="rsec"><h2>Warmtepomp</h2>
-    <p>${save > 0 ? `Beoordeeld op het warmteverlies na de gekozen maatregelen. ` : ''}Warmteverlies bij ${nv(te, 0)} °C: <b>${fmt(L.at(te), 2)} kW</b>; bij +10 °C: <b>${fmt(L.at(10), 2)} kW</b>. Een geschikte warmtepomp levert bij ${nv(te, 0)} °C minstens het warmteverlies, en kan bij +10 °C terugregelen tot onder het warmteverlies, zodat hij niet pendelt.</p>`;
+    <p>${save > 0 ? `Beoordeeld op het warmteverlies na de gekozen maatregelen. ` : ''}Warmteverlies bij ${nv(te, 0)} °C: <b>${fmt(L.at(te), 2)} kW</b>; bij +10 °C: <b>${fmt(L.at(10), 2)} kW</b>. Een geschikte warmtepomp levert bij ${nv(te, 0)} °C minstens het warmteverlies, en kan bij +10 °C terugregelen tot onder het warmteverlies, zodat de kans op pendelen klein is.</p>`;
   if (cur)
     h += `<h3>Gekozen: ${esc(cur.h.merk)} ${esc(cur.h.model)}</h3>${hpChartHtml(cur.h, cur.j, L, L0)}${cur.h.bron ? `<p class="note">Bron: ${esc(cur.h.bron)}</p>` : ''}`;
   const alt = `<div class="repblock"><h3>${good.length ? 'Geschikte warmtepompen en alternatieven' : 'Warmtepompen die het verlies dekken'}</h3>
     ${good.length ? '' : '<p>Geen enkele warmtepomp in de lijst dekt het verlies en regelt bij +10 °C ver genoeg terug. Hieronder de warmtepompen die het verlies wel dekken.</p>'}
-    <table class="calc"><thead><tr><th>Warmtepomp</th><th>Max bij ${nv(te, 0)} °C</th><th>Min bij +10 °C</th><th>Pendelt boven</th><th>Oordeel</th></tr></thead><tbody>
+    <table class="calc"><thead><tr><th>Warmtepomp</th><th>Max bij ${nv(te, 0)} °C</th><th>Min bij +10 °C</th><th>Kans op pendelen vanaf</th><th>Oordeel</th></tr></thead><tbody>
     ${list
       .map(
         ({ h: hp, j }) =>
-          `<tr${hp === cur.h ? ' class="sum"' : ''}><td>${esc(hp.merk)} ${esc(hp.model)}${hp === cur.h ? ' <small>gekozen</small>' : ''}</td><td>${fmt(j.max, 1)} kW${j.covers ? ` (+${fmtW(j.over * 100)}%)` : ' ⚠'}</td><td>${fmt(j.min10, 1)} kW${j.ex10 ? '*' : ''}</td><td>${j.cyc != null ? fmtT(j.cyc) : '–'}</td><td class="txt">${!j.covers ? `tekort ${fmt(j.need - j.max, 1)} kW` : j.mod ? 'geschikt' : 'pendelt bij zacht weer'}</td></tr>`
+          `<tr${hp === cur.h ? ' class="sum"' : ''}><td>${esc(hp.merk)} ${esc(hp.model)}${hp === cur.h ? ' <small>gekozen</small>' : ''}</td><td>${fmt(j.max, 1)} kW${j.covers ? ` (+${fmtW(j.over * 100)}%)` : ' ⚠'}</td><td>${fmt(j.min10, 1)} kW${j.ex10 ? '*' : ''}</td><td>${j.cyc != null ? fmtT(j.cyc) : '–'}</td><td class="txt">${!j.covers ? `tekort ${fmt(j.need - j.max, 1)} kW` : j.mod ? 'geschikt' : 'kans op pendelen bij zacht weer'}</td></tr>`
       )
       .join('')}
     </tbody></table></div>
-    <p class="note">Gesorteerd op hoe goed de warmtepomp past: hoeveel te groot bij de ontwerptemperatuur, en hoeveel het minimum bij +10 °C boven het verlies ligt. <i>Pendelt boven</i>: vanaf die buitentemperatuur is het minimale vermogen groter dan het warmteverlies. * doorgerekend buiten de opgegeven meetpunten.</p>`;
+    <p class="note">Gesorteerd op hoe goed de warmtepomp past: hoeveel te groot bij de ontwerptemperatuur, en hoeveel het minimum bij +10 °C boven het verlies ligt. <i>Kans op pendelen vanaf</i>: vanaf die buitentemperatuur is het minimale vermogen groter dan het warmteverlies en gaat de warmtepomp af en toe uit. Met genoeg waterinhoud in het systeem zijn die periodes lang en valt het mee. * doorgerekend buiten de opgegeven meetpunten.</p>`;
   h += `<p class="note">${good.length ? 'Andere warmtepompen die passen' : 'Warmtepompen die het verlies dekken'} staan in de bijlage <i>Alternatieve warmtepompen</i>.</p></section>`;
   return { main: h, alt: `<section class="rsec appx"><h2>Alternatieve warmtepompen</h2>${alt}</section>` };
 }
@@ -268,7 +268,7 @@ function reportHtml() {
   const bij = appx
     .join('')
     .replace(/<section class="rsec appx"><h2>/g, () => `<section class="rsec appx"><h2>Bijlage ${'ABCDEFG'[n++]} · `);
-  if (bij) h += `<div class="appxstart"></div>${bij}`;
+  if (bij) h += `<div class="appxstart"><h2>Bijlagen</h2></div>${bij}`;
   h += `<footer class="repfoot">Gemaakt met Warmtepomp Tekentafel · ${esc(date)}. Indicatieve berekening; controleer de uitkomst voordat je erop dimensioneert.</footer>`;
   return h;
 }

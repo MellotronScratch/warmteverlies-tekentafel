@@ -222,7 +222,7 @@ function annualHtml(c, rep) {
       <tr><td>Seizoensrendement verwarming (SCOP)<small>warmte gedeeld door stroom over het hele jaar</small></td><td>${fmt(R.scop, 1)}</td></tr>
       ${R.dhwCop ? `<tr><td>Rendement warm tapwater (COP)<small>boiler op ${nv(S.dhwTemp, 0)} °C, over het hele jaar</small></td><td>${fmt(R.dhwCop, 1)}</td></tr>` : ''}
       <tr><td>Gemiddelde aanvoertemperatuur<small>gewogen naar de geleverde warmte</small></td><td>${fmt(R.tsAvg, 0)} °C</td></tr>
-      ${R.cycHours > 0 ? `<tr><td>Uren waarin hij pendelt<small>vraag onder het minimale vermogen</small></td><td>${fmt(R.cycHours, 0)} uur</td></tr>` : ''}`;
+      ${R.cycHours > 0 ? `<tr><td>Uren met kans op pendelen<small>vraag onder het minimale vermogen: hij draait dan aan en uit; de app rekent daar 10% minder rendement</small></td><td>${fmt(R.cycHours, 0)} uur</td></tr>` : ''}`;
   }
   h += `<tr><td>Gas bij een cv-ketel ${rep ? '' : itip('gas', 'gasverbruik')}<small>ter vergelijking${R.dhwGas > 0 ? `, waarvan ${fmt(R.dhwGas, 0)} m³ voor tapwater met een combiketel` : ''}</small>${rep ? '' : itipBox('gas', gasHow(R, true))}</td><td>${fmt(R.gas, 0)} m³</td></tr>`;
   h += `</tbody></table></div>`;

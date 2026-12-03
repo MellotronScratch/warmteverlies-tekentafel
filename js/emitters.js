@@ -579,7 +579,7 @@ function flowWarnHtml() {
   const m = hpMinFlow(),
     q = sysFlow();
   if (!m || !(q > 0) || q >= m.q) return '';
-  return `<div class="warnbox">Het debiet (${fmtW(q)} l/h) is lager dan het minimale debiet van de ${esc(m.hp.merk)} ${esc(m.hp.model)} (${fmtW(m.q)} l/h). Dan gaat de warmtepomp pendelen of in storing. Stel het debiet in op minstens ${fmtW(m.q)} l/h: de ΔT wordt kleiner en de radiatoren geven meer af. Kan het afgiftesysteem dat debiet niet aan (te veel drukverlies), dan is een buffervat tussen aanvoer en retour nodig, zodat de warmtepomp zijn eigen debiet kan rondpompen.</div>`;
+  return `<div class="warnbox">Het debiet (${fmtW(q)} l/h) is lager dan het minimale debiet van de ${esc(m.hp.merk)} ${esc(m.hp.model)} (${fmtW(m.q)} l/h). Dan kan de warmtepomp gaan pendelen of in storing gaan. Stel het debiet in op minstens ${fmtW(m.q)} l/h: de ΔT wordt kleiner en de radiatoren geven meer af. Kan het afgiftesysteem dat debiet niet aan (te veel drukverlies), dan is een buffervat tussen aanvoer en retour nodig, zodat de warmtepomp zijn eigen debiet kan rondpompen.</div>`;
 }
 function twFieldsHtml() {
   const S = P.settings,
