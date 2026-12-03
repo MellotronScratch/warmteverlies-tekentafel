@@ -43,7 +43,23 @@ Waar ze zitten, geef je aan met **Midden langs de nok** en **vanaf de goot**: la
 
 ## Kruipruimte en kelder
 
-Onder **Project → Verdiepingen** voeg je met **+ Kruipruimte** of **+ Kelder** een verdieping toe onder de laagste. Ruimtes die je daar tekent, zijn **onverwarmd**: ze tellen niet mee in het warmteverlies. Hun temperatuur (standaard 10 °C voor een kruipruimte en 12 °C voor een kelder) geldt voor de vloer erboven, als die op *Automatisch* staat. Waar niets getekend is, rekent de vloer met de grond. Je kunt er ook leidingen, de warmtepomp of het boilervat tekenen, met stijgleidingen naar boven.
+Onder **Project → Verdiepingen** voeg je met **+ Kruipruimte** of **+ Kelder** een verdieping toe onder de laagste. Ruimtes die je daar tekent, zijn **onverwarmd**: ze tellen niet mee in het warmteverlies. Hun temperatuur geldt voor de vloer erboven, als die op *Automatisch* staat. Waar niets getekend is, rekent de vloer met de grond. Je kunt er ook leidingen, de warmtepomp of het boilervat tekenen, met stijgleidingen naar boven.
+
+**Kruipruimte.** Klik je een kruipruimte aan, dan vul je geen vloer en plafond in (het plafond is de vloer van de ruimtes erboven), maar:
+
+- **Bodem**: zand (meestal), klei of veen. Dat bepaalt hoe goed de grond warmte geleidt.
+- **Bodemafdekking**: geen, bodemfolie, of een laag schelpen of EPS-parels op de bodem, met de dikte.
+- **Ventilatie**: weinig, normaal of veel ventilatieopeningen.
+
+Met **Temperatuur uitrekenen** (standaard aan) rekent de app de temperatuur van de kruipruimte bij de ontwerptemperatuur uit met een warmtebalans naar NEN-EN-ISO 13370: er komt warmte binnen door de vloer van het huis, en er gaat warmte naar de bodem (met de grondtemperatuur onder *Project*), door de funderingsmuren en met de ventilatielucht naar buiten. Een goed geventileerde kruipruimte wordt dus kouder, en de vloer erboven verliest dan meer. Zet je het vinkje uit, dan vul je de temperatuur zelf in.
+
+Een paar dingen om te weten:
+
+- **Bodemfolie** houdt vooral vocht tegen. Als isolatie doet een folie bijna niets, en dat rekent de app ook zo.
+- **Een laag schelpen of EPS-parels op de bodem** isoleert alleen naar de grond. In de winter is de grond onder het huis warmer dan de kruipruimte, dus zo'n laag maakt de kruipruimte niet warmer. Tussen de laag en de vloer blijft een geventileerde luchtlaag, dus de vloer verliest evenveel. Het voordeel zit vooral in een drogere kruipruimte.
+- **EPS-parels tot tegen de vloer** zijn vloerisolatie. Voeg die toe als laag *EPS-parels (kruipruimte, tot tegen de vloer)* in de constructie van de begane grondvloer, eventueel als *nieuw bij maatregel*; dan zie je de besparing bij de verbeteradviezen.
+
+Een kelder rekent nog met een vaste temperatuur (standaard 12 °C), die je zelf invult.
 
 Een verdieping verwijder je onder **Project → Verdiepingen** met ✕. Alles wat erop staat (ruimtes, leidingen en eventueel de warmtepomp) gaat mee, en ongedaan maken kan. Liep een trappenhuis of vide door tot die verdieping, dan stopt hij een verdieping lager.
 

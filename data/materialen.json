@@ -65,6 +65,13 @@
       "kleur": "#EDEDE6"
     },
     {
+      "id": "m-eps-parels",
+      "naam": "EPS-parels (kruipruimte, tot tegen de vloer)",
+      "soort": "lambda",
+      "waarde": 0.036,
+      "kleur": "#F2F2EA"
+    },
+    {
       "id": "m-xps",
       "naam": "XPS",
       "soort": "lambda",

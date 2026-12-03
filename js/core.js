@@ -26,7 +26,7 @@ const DU_TYPES = new Set(['buiten', 'grond', 'onverwarmd']);
 const KINDS = { wand: 'Wand', raam: 'Raam / deur', vloer: 'Vloer', dak: 'Dak / plafond' };
 const RS = { wand: [0.13, 0.04], raam: [0.13, 0.04], vloer: [0.17, 0.04], dak: [0.1, 0.04] };
 const LET = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
-const MAT_ADDED = { 2: ['m-staal'], 3: ['m-supafil-spouw', 'm-supafil-frame', 'm-supafil-loft'] }; // presets added later: version -> ids, added once to existing projects
+const MAT_ADDED = { 2: ['m-staal'], 3: ['m-supafil-spouw', 'm-supafil-frame', 'm-supafil-loft'], 4: ['m-eps-parels'] }; // presets added later: version -> ids, added once to existing projects
 const presetMaterials = () =>
   MAT_PRESETS.map(([id, name, type, v, color]) => ({
     id,
@@ -129,6 +129,21 @@ const VENT_SYS = {
   C: 'C · natuurlijke toevoer, mechanische afvoer',
   D: 'D · balansventilatie met WTW'
 };
+// crawl space (NEN-EN-ISO 13370, ventilated crawl space): thermal conductivity of the soil (W/mK), the ground cover
+// (λ of a loose layer on the soil; a foil has no thermal resistance) and the ventilation openings per metre perimeter (m²/m)
+const CRAWL_SOIL = { zand: ['Zand', 2.0], klei: ['Klei of leem', 1.5], veen: ['Veen', 1.0] };
+const CRAWL_COVER = {
+  geen: ['Geen', 0],
+  folie: ['Bodemfolie', 0],
+  schelpen: ['Laag schelpen op de bodem', 0.12],
+  eps: ['Laag EPS-parels op de bodem', 0.04]
+};
+const CRAWL_VENT = {
+  weinig: ['Weinig ventilatieopeningen', 0.0005],
+  normaal: ['Normaal geventileerd', 0.0015],
+  veel: ['Veel ventilatieopeningen', 0.003]
+};
+const CRAWL_DEF = { soil: 'zand', cover: 'geen', coverD: 200, vent: 'normaal', auto: true };
 const RHOC = 0.335; // W per (m³/h)·K  (1,2 kg/m³ × 1005 J/kgK / 3600)
 
 const rid = () => Math.random().toString(36).slice(2, 10);
@@ -688,6 +703,17 @@ function normalizeProject(p) {
   p.rooms.forEach(r => {
     // an unheated room (crawl space, basement, storage): no heat loss of its own, its temperature counts for its neighbours
     r.heated = r.heated !== false;
+    // a crawl space: soil, ground cover and ventilation for its heat balance (see crawlBalance)
+    if (r.crawl && typeof r.crawl === 'object') {
+      const c = r.crawl;
+      r.crawl = {
+        soil: CRAWL_SOIL[c.soil] ? c.soil : 'zand',
+        cover: CRAWL_COVER[c.cover] ? c.cover : 'geen',
+        coverD: Math.max(0, Math.min(1000, +c.coverD || 0)),
+        vent: CRAWL_VENT[c.vent] ? c.vent : 'normaal',
+        auto: c.auto !== false
+      };
+    } else delete r.crawl;
     // counts as living space (woonoppervlak): true/false when the user chose, otherwise guessed from name and heating
     if (typeof r.go !== 'boolean') delete r.go;
     r.id = r.id || rid();

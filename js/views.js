@@ -464,6 +464,22 @@ function selSeg() {
 // Fields in the panel (data-f="room.name", "em.p", …): one function per first part of the name. It changes the project
 // and returns true when something changed (then applyField saves and redraws); false leaves everything as it was.
 const FIELDS = {
+  crawl({ parts, v, el, room }) {
+    if (!room) return false;
+    const k = parts[1],
+      c = crawlOf(room);
+    if (k === 'auto') c.auto = el.checked;
+    else if (k === 'soil' && CRAWL_SOIL[v]) c.soil = v;
+    else if (k === 'cover' && CRAWL_COVER[v]) c.cover = v;
+    else if (k === 'vent' && CRAWL_VENT[v]) c.vent = v;
+    else if (k === 'coverD') {
+      const n = num(v);
+      if (n == null || n < 0 || n > 1000) return false;
+      c.coverD = n;
+    } else return false;
+    room.crawl = c;
+    return true;
+  },
   room({ f, parts, v, el, room }) {
     let changed = false;
     if (!room) return false;

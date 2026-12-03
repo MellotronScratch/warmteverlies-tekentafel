@@ -329,17 +329,43 @@ function zoneNote(room) {
       ' + '
     )} · samen ${fmt(A, 1)} m² vloer</div><div class="row"><button class="btn small" data-act="zone3d">Bekijk in 2,5D</button></div></div>`;
 }
+// the crawl space settings: soil, ground cover, ventilation, and the temperature that follows
+function crawlHtml(room) {
+  const c = crawlOf(room),
+    b = crawlBalance(room),
+    opt = (T, cur) =>
+      Object.entries(T)
+        .map(([k, v]) => `<option value="${k}" ${k === cur ? 'selected' : ''}>${v[0]}</option>`)
+        .join('');
+  return `<div class="sec"><h3>Kruipruimte</h3>
+    <div class="fields"><label class="f" for="f-cr-soil">Bodem<select class="in" id="f-cr-soil" data-f="crawl.soil">${opt(CRAWL_SOIL, c.soil)}</select></label>
+    <label class="f" for="f-cr-vent">Ventilatie<select class="in" id="f-cr-vent" data-f="crawl.vent">${opt(CRAWL_VENT, c.vent)}</select></label></div>
+    <div class="fields"><label class="f" for="f-cr-cover">Bodemafdekking<select class="in" id="f-cr-cover" data-f="crawl.cover">${opt(CRAWL_COVER, c.cover)}</select></label>
+    ${CRAWL_COVER[c.cover][1] > 0 ? numField('f-cr-d', 'crawl.coverD', 'Dikte laag', 'mm', c.coverD, 0) : ''}</div>
+    ${c.cover === 'folie' ? '<p class="note">Bodemfolie houdt vooral vocht tegen. Daardoor verdampt er minder water en blijft het droger, maar als isolatie doet een folie bijna niets: de app rekent er geen warmteweerstand voor.</p>' : ''}
+    ${c.cover === 'eps' || c.cover === 'schelpen' ? `<p class="note">Een laag op de bodem isoleert alleen naar de grond. In de winter is de grond onder het huis (rond ${nv(P.settings.tGround, 0)} °C) warmer dan de kruipruimte, dus zo'n laag houdt vooral die warmte tegen: de kruipruimte wordt er niet warmer van. Tussen de laag en de vloer blijft een geventileerde luchtlaag, dus de vloer verliest nog evenveel warmte. Het voordeel zit vooral in een drogere kruipruimte. Wil je de vloer zelf isoleren met EPS-parels tot tegen de vloer, voeg dan bij de vloer van de ruimtes erboven een laag <i>EPS-parels</i> toe.</p>` : ''}
+    <label class="chk"><input type="checkbox" id="f-cr-auto" data-f="crawl.auto" ${c.auto ? 'checked' : ''}> Temperatuur uitrekenen</label>
+    ${
+      c.auto
+        ? b
+          ? `<div class="kcard"><div class="kh"><span>Temperatuur bij ${nv(b.te, 0)} °C buiten</span><b>${fmt(b.t, 1)} °C</b></div><span class="note">Warmtebalans naar NEN-EN-ISO 13370: warmte door de vloer erboven (${fmtW(b.UA)} W/K, ${fmt(b.ti, 0)} °C), verlies naar de bodem (${fmt(b.Ug, 2)} W/m²K naar ${nv(b.tg, 0)} °C, de grondtemperatuur onder Project) en via de funderingsmuren en ventilatie naar buiten (${fmt(b.Ux, 2)} W/m²K). De vloer erboven rekent met deze temperatuur.</span></div>`
+          : '<p class="note">De temperatuur kan nog niet worden uitgerekend: teken eerst de ruimtes erboven.</p>'
+        : '<p class="note">Je vult de temperatuur hieronder zelf in.</p>'
+    }</div>`;
+}
 function viewRoom(room) {
+  const crawl = isCrawl(room);
   let h = `<div class="sec"><button class="crumb" data-act="desel">← Alle ruimtes</button><input class="title" id="f-room-name" data-f="room.name" value="${esc(room.name)}" aria-label="Naam ruimte"></div>
-  <label class="chk"><input type="checkbox" id="f-room-heated" data-f="room.heated" ${room.heated === false ? '' : 'checked'}> Verwarmde ruimte</label>
-  <label class="chk" title="Meterkast, technische ruimtes en kruipruimtes tellen niet mee. Onder een schuin dak telt alleen het deel dat minstens 1,5 m hoog is."><input type="checkbox" id="f-room-go" data-f="room.go" ${inLiving(room) ? 'checked' : ''}> Telt mee voor woonoppervlak</label>${(() => {
+  ${crawl ? '' : `<label class="chk"><input type="checkbox" id="f-room-heated" data-f="room.heated" ${room.heated === false ? '' : 'checked'}> Verwarmde ruimte</label>`}
+  <label ${crawl ? 'hidden' : ''} class="chk" title="Meterkast, technische ruimtes en kruipruimtes tellen niet mee. Onder een schuin dak telt alleen het deel dat minstens 1,5 m hoog is."><input type="checkbox" id="f-room-go" data-f="room.go" ${inLiving(room) ? 'checked' : ''}> Telt mee voor woonoppervlak</label>${(() => {
     const go = livingArea(room),
       Af = Math.abs(polyArea(room.pts));
     return inLiving(room) && go < Af - 0.05
       ? `<p class="note" style="margin-top:2px">Woonoppervlak ${fmt(go, 1)} van ${fmt(Af, 1)} m²: de rest is lager dan 1,5 m.</p>`
       : '';
   })()}
-  <div class="fields">${numField('f-room-temp', 'room.temp', room.heated === false ? 'Temperatuur (aangenomen)' : 'Ontwerptemperatuur θi', '°C', room.temp, 1)}${(roofOf(room) && !spans(room)) || videRoof(room) ? '' : numField('f-room-h', 'room.height', spans(room) ? 'Totale hoogte' : 'Hoogte', 'm', room.height, 2)}${ventRoom(room) ? numField('f-room-sup', 'room.sup', P.settings.ventSys === 'D' ? 'Inblaas' : 'Toevoer (roosters)', 'm³/h', room.sup, 0) + numField('f-room-ext', 'room.ext', 'Afzuiging', 'm³/h', room.ext, 0) : ''}</div>
+  ${crawl ? crawlHtml(room) : ''}
+  <div class="fields">${crawl && crawlOf(room).auto ? '' : numField('f-room-temp', 'room.temp', room.heated === false ? 'Temperatuur (aangenomen)' : 'Ontwerptemperatuur θi', '°C', room.temp, 1)}${(roofOf(room) && !spans(room)) || videRoof(room) ? '' : numField('f-room-h', 'room.height', spans(room) ? 'Totale hoogte' : 'Hoogte', 'm', room.height, 2)}${ventRoom(room) ? numField('f-room-sup', 'room.sup', P.settings.ventSys === 'D' ? 'Inblaas' : 'Toevoer (roosters)', 'm³/h', room.sup, 0) + numField('f-room-ext', 'room.ext', 'Afzuiging', 'm³/h', room.ext, 0) : ''}</div>
   <div class="fields">${floorSelect('f-room-fl', 'room.floorId', room.floorId)}</div>
   <div class="fields"><label class="f" for="f-room-kind">Soort ruimte<select class="in" id="f-room-kind" data-f="room.kind">${[
     ['normaal', 'Normale ruimte'],
@@ -426,6 +452,9 @@ function viewRoom(room) {
           : ''
     }</div>`;
   };
+  // a crawl space has no floor or ceiling of its own: the soil is set above, the ceiling is the floor of the rooms above
+  if (crawl)
+    return h + `</div><div class="row"><button class="btn danger" data-act="delroom">Ruimte verwijderen</button></div>`;
   h += `</div><div class="sec"><h3>Vloer</h3>${surfCard('floor', 'Vloer', 'vloer')}</div>`;
   const vt = videTop(room);
   h += vt
