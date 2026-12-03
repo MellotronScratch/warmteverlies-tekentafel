@@ -11,7 +11,7 @@ Met de knop rechtsboven, naast *Ongedaan*, wissel je de weergave tussen **automa
 Met **Over** onderaan de gereedschapsbalk links open je een venster met links naar deze handleiding en naar de pagina waar je een fout meldt of een idee deelt.
 
 Het paneel heeft zeven tabbladen. Is het paneel smal, dan staan ze op twee regels.
-- **Selectie**: wat je in de tekening hebt aangeklikt.
+- **Selectie**: wat je in de tekening hebt aangeklikt. Is er niets aangeklikt, dan staat hier een tabel met de ruimtes op de verdieping waar je bent.
 - **Constructies**: wanden, ramen, vloeren en daken met hun U-waarde.
 - **Ventilatie**: ventilatie en infiltratie.
 - **Installatie**: afgifte, leidingnet, thermostaatkranen en appendages.
