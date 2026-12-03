@@ -52,6 +52,10 @@ Onder **Installatie → Te weinig afgifte: wat kun je doen** staan alle ruimtes 
 - **boosters** onder de radiatoren die ze nog niet hebben;
 - en als niets daarvan genoeg is: een **extra radiator** met een concrete maat, of hoeveel radiatoren er nodig zijn. Is het tekort ook daarvoor te groot, dan is een hogere aanvoertemperatuur of eerst isoleren de oplossing.
 
+De voorstellen voor de radiatoren zelf zijn altijd **zonder boosters**, ook als er nu boosters onder zitten: boosters staan er als apart alternatief bij. Een ruimte waar alleen de boosters het tekort dekken, staat er ook in, met wat er zonder boosters nodig is.
+
+Heb je onder *Resultaten* **verbeteradviezen** aangevinkt, dan rekenen de voorstellen met het warmteverlies na die maatregelen. Wie eerst isoleert, heeft kleinere radiatoren nodig; ruimtes waar isoleren al genoeg is, staan apart vermeld. Vink de adviezen uit om met het huis van nu te rekenen. Een langere radiator stelt de app voor tot 2 m; is meer nodig, dan wordt het een extra radiator.
+
 Bij een voorstel dat alleen niet genoeg is, staat *te weinig*. De lengtes komen uit een vuistregel per paneeltype (±10 %). Kies uiteindelijk uit de tabel van de fabrikant.
 
 ## Vloerverwarming
