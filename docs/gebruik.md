@@ -17,7 +17,7 @@ Het paneel heeft zeven tabbladen. Is het paneel smal, dan staan ze op twee regel
 - **Installatie**: afgifte, leidingnet, thermostaatkranen en appendages.
 - **Warmtepomp**: stooklijn, warm tapwater, warmtepompkeuze met grafiek, jaarverbruik en systeeminhoud.
 - **Kosten**: wat de warmtepomp per jaar kost tegenover gas, met de stroom- en gasprijs en de vaste kosten van de gasaansluiting.
-- **Resultaten**: het warmteverlies per ruimte, het woonoppervlak en de verbeteradviezen. Bovenaan staat **Om na te kijken** als de app iets ziet dat vaak per ongeluk gebeurt (zie hieronder).
+- **Resultaten**: het warmteverlies per ruimte in één tabel per verdieping (met een balkje voor het aandeel van schil, ramen en deuren, en lucht), het woonoppervlak en de verbeteradviezen. Bovenaan staat **Om na te kijken** als de app iets ziet dat vaak per ongeluk gebeurt (zie hieronder).
 - **Project**: verdiepingen, rekenwaarden en je projecten.
 
 Met **Lagen** boven de tekening zet je leidingen en warmtepomp, radiatoren en vloerverwarming, luchtstromen, trappen en de onderlegger aan of uit. Zo werk je rustiger aan de ruimtes en wanden. Kies je een gereedschap voor iets wat uit staat, zoals *Leiding*, dan komt die laag vanzelf terug.
@@ -54,6 +54,7 @@ Met de keuzelijst bovenaan, naast de naam van de app, wissel je van project. Ond
 Onder **Project → Delen via een link** maak je met **Link maken** een korte link naar een kopie van het project. Hij staat meteen op je klembord. Zo laat je je berekening zien op een forum, of stuur je hem naar een installateur of iemand die meekijkt.
 
 - Je browser comprimeert en **versleutelt** het project voordat het naar de server van warmtepomptekentafel.nl gaat. De sleutel staat alleen in de link, achter het `#`, en dat deel stuurt een browser nooit mee. De server bewaart dus alleen onleesbare gegevens: zonder de link kan niemand het project lezen, ook de beheerder van de site niet.
+- Een link is een momentopname: pas je het project daarna aan, dan toont de link nog de oude versie. Klik je opnieuw op **Link maken** zonder dat er iets is veranderd, dan krijg je dezelfde link terug. Heb je wel iets veranderd, dan maakt de app een nieuwe link met de nieuwe inhoud. De app onthoudt de laatste link per project alleen in je eigen browser.
 - Een link die meer dan een jaar niet is geopend, wordt verwijderd.
 - Wil je helemaal niets op een server, kies dan **Lange link zonder server**. Dan zit het hele project gecomprimeerd in de link zelf, achter `#p=`. Een gemiddeld huis geeft een link van een paar duizend tekens; knipt een forum of chat-app hem af, stuur dan het `.json`-bestand. Is de server voor korte links niet bereikbaar, dan maakt de app vanzelf zo'n lange link.
 - Wie de link opent, krijgt een **kopie** in de eigen browser. Wat die persoon verandert, komt niet bij jou terecht. Open je dezelfde link nog eens, dan opent de app de kopie die er al was.

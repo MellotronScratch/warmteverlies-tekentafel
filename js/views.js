@@ -59,6 +59,31 @@ function viewCost() {
   return `<div class="sec"><h2>Kosten</h2><p class="note">Wat verwarmen en warm tapwater per jaar kosten met de warmtepomp, en ter vergelijking met gas. Het verbruik zelf staat onder <button class="crumb" data-act="gotab" data-tab="wp">Warmtepomp</button>.</p></div>
   ${costHtml(c)}`;
 }
+// the heat loss per room as one compact table, per floor: under each name a thin bar as long as the room's share of the
+// largest room, split into fabric, windows and doors, and air. With fl: only that floor (the overview under Selectie).
+function roomTableHtml(c, fl) {
+  const all = fl ? c.per.filter(x => x.room.floorId === fl.id) : c.per,
+    max = Math.max(1, ...all.map(x => (x.c.unheated ? 0 : x.c.total)));
+  if (!all.length) return '';
+  let h = `<div class="sec"><h3>${fl ? 'Ruimtes op ' + esc(fl.name) : 'Per ruimte'}</h3><div class="tablewrap"><table class="calc rtab"><thead><tr><th>Ruimte</th><th>θi</th><th>m²</th><th>W</th><th>W/m²</th></tr></thead><tbody>`;
+  (fl ? [fl] : P.floors).forEach(f => {
+    const per = all.filter(x => x.room.floorId === f.id);
+    if (!per.length) return;
+    if (!fl && P.floors.length > 1)
+      h += `<tr class="fl"><td colspan="3">${esc(f.name)}</td><td>${per.some(x => !x.c.unheated) ? fmtW(per.reduce((a, x) => a + (x.c.unheated ? 0 : x.c.total), 0)) : ''}</td><td></td></tr>`;
+    per.forEach(x => {
+      const un = x.c.unheated;
+      h += `<tr class="${x.c.missing ? 'miss' : ''}"><td><button class="crumb" data-act="selroom" data-r="${x.room.id}">${esc(x.room.name)}</button>${x.c.missing ? '<small>constructie ontbreekt</small>' : ''}${un || x.c.total <= 0 ? '' : `<div class="rbar" style="width:${fmt((x.c.total / max) * 100, 1).replace(',', '.')}%">${segHtml(x.c, false)}</div>`}</td><td>${nv(x.room.temp, 1)}</td><td>${fmt(x.c.Af, 1)}</td><td>${un ? '<span class="note">onverwarmd</span>' : fmtW(x.c.total)}</td><td>${!un && x.c.Af ? fmtW(x.c.total / x.c.Af) : ''}</td></tr>`;
+    });
+  });
+  const heated = all.filter(x => !x.c.unheated),
+    Af = heated.reduce((a, x) => a + x.c.Af, 0),
+    tot = heated.reduce((a, x) => a + x.c.total, 0);
+  return (
+    h +
+    `<tr class="sum"><td>${fl ? 'Totaal ' + esc(fl.name) : 'Totaal'}</td><td></td><td>${fmt(Af, 1)}</td><td>${fmtW(tot)}</td><td>${Af ? fmtW(tot / Af) : ''}</td></tr></tbody></table></div><p class="note">Klik op een ruimte voor de berekening per wand, raam en vloer. Het balkje toont het aandeel van schil, ramen en deuren, en lucht, naar verhouding van de grootste ruimte.</p></div>`
+  );
+}
 function viewRes() {
   const c = calcAll();
   const tb = {
@@ -69,32 +94,10 @@ function viewRes() {
   let h = `<div class="sec"><div class="row" style="justify-content:space-between;align-items:center"><h2 style="margin:0">Resultaten</h2><button class="btn small" data-act="report">Rapport (PDF)</button></div><div class="kcard"><div class="kh"><span>Som van alle ruimtes</span><b>${fmt(c.total / 1000, 2)} kW</b></div>${segHtml(tb, true)}</div></div>
   ${sanityHtml(c)}
   ${checksHtml(c)}
+  ${roomTableHtml(c)}
   ${livingHtml()}
-  ${P.floors
-    .map(f => {
-      const per = c.per.filter(x => x.room.floorId === f.id);
-      return per.length
-        ? `<div class="sec"><h3>${esc(f.name)}</h3><div class="roomcards">${per.map(roomCard).join('')}</div></div>`
-        : '';
-    })
-    .join('')}
   ${adviceHtml(c)}
   <div class="sec"><p class="note">Afgifte en het leidingnet staan onder <button class="crumb" data-act="gotab" data-tab="inst">Installatie</button>; stooklijn, warmtepompkeuze, jaarverbruik en systeeminhoud onder <button class="crumb" data-act="gotab" data-tab="wp">Warmtepomp</button>; de kosten onder <button class="crumb" data-act="gotab" data-tab="kost">Kosten</button>.</p></div>
-  <div class="sec"><h3>Tabel</h3></div>
-  <div class="tablewrap"><table class="calc"><thead><tr><th>Ruimte</th><th>θi</th><th>A m²</th><th>Transm.</th><th>Vent.+inf.</th><th>Totaal W</th><th>W/m²</th></tr></thead><tbody>`;
-  P.floors.forEach(f => {
-    const per = c.per.filter(x => x.room.floorId === f.id);
-    if (!per.length) return;
-    if (P.floors.length > 1)
-      h += `<tr><td colspan="7" style="font-family:var(--font-body);font-weight:600;padding-top:10px">${esc(f.name)} <span class="note">· ${fmtW(per.reduce((a, x) => a + x.c.total, 0))} W</span></td></tr>`;
-    per.forEach(x => {
-      h += `<tr class="${x.c.missing ? 'miss' : ''}"><td><button class="crumb" data-act="selroom" data-r="${x.room.id}">${esc(x.room.name)}</button>${x.c.missing ? '<small>constructie ontbreekt</small>' : ''}</td><td>${nv(x.room.temp, 1)}</td><td>${fmt(x.c.Af, 1)}</td><td>${fmtW(x.c.trans)}</td><td>${fmtW(x.c.vent + x.c.inf)}</td><td>${fmtW(x.c.total)}</td><td>${x.c.Af ? fmtW(x.c.total / x.c.Af) : '–'}</td></tr>`;
-    });
-  });
-  h += `<tr class="sum"><td>Totaal</td><td></td><td>${fmt(
-    c.per.reduce((a, x) => a + x.c.Af, 0),
-    1
-  )}</td><td>${fmtW(c.per.reduce((a, x) => a + x.c.trans, 0))}</td><td>${fmtW(c.per.reduce((a, x) => a + x.c.vent + x.c.inf, 0))}</td><td>${fmtW(c.total)}</td><td></td></tr></tbody></table></div>
   <div class="sec"><h3>Ventilatie</h3>${balanceHtml()}</div>
   <div class="row"><button class="btn small" data-act="csv">Download als CSV</button><button class="btn small" data-act="export-hljs">Exporteren naar heatlossjs</button></div>
   <p class="note">Het totaal per ruimte is het vermogen dat de radiator of vloerverwarming daar moet leveren. De som is een bovengrens voor de opwekker: verlies tussen verwarmde ruimtes onderling valt in de praktijk deels tegen elkaar weg.</p>

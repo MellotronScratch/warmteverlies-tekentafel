@@ -249,9 +249,6 @@ function roofEditor(room, surfCard) {
   if (capA > 0) h += surfCard('ceil', 'Vlak plafond', 'dak');
   return h;
 }
-function roomCard(x) {
-  return `<button class="roomcard" data-act="selroom" data-r="${x.room.id}"><span class="rn">${esc(x.room.name)}</span><span class="rk">${x.c.unheated ? 'onverwarmd' : fmt(x.c.total / 1000, 2) + ' kW'}</span>${segHtml(x.c, false)}<span class="rs">${fmt(x.c.Af, 1)} m² · ${nv(x.room.temp, 1)} °C${x.c.missing ? ' · ⚠ constructie ontbreekt' : ''}</span></button>`;
-}
 // ventilation, transfer air and infiltration as extra rows below the transmission table
 function airRows(room, c) {
   const S = P.settings;
@@ -296,7 +293,7 @@ function viewNone() {
   const fl = P.floors[floorIdx(curFloor)] || P.floors[0];
   const per = c.per.filter(x => x.room.floorId === curFloor);
   return `${sanityHtml(c)}<div class="sec"><h2>${esc(P.name)}</h2><p class="note">Klik in de tekening op een ruimte of een wanddeel. Een nieuwe ruimte teken je met <b>Rechthoek</b> (R) of <b>Veelhoek</b> (P). Een wand die uit twee materialen bestaat, splits je met <b>Splits</b> (S). Een ruimte opdelen doe je met <b>Wand</b> (W): trek een lijn van rand naar rand. Wissel van verdieping met de knoppen boven de tekening of met PageUp en PageDown.</p></div>
-  <div class="sec"><h3>Ruimtes op ${esc(fl.name)}</h3>${per.length ? `<div class="roomcards">${per.map(roomCard).join('')}</div>` : '<p class="note">Nog geen ruimtes. Kies Rechthoek en sleep in het tekenvlak.</p>'}</div>
+  ${per.length ? roomTableHtml(c, fl) : `<div class="sec"><h3>Ruimtes op ${esc(fl.name)}</h3><p class="note">Nog geen ruimtes. Kies Rechthoek en sleep in het tekenvlak.</p></div>`}
   ${P.example ? `<div class="sec"><p class="note">Dit is een voorbeeldproject met verzonnen waarden. Pas het aan, of start een leeg project onder <b>Project</b>.</p></div>` : ''}`;
 }
 // rooms joined by an open connection (no wall) form one space: their floor area and volume together, and a way to see them

@@ -752,42 +752,17 @@ input.title:focus {
   border-radius: 0;
   background: var(--c);
 }
-.roomcards {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
-  gap: 10px;
+.rtab .rbar {
+  margin-top: 4px;
+  max-width: 100%;
 }
-.roomcard {
-  border: 1px solid var(--line);
-  border-radius: var(--r);
-  background: var(--surface);
-  padding: 10px 12px;
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-  cursor: pointer;
-  text-align: left;
+.rtab .rbar .segbar {
+  height: 5px;
 }
-.roomcard:hover {
-  border-color: var(--accent);
-  background: var(--accent-soft);
-}
-.roomcard .rn {
-  font-size: 15px;
+.rtab tr.fl td {
+  font-family: var(--font-body);
   font-weight: 600;
-  color: var(--link);
-  text-decoration: underline;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-.roomcard .rk {
-  font-size: 20px;
-  font-weight: 700;
-}
-.roomcard .rs {
-  font-size: 13px;
-  color: var(--muted);
+  padding-top: 10px;
 }
 .big .kpi b.heat {
   color: var(--heat);

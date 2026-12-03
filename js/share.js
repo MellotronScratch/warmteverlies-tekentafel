@@ -57,10 +57,10 @@ async function unpackBytes(bytes) {
 const unpackProject = code => unpackBytes(unb64url(code));
 
 // short link: encrypt in the browser, store the bytes on the server, return "code.key"
-async function storeShare(p) {
+async function storeShare(p, packed) {
   const key = await crypto.subtle.generateKey({ name: 'AES-GCM', length: 128 }, true, ['encrypt']);
   const iv = crypto.getRandomValues(new Uint8Array(12));
-  const ct = new Uint8Array(await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, key, await packBytes(p)));
+  const ct = new Uint8Array(await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, key, packed || (await packBytes(p))));
   const body = new Uint8Array(iv.length + ct.length);
   body.set(iv);
   body.set(ct, iv.length);
@@ -95,6 +95,29 @@ function shareTag(code) {
   return (h >>> 0).toString(36);
 }
 
+// the last short link per project, in this browser only: clicking again without changes gives the same link instead
+// of a new copy on the server. A fingerprint of the content tells whether the project changed. After a while a new
+// link is made anyway, well before the server removes links that are not opened.
+const LINKS_KEY = 'wvt.links.v1',
+  LINK_REUSE_DAYS = 300;
+function lastLinks() {
+  try {
+    const o = JSON.parse(localStorage.getItem(LINKS_KEY) || '{}');
+    return o && typeof o === 'object' ? o : {};
+  } catch (_) {
+    return {};
+  }
+}
+function rememberLink(id, h, code) {
+  try {
+    const o = lastLinks();
+    o[id] = { h, code, t: Date.now() };
+    localStorage.setItem(LINKS_KEY, JSON.stringify(o));
+  } catch (_) {
+    /* without storage every click makes a new link, as before */
+  }
+}
+const fingerprint = async bytes => b64url(new Uint8Array(await crypto.subtle.digest('SHA-256', bytes)));
 async function makeShareLink(long = false) {
   if (typeof CompressionStream === 'undefined') {
     toast('Deze browser kan geen deellink maken. Gebruik Exporteren (.json).');
@@ -102,17 +125,33 @@ async function makeShareLink(long = false) {
   }
   const base = location.origin + location.pathname;
   let url = null,
-    failed = false;
+    failed = false,
+    reused = false;
   if (!long && canShort()) {
     try {
-      url = base + SHORT_PREFIX + (await storeShare(P));
+      const packed = await packBytes(P),
+        h = await fingerprint(packed),
+        last = lastLinks()[P.id];
+      if (
+        last &&
+        last.h === h &&
+        /^[\w-]{6,16}\.[\w-]+$/.test(last.code || '') &&
+        Date.now() - last.t < LINK_REUSE_DAYS * 864e5
+      ) {
+        url = base + SHORT_PREFIX + last.code;
+        reused = true;
+      } else {
+        const code = await storeShare(P, packed);
+        rememberLink(P.id, h, code);
+        url = base + SHORT_PREFIX + code;
+      }
     } catch (_) {
       failed = true;
     }
   }
   const short = !!url;
   if (!url) url = base + SHARE_PREFIX + (await packProject(P));
-  shareInfo = { url, short, failed, hadBg: P.floors.some(f => f.bg), id: P.id };
+  shareInfo = { url, short, failed, reused, hadBg: P.floors.some(f => f.bg), id: P.id };
   try {
     await navigator.clipboard.writeText(url);
     shareInfo.copied = true;
@@ -129,6 +168,8 @@ function shareHtml() {
   if (shareInfo && shareInfo.id === P.id) {
     const long = shareInfo.url.length > 8000;
     h += `<label class="f" for="f-share">Link${shareInfo.copied ? ' <span class="u">gekopieerd naar het klembord</span>' : ''}<input class="in" id="f-share" readonly value="${esc(shareInfo.url)}"></label>`;
+    if (shareInfo.reused)
+      h += `<p class="note">Dit is dezelfde link als de vorige keer: het project is sindsdien niet veranderd. Pas je iets aan, dan maakt <i>Link maken</i> een nieuwe link met de nieuwe inhoud; de oude link blijft de oude versie tonen.</p>`;
     if (shareInfo.failed)
       h += `<div class="warnbox">De server voor korte links was niet bereikbaar. Dit is daarom de lange link, met het hele project erin.</div>`;
     h += `<p class="note">${
