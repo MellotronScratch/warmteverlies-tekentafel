@@ -1836,6 +1836,21 @@ a.linkrow {
   border-radius: 2px;
   align-self: center;
 }
+.repqr {
+  float: right;
+  margin: 0 0 8px 14px;
+  text-align: center;
+  font-size: 11px;
+  color: var(--muted);
+}
+.repqr svg {
+  display: block;
+}
+@media print {
+  .repqr button {
+    display: none;
+  }
+}
 .rephead p {
   margin: 2px 0 14px;
   color: var(--muted);

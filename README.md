@@ -60,7 +60,7 @@ Wil je de app zelf draaien, gegevens toevoegen of meebouwen? Lees dan [Bijdragen
 
 Je projecten, tekeningen en onderleggers blijven in je eigen browser. De app stuurt ze nergens naartoe, behalve als je een korte deellink maakt: dan gaat een kopie van het project naar de server, maar alleen versleuteld. De sleutel zit in het deel van de link na het `#`, dat de browser nooit meestuurt, dus de server kan het project niet lezen. Een lange deellink gaat helemaal niet langs een server.
 
-De site telt anoniem bezoeken met [GoatCounter](https://www.goatcounter.com): zonder cookies en zonder persoonsgegevens. Daarnaast telt hij hoe vaak een paar functies worden gebruikt: het rapport, de inregelstaat, het schema van het leidingnet, exporteren (JSON, CSV, heatlossjs), een deellink maken of openen en het plaatsen van een onderlegger. Daarbij gaat alleen de naam van de functie mee, nooit de inhoud van een project. Er wordt niets geteld als je de app lokaal draait, als je browser "Do Not Track" aan heeft staan, of als je onder **Project → Statistiek** het vinkje uitzet.
+De site telt anoniem bezoeken met [GoatCounter](https://www.goatcounter.com): zonder cookies en zonder persoonsgegevens. Daarnaast telt hij hoe vaak een paar functies worden gebruikt: het rapport, de QR-code in het rapport, de inregelstaat, het schema van het leidingnet, exporteren (JSON, CSV, heatlossjs), een deellink maken of openen en het plaatsen van een onderlegger. Daarbij gaat alleen de naam van de functie mee, nooit de inhoud van een project. Er wordt niets geteld als je de app lokaal draait, als je browser "Do Not Track" aan heeft staan, of als je onder **Project → Statistiek** het vinkje uitzet.
 
 ## Licentie
 

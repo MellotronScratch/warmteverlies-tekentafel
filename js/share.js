@@ -118,6 +118,26 @@ function rememberLink(id, h, code) {
   }
 }
 const fingerprint = async bytes => b64url(new Uint8Array(await crypto.subtle.digest('SHA-256', bytes)));
+// the short link of the current project: the remembered one when the project has not changed, otherwise (with create)
+// a new one stored on the server. Null without create when there is no current link; throws when the server fails.
+async function currentShortLink(create) {
+  if (typeof CompressionStream === 'undefined' || !canShort()) return null;
+  const packed = await packBytes(P),
+    h = await fingerprint(packed),
+    last = lastLinks()[P.id],
+    base = location.origin + location.pathname;
+  if (
+    last &&
+    last.h === h &&
+    /^[\w-]{6,16}\.[\w-]+$/.test(last.code || '') &&
+    Date.now() - last.t < LINK_REUSE_DAYS * 864e5
+  )
+    return { url: base + SHORT_PREFIX + last.code, reused: true };
+  if (!create) return null;
+  const code = await storeShare(P, packed);
+  rememberLink(P.id, h, code);
+  return { url: base + SHORT_PREFIX + code, reused: false };
+}
 async function makeShareLink(long = false) {
   if (typeof CompressionStream === 'undefined') {
     toast('Deze browser kan geen deellink maken. Gebruik Exporteren (.json).');
@@ -129,22 +149,9 @@ async function makeShareLink(long = false) {
     reused = false;
   if (!long && canShort()) {
     try {
-      const packed = await packBytes(P),
-        h = await fingerprint(packed),
-        last = lastLinks()[P.id];
-      if (
-        last &&
-        last.h === h &&
-        /^[\w-]{6,16}\.[\w-]+$/.test(last.code || '') &&
-        Date.now() - last.t < LINK_REUSE_DAYS * 864e5
-      ) {
-        url = base + SHORT_PREFIX + last.code;
-        reused = true;
-      } else {
-        const code = await storeShare(P, packed);
-        rememberLink(P.id, h, code);
-        url = base + SHORT_PREFIX + code;
-      }
+      const L = await currentShortLink(true);
+      url = L.url;
+      reused = L.reused;
     } catch (_) {
       failed = true;
     }

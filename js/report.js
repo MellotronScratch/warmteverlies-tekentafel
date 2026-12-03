@@ -142,7 +142,7 @@ function reportHtml() {
         return { x0, y0, w: Math.max(...xs) - x0, h: Math.max(...ys) - y0 };
       })()
     : null;
-  let h = `<header class="rephead"><h1>${esc(P.name)}</h1><p>Warmteverliesberekening · ${esc(date)}</p>
+  let h = `<header class="rephead"><div class="repqr" id="rep-qr"></div><h1>${esc(P.name)}</h1><p>Warmteverliesberekening · ${esc(date)}</p>
     <div class="repkpi"><div><span>Warmteverlies</span><b>${fmt(c.total / 1000, 2)} kW</b></div><div><span>Verwarmd oppervlak</span><b>${fmt(Af, 1)} m²</b></div><div><span>Woonoppervlak</span><b>${fmt(
       P.rooms.reduce((a, r) => a + livingArea(r), 0),
       1
@@ -349,6 +349,25 @@ function openReport(kind) {
   document.body.classList.add('rep-open');
   el.scrollTop = 0;
   $('rep-close').focus();
+  if (kind !== 'inregel') reportQr(false);
+}
+// a QR code with the short link to the project, top right in the report. Only with a current link, or after the
+// button: making a link stores the (encrypted) project on the server, so the report does not do that by itself.
+async function reportQr(create) {
+  const box = $('rep-qr');
+  if (!box) return;
+  let L = null;
+  try {
+    L = await currentShortLink(create);
+  } catch (_) {
+    if (create) toast('De link kon niet worden gemaakt: de server is niet bereikbaar. Probeer het later opnieuw.');
+  }
+  if (!$('rep-qr')) return;
+  if (L) {
+    box.innerHTML = `${qrSvg(L.url, 112)}<span>Open dit project</span>`;
+    track('rapport-qr');
+  } else if (canShort())
+    box.innerHTML = `<button class="btn small" id="rep-qrbtn" title="Maakt een korte deellink: het project wordt versleuteld op de server bewaard, zoals bij Project → Delen via een link">Link en QR-code toevoegen</button>`;
 }
 function closeReport() {
   const el = $('report');
@@ -360,6 +379,7 @@ function closeReport() {
 $('report').addEventListener('click', e => {
   if (e.target.closest('#rep-close')) return closeReport();
   if (e.target.closest('#rep-print')) return window.print();
+  if (e.target.closest('#rep-qrbtn')) return reportQr(true);
 });
 document.addEventListener(
   'keydown',
