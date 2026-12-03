@@ -1030,14 +1030,13 @@ function airBalance(room) {
 }
 /* ---------- crawl space ----------
    The temperature of a ventilated crawl space follows from its heat balance (NEN-EN-ISO 13370): heat comes in through the
-   floor of the rooms above, and goes to the soil, through the foundation walls and with the ventilation air to outside.
-     θ = (Σ A·U·θi above + A·Ug·θground + A·Ux·θe) / (Σ A·U above + A·Ug + A·Ux)
-   Ug: the soil under the crawl space, with its cover; Ux: foundation walls above ground and ventilation. */
+   floor of the rooms above, and goes to the soil and with the ventilation air to outside. The foundation beams and the
+   walls on them lie below ground level, so their loss is part of the loss through the soil.
+     θ = (Σ A·U·θi above + A·Ug·θground + A·Uv·θe) / (Σ A·U above + A·Ug + A·Uv)
+   Ug: the soil under the crawl space, with its cover; Uv: the ventilation openings. */
 const CRAWL_W = 0.3, // m, thickness of the foundation walls
-  CRAWL_H = 0.3, // m, height of the floor above the ground outside
   CRAWL_WIND = 4, // m/s, wind speed
-  CRAWL_FW = 0.05, // wind shielding factor (average)
-  CRAWL_UW = 2.0; // W/m²K, uninsulated foundation wall when no construction is given
+  CRAWL_FW = 0.05; // wind shielding factor (average)
 const isCrawl = r => r.heated === false && (P.floors[floorIdx(r.floorId)] || {}).below === 'kruip';
 const crawlOf = r => ({ ...CRAWL_DEF, ...(r.crawl || {}) });
 function crawlBalance(r) {
@@ -1058,22 +1057,19 @@ function crawlBalance(r) {
       });
   });
   if (!(UA > 0)) return null;
-  // exposed perimeter and the U of the foundation walls: the walls of the crawl space towards outside
+  // exposed perimeter: the walls of the crawl space towards outside (not towards a neighbour)
   const wl = transLines(r).lines.filter(l => l.group === 'wall' && l.type === 'buiten' && l.A > 0),
     hgt = Math.max(0.1, r.height || 0.6),
     Pe = Math.max(0.1, wl.reduce((a, l) => a + l.A, 0) / hgt),
-    wA = wl.reduce((a, l) => a + l.A, 0),
-    Uw = wA > 0 ? wl.reduce((a, l) => a + l.A * (Number.isFinite(l.U) ? l.U : CRAWL_UW), 0) / wA : CRAWL_UW,
     B = A / (0.5 * Pe),
     lam = CRAWL_SOIL[c.soil][1],
     lc = CRAWL_COVER[c.cover][1],
     Rg = lc > 0 ? c.coverD / 1000 / lc : 0,
     dg = CRAWL_W + lam * (0.17 + Rg + 0.04),
     Ug = dg < B ? ((2 * lam) / (Math.PI * B + dg)) * Math.log((Math.PI * B) / dg + 1) : lam / (0.457 * B + dg),
-    eps = CRAWL_VENT[c.vent][1],
-    Ux = (2 * CRAWL_H * Uw) / B + (1450 * eps * CRAWL_WIND * CRAWL_FW) / B,
-    t = (UAT + A * Ug * S.tGround + A * Ux * S.te) / (UA + A * Ug + A * Ux);
-  return { t, A, UA, Ug, Ux, B, Pe, Uw, lam, Rg, tg: S.tGround, te: S.te, ti: UAT / UA };
+    Uv = (1450 * CRAWL_VENT[c.vent][1] * CRAWL_WIND * CRAWL_FW) / B,
+    t = (UAT + A * Ug * S.tGround + A * Uv * S.te) / (UA + A * Ug + A * Uv);
+  return { t, A, UA, Ug, Uv, B, Pe, lam, Rg, tg: S.tGround, te: S.te, ti: UAT / UA };
 }
 // crawl spaces with a calculated temperature get it as their room temperature, so everything that uses the
 // temperature of the room below (floors, the drawing, the report) uses it

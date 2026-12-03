@@ -51,7 +51,7 @@ Onder **Project → Verdiepingen** voeg je met **+ Kruipruimte** of **+ Kelder**
 - **Bodemafdekking**: geen, bodemfolie, of een laag schelpen of EPS-parels op de bodem, met de dikte.
 - **Ventilatie**: weinig, normaal of veel ventilatieopeningen.
 
-Met **Temperatuur uitrekenen** (standaard aan) rekent de app de temperatuur van de kruipruimte bij de ontwerptemperatuur uit met een warmtebalans naar NEN-EN-ISO 13370: er komt warmte binnen door de vloer van het huis, en er gaat warmte naar de bodem (met de grondtemperatuur onder *Project*), door de funderingsmuren en met de ventilatielucht naar buiten. Een goed geventileerde kruipruimte wordt dus kouder, en de vloer erboven verliest dan meer. Zet je het vinkje uit, dan vul je de temperatuur zelf in.
+Met **Temperatuur uitrekenen** (standaard aan) rekent de app de temperatuur van de kruipruimte bij de ontwerptemperatuur uit met een warmtebalans naar NEN-EN-ISO 13370: er komt warmte binnen door de vloer van het huis, en er gaat warmte naar de bodem (met de grondtemperatuur onder *Project*) en met de ventilatielucht naar buiten. De funderingsbalken en de muren daarop zitten onder het maaiveld; hun verlies hoort bij dat naar de bodem. Welke muren van de kruipruimte naar buiten gaan (en niet naar de buren), bepaalt wel hoe groot het verlies via de bodem is: zet muren tegen de buren op *Grenst aan: Buurwoning*. Een goed geventileerde kruipruimte wordt dus kouder, en de vloer erboven verliest dan meer. Zet je het vinkje uit, dan vul je de temperatuur zelf in.
 
 Een paar dingen om te weten:
 

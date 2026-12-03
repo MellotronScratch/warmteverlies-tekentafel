@@ -348,7 +348,7 @@ function crawlHtml(room) {
     ${
       c.auto
         ? b
-          ? `<div class="kcard"><div class="kh"><span>Temperatuur bij ${nv(b.te, 0)} °C buiten</span><b>${fmt(b.t, 1)} °C</b></div><span class="note">Warmtebalans naar NEN-EN-ISO 13370: warmte door de vloer erboven (${fmtW(b.UA)} W/K, ${fmt(b.ti, 0)} °C), verlies naar de bodem (${fmt(b.Ug, 2)} W/m²K naar ${nv(b.tg, 0)} °C, de grondtemperatuur onder Project) en via de funderingsmuren en ventilatie naar buiten (${fmt(b.Ux, 2)} W/m²K). De vloer erboven rekent met deze temperatuur.</span></div>`
+          ? `<div class="kcard"><div class="kh"><span>Temperatuur bij ${nv(b.te, 0)} °C buiten</span><b>${fmt(b.t, 1)} °C</b></div><span class="note">Warmtebalans naar NEN-EN-ISO 13370: warmte door de vloer erboven (${fmtW(b.UA)} W/K, ${fmt(b.ti, 0)} °C), verlies naar de bodem (${fmt(b.Ug, 2)} W/m²K naar ${nv(b.tg, 0)} °C, de grondtemperatuur onder Project; de funderingsmuren zitten onder het maaiveld en horen daarbij) en met de ventilatielucht naar buiten (${fmt(b.Uv, 2)} W/m²K). De vloer erboven rekent met deze temperatuur.</span></div>`
           : '<p class="note">De temperatuur kan nog niet worden uitgerekend: teken eerst de ruimtes erboven.</p>'
         : '<p class="note">Je vult de temperatuur hieronder zelf in.</p>'
     }</div>`;
