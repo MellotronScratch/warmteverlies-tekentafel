@@ -55,7 +55,7 @@ function curveHtml() {
   const S = P.settings,
     K = heatingCurve(),
     D = K.design;
-  let h = `<div class="sec"><h3>Stooklijn</h3>${designNote(true)}`;
+  let h = `<div class="sec"><h3>Stooklijn</h3>${designNote(true)}${emUpNote()}`;
   if (!D || D.ts == null)
     return (
       h +
@@ -239,6 +239,8 @@ function radAdviceHtml(room, need, other) {
 const PANEL_ORDER = ['T10', 'T11', 'T20', 'T21', 'T22', 'T33'];
 const FIX_MAX_LEN = 2000; // mm: a longer radiator rarely fits under a window or on a wall; then an extra one is the advice
 function emitFixes(z, need) {
+  // with a replacement: the proposals start from what comes in its place
+  z = { ...z, ems: z.ems.map(x => ({ ...x, em: emEff(x.em) })) };
   const short = need - zoneEmit(z);
   // the radiator proposals leave boosters out: they must work without fans, also where there are fans now.
   // sh is the shortage without any boosters; boosters are a separate alternative below.
@@ -437,10 +439,23 @@ function hpFit(c) {
   const list = computeAdvice(c),
     ticked = list.filter(a => P.advSel[a.con.id]),
     all = Object.fromEntries(list.map(a => [a.con.id, true])),
-    now = fitCase(c, {}, list),
-    tick = ticked.length ? fitCase(c, P.advSel, list) : null,
-    full = list.length > ticked.length ? fitCase(c, all, list) : null;
-  // the situation the installation is designed for: after the ticked measures, otherwise now
+    ups = emUps().length,
+    // now: the emitters that hang there now and no measures
+    now = withEmNow(() => fitCase(c, {}, list)),
+    tick = ticked.length || ups ? fitCase(c, P.advSel, list) : null,
+    full = list.length > ticked.length ? fitCase(c, all, list) : null,
+    and = a => a.filter(Boolean).join(' en ');
+  if (tick)
+    tick.label = and([
+      ticked.length && 'de aangevinkte verbeteradviezen',
+      ups && (ups === 1 ? 'de vervanging van de radiator' : 'de vervanging van de radiatoren')
+    ]);
+  if (full)
+    full.label = and([
+      'alle verbeteradviezen',
+      ups && (ups === 1 ? 'de vervanging van de radiator' : 'de vervanging van de radiatoren')
+    ]);
+  // the situation the installation is designed for: after the ticked measures and replacements, otherwise now
   return { now, tick, full, design: tick || now };
 }
 function fitHtml(c, rep) {
@@ -482,7 +497,7 @@ function fitHtml(c, rep) {
         `Die aanvoer is wel hoog. Een warmtepomp werkt het zuinigst als hij ook op de koudste dagen niet boven ${FIT_LT} °C hoeft; elke graad hoger kost grofweg 2 à 3% rendement, dus bij ${fmt(N.ts, 0)} °C op de koudste dagen ongeveer ${fmtW(Math.round((N.ts - FIT_LT) * 2.5))}% meer stroom. Grotere radiatoren in de maatgevende ruimte of isoleren verlagen de aanvoer.`
       );
     if (F.tick && F.tick.ts != null && F.tick.ts < N.ts - 0.5)
-      parts.push(`Na de aangevinkte verbeteradviezen is ${fmt(F.tick.ts, 0)} °C genoeg.`);
+      parts.push(`Na ${F.tick.label} is ${fmt(F.tick.ts, 0)} °C genoeg.`);
   } else if (N.hp !== 0 && N.short.length <= 2 && N.short.reduce((a, x) => a + x.W, 0) <= FIT_SMALL * N.kw * 1000) {
     // only one or two rooms a little short: the house is fine, those rooms need more emitter
     ok = false;
@@ -490,7 +505,7 @@ function fitHtml(c, rep) {
       `<b>Bijna geschikt voor een warmtepomp.</b> Alleen in ${shortList(N)} is meer afgifte nodig: ook bij de maximale aanvoer van ${nv(tMax, 0)} °C wordt het daar bij ${nv(S.te, 0)} °C buiten niet warm genoeg. Een grotere of extra radiator in die ${N.short.length === 1 ? 'ruimte' : 'ruimtes'} lost dat op; onder ${tab('inst', 'Installatie')} staat welke.`
     );
     if (F.tick && F.tick.ok)
-      parts.push(`Na de aangevinkte verbeteradviezen is de afgifte wel genoeg (${fmt(F.tick.ts, 0)} °C aanvoer).`);
+      parts.push(`Na ${F.tick.label} is de afgifte wel genoeg (${fmt(F.tick.ts, 0)} °C aanvoer).`);
   } else {
     ok = false;
     const why = [];
@@ -506,21 +521,19 @@ function fitHtml(c, rep) {
       A = F.full;
     if (T && T.ok)
       parts.push(
-        `<b>Na de aangevinkte verbeteradviezen wel</b> (${fmt(T.ts, 0)} °C aanvoer). Die maatregelen moeten dan eerst klaar zijn, of tegelijk met de warmtepomp.`
+        `<b>Na ${T.label} wel</b>${T.ts > FIT_LT ? ', maar niet zuinig' : ''} (${fmt(T.ts, 0)} °C aanvoer). Dat moet dan eerst klaar zijn, of tegelijk met de warmtepomp.`
       );
     else if (A && A.ok)
       parts.push(
-        `<b>Met alle verbeteradviezen wel</b> (${fmt(A.ts, 0)} °C aanvoer). Vink ze aan onder ${tab('res', 'Resultaten')} om te zien wat ze opleveren.`
+        `<b>Na ${A.label} wel</b>${A.ts > FIT_LT ? ', maar niet zuinig' : ''} (${fmt(A.ts, 0)} °C aanvoer). Vink ze aan onder ${tab('res', 'Resultaten')} om te zien wat ze opleveren.`
       );
     const B = (T && T.ok) || (A && A.ok) ? null : A || T || N;
     if (B && B.short.length)
       parts.push(
-        `${B === N ? 'Er is' : 'Ook na ' + (B === A ? 'alle verbeteradviezen' : 'de aangevinkte verbeteradviezen') + ' is er'} meer afgifte nodig in ${shortList(B)}. Onder ${tab('inst', 'Installatie')} staat per ruimte welke radiator erbij of in de plaats kan.`
+        `${B === N ? 'Er is' : 'Ook na ' + B.label + ' is er'} meer afgifte nodig in ${shortList(B)}. Onder ${tab('inst', 'Installatie')} staat per ruimte welke radiator erbij of in de plaats kan.`
       );
     if (B && B.hp === 0 && B !== N)
-      parts.push(
-        `Ook na ${B === A ? 'alle verbeteradviezen' : 'de aangevinkte verbeteradviezen'} levert geen enkele warmtepomp in de lijst het vermogen.`
-      );
+      parts.push(`Ook na ${B.label} levert geen enkele warmtepomp in de lijst het vermogen.`);
     parts.push(
       'Wil je toch nu al beginnen, dan kan een hybride warmtepomp: de cv-ketel springt bij op de koudste dagen. Na het isoleren en aanpassen van de afgifte kan de ketel er alsnog uit.'
     );

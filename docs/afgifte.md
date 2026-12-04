@@ -58,6 +58,19 @@ Heb je onder *Resultaten* **verbeteradviezen** aangevinkt, dan rekenen de voorst
 
 Bij een voorstel dat alleen niet genoeg is, staat *te weinig*. De lengtes komen uit een vuistregel per paneeltype (±10 %). Kies uiteindelijk uit de tabel van de fabrikant.
 
+## Een radiator of convector vervangen
+
+Weet je al wat er voor een radiator of convector in de plaats komt, geef dat dan op bij het element zelf. Klik het aan en kies onder **Vervangen** de knop **Vervanging opgeven**. Daarna kies je:
+
+- het **type** met hoogte en lengte, bijvoorbeeld een T10 van 500×1600 die een T33 van 500×1600 wordt. Bij *Zelf invullen* geef je het vermogen bij 75/65/20 °C uit de catalogus op, zoals bij een convector;
+- of er **ventilatoren (boosters)** onder komen. Die rekenen met dezelfde instellingen als bij *Voorzien van ventilatoren*: een vast percentage, eigen ventilatoren of ingebouwd door de fabrikant.
+
+Eronder zie je wat het element nu geeft en wat het na de vervanging geeft, en of de ruimte (of de zone) dan genoeg warmte krijgt.
+
+Net als bij aangevinkte verbeteradviezen rekent de installatie daarna met de vervanging: de afgifte per ruimte, de stooklijn, de leidingen, de voorinstelling van de kranen en de systeeminhoud. Onder **Installatie → Afgifte** staat dan een extra kolom **Nu** met de afgifte van wat er nu hangt (in rood als dat te weinig is), en in de kolom *Afgifte* staat *na vervanging*. De voorstellen bij te weinig afgifte gaan uit van de nieuwe radiator. Bij de ruimte staat *wordt vervangen* achter het element, en in het rapport staat in de tabel *Afgifte* wat het wordt.
+
+Met **Vervanging weghalen** rekent het element weer zoals het nu is.
+
 ## Vloerverwarming
 
 Kies **Vloerverw.** (`H`) en klik de hoekpunten. Zo teken je ook een L-vorm. Sluit af door op het eerste punt te klikken, te dubbelklikken of op Enter te drukken. Slepen geeft nog steeds een rechthoek. Moet de hele ruimte vloerverwarming krijgen, klik dan bij de ruimte onder *Afgifte* op **Vloerverwarming in de hele ruimte**. De app tekent die dan op 10 cm van de wanden.

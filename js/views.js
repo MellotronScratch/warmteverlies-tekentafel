@@ -1085,6 +1085,13 @@ const FIELDS = {
       if (!EM_KINDS[v] || v === 'vv') return false;
       em.kind = v;
       em.n = EM_N[v];
+      if (em.up) {
+        if (!canUp(em)) delete em.up;
+        else {
+          em.up.n = EM_N[v];
+          if (v !== 'rad') em.up.rt = '';
+        }
+      }
       syncRad(em);
     } else if (k === 'rt') {
       if (v && !RAD_TYPES[v]) return false;
@@ -1135,6 +1142,32 @@ const FIELDS = {
     return true;
 
     return false;
+  },
+  // the replacement of a radiator or convector (em.up)
+  emup({ parts, v, el, final }) {
+    const em = selEm();
+    if (!em || !em.up) return false;
+    const u = em.up,
+      k = parts[1];
+    if (k === 'boost') u.boost = el.checked;
+    else if (k === 'rt') {
+      if (v && !RAD_TYPES[v]) return false;
+      u.rt = v;
+    } else if (k === 'rh' || k === 'rl') {
+      const n = num(v),
+        max = k === 'rh' ? 3000 : 6000;
+      if (n == null || n < 100 || n > max) {
+        if (final && n != null) toast(`${k === 'rh' ? 'Hoogte' : 'Lengte'} moet tussen 100 en ${fmtW(max)} mm liggen.`);
+        return false;
+      }
+      u[k] = n;
+    } else if (k === 'p' || k === 'n') {
+      const n = num(v);
+      if (n == null || n < 0 || (k === 'n' && (n < 0.8 || n > 2))) return false;
+      u[k] = n;
+    } else return false;
+    syncRad(em);
+    return true;
   },
   vr({ parts, v }) {
     const r = getRoom(parts[1]);
@@ -1321,6 +1354,33 @@ const ACTIONS = {
   },
   delem() {
     deleteSelection();
+  },
+  // a replacement for the selected radiator or convector: starts as a copy of what hangs there now
+  emup() {
+    const em = selEm();
+    if (!em || !canUp(em)) return;
+    pushUndo();
+    const L = em.rl > 0 ? em.rl : Math.max(100, Math.round(emLen(em) * 1000));
+    em.up = {
+      rt: em.kind === 'rad' ? (RAD_TYPES[em.rt] ? em.rt : RAD_TYPES.T22 ? 'T22' : '') : '',
+      rh: em.rh || 600,
+      rl: L,
+      p: em.p,
+      n: em.n,
+      boost: !!em.boost
+    };
+    syncRad(em);
+    markDirty();
+    renderAll();
+    track('vervanging');
+  },
+  emupdel() {
+    const em = selEm();
+    if (!em || !em.up) return;
+    pushUndo();
+    delete em.up;
+    markDirty();
+    renderAll();
   },
   addtr() {
     if (P.rooms.length < 2) return;

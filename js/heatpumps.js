@@ -311,7 +311,7 @@ function hpSectionHtml(c) {
   if (hpErr) h += `<div class="warnbox">${esc(hpErr)}</div>`;
   const fit = hpFit(c);
   if (fit && fit.design.ems && !fit.design.ok && fit.design.short.length)
-    h += `<div class="warnbox">Deze lijst kijkt alleen naar het vermogen. Met de afgifte van nu krijgt geen warmtepomp elke ruimte warm genoeg${save > 0 ? ', ook niet na de aangevinkte maatregelen' : ''}: zie <i>Geschikt voor een warmtepomp?</i> hierboven.</div>`;
+    h += `<div class="warnbox">Deze lijst kijkt alleen naar het vermogen. Met de afgifte${fit.tick ? ', ook na ' + fit.tick.label + ',' : ' van nu'} krijgt geen warmtepomp elke ruimte warm genoeg: zie <i>Geschikt voor een warmtepomp?</i> hierboven.</div>`;
   if (cur && dhwFactor(cur.h) > 1)
     h += `<p class="note">Op koude dagen maakt de ${esc(cur.h.model)} ongeveer ${nv(dhwHoursOn(cur.h), 1)} uur per dag warm tapwater (zie <i>Warm tapwater</i> hierboven). In die tijd verwarmt hij het huis niet, dus moet hij in de overige uren meer leveren: bij ${nv(L.te, 0)} °C is minstens ${fmt(L.at(L.te) * dhwFactor(cur.h), 2)} kW nodig in plaats van ${fmt(L.at(L.te), 2)} kW. ${P.settings.dhwHours == null ? 'Elke warmtepomp in de lijst is beoordeeld met zijn eigen tijd voor tapwater: een grotere is sneller klaar.' : 'Daarop is de lijst beoordeeld.'}</p>`;
   if (cur) h += hpChartHtml(cur.h, cur.j, L, L0);

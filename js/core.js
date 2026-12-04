@@ -766,6 +766,19 @@ function normalizeProject(p) {
           rh: +e.rh > 0 ? +e.rh : 600,
           rl: +e.rl > 0 ? +e.rl : 0,
           loops: [1, 2, 3, 4].includes(+e.loops) ? +e.loops : 1,
+          // what replaces this radiator or convector (see emEff)
+          ...(e.up && typeof e.up === 'object' && (kind === 'rad' || kind === 'conv')
+            ? {
+                up: {
+                  rt: kind === 'rad' && RAD_TYPES[e.up.rt] ? e.up.rt : '',
+                  rh: +e.up.rh > 0 ? +e.up.rh : 600,
+                  rl: +e.up.rl > 0 ? +e.up.rl : 1000,
+                  p: Math.max(0, +e.up.p || 0),
+                  n: +e.up.n >= 0.8 && +e.up.n <= 2 ? +e.up.n : EM_N[kind] || 1.3,
+                  boost: !!e.up.boost
+                }
+              }
+            : {}),
           // the pipe this emitter is connected to: a pipe that ends on it; then it does not hang on another pipe nearby
           ...(typeof e.link === 'string' && e.link ? { link: e.link } : {}),
           trv: typeof e.trv === 'string' ? (e.trv === 'heimeier-eclipse' ? 'heimeier-eclipse-150' : e.trv) : '' // '' = the valve chosen for the whole house
