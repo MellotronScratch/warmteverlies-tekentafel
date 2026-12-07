@@ -966,16 +966,36 @@ function canvasVides(lb) {
   return out;
 }
 
+// rooms whose heat emitters give too little at the design flow temperature (per heating zone, with replacements and
+// ticked measures, as everywhere in the installation): room id → { short: W, lead: true for the room that carries the
+// label }. A heated room without any emitter in its zone gets { none: true }, but only once the project has emitters.
+const SHORT_MIN = 5; // W: less is rounding
+function emitShortMap() {
+  const map = {};
+  if (!layerOn('emit') || !P.rooms.some(r => (r.emitters || []).length)) return map;
+  zoneList().forEach(z => {
+    const need = zoneNeed(z);
+    if (need <= SHORT_MIN) return;
+    if (!z.ems.length) {
+      z.rooms.forEach(r => calcRoom(r).total > SHORT_MIN && (map[r.id] = { none: true }));
+      return;
+    }
+    const short = need - zoneEmit(z);
+    if (short > SHORT_MIN) z.rooms.forEach(r => (map[r.id] = { short, lead: r === z.lead, multi: z.multi }));
+  });
+  return map;
+}
 // room fills (the selected room in light blue); they are also what you click on
 function canvasFills(selR) {
   let out = '';
+  const short = heatView ? {} : emitShortMap();
   // room fills
   curRooms().forEach(r => {
     const pts = r.pts
       .map(S)
       .map(p => p.x.toFixed(1) + ',' + p.y.toFixed(1))
       .join(' ');
-    out += `<polygon class="room" data-k="room" data-r="${r.id}" points="${pts}" fill="${selR === r.id ? 'var(--accent-soft-2)' : 'var(--room)'}" stroke="none"/>`;
+    out += `<polygon class="room${selR !== r.id && short[r.id] && short[r.id].short ? ' short' : ''}" data-k="room" data-r="${r.id}" points="${pts}" fill="${selR === r.id ? 'var(--accent-soft-2)' : 'var(--room)'}" stroke="none"/>`;
   });
   return out;
 }
@@ -1276,14 +1296,22 @@ function canvasEmitters(lb) {
           dx = c.x - m.x,
           dy = c.y - m.y,
           dd = Math.hypot(dx, dy) || 1;
-        const etxt = `${pipeBad(pc) ? '⚠ ' : ''}${fmt(o / 1000, 2)} kW${em.boost ? ' ⟳' : ''}`,
+        // with a replacement: what hangs there now, faded, an arrow and what comes in its place
+        const up = em.up && canUp(em),
+          now = up ? withEmNow(() => emOutput(em, r)) : o,
+          pre = pipeBad(pc) ? '⚠ ' : '',
+          etxt = up
+            ? `${pre}${fmt(now / 1000, 2)}${em.boost ? ' ⟳' : ''} → ${fmt(o / 1000, 2)} kW${em.up.boost ? ' ⟳' : ''}`
+            : `${pre}${fmt(o / 1000, 2)} kW${em.boost ? ' ⟳' : ''}`,
           at = lb.lbPlace(
             [16, 30, -16, 44].map(k => ({ x: m.x + (dx / dd) * k, y: m.y + (dy / dd) * k + 3 })),
             lb.txtW(etxt, 10),
             13,
             true
           );
-        out += `<text x="${at.x}" y="${at.y}" text-anchor="middle" class="dim" font-size="10" style="fill:var(--c-hp)" pointer-events="none">${esc(etxt)}</text>`;
+        out += up
+          ? `<text x="${at.x}" y="${at.y}" text-anchor="middle" class="dim emup" font-size="10" style="fill:var(--c-hp)" pointer-events="none"><title>${esc(tt('Nu {a} kW, na vervanging {b} kW', { a: fmt(now / 1000, 2), b: fmt(o / 1000, 2) }))}</title><tspan class="was">${esc(pre + fmt(now / 1000, 2) + (em.boost ? ' ⟳' : ''))}</tspan> → <tspan class="new">${esc(fmt(o / 1000, 2))} kW${em.up.boost ? ' ⟳' : ''}</tspan></text>`
+          : `<text x="${at.x}" y="${at.y}" text-anchor="middle" class="dim" font-size="10" style="fill:var(--c-hp)" pointer-events="none">${esc(etxt)}</text>`;
       }
     })
   );
@@ -1524,6 +1552,7 @@ function canvasAir() {
 // room labels: name and area, heat load, breakdown bar, temperature
 function canvasRoomLabels(calc) {
   let out = '';
+  const shortMap = emitShortMap();
   // labels: small caps name + area, heat load in kW, breakdown bar, temperature
   curRooms().forEach(r => {
     const c = S(labelPt(r.pts));
@@ -1562,6 +1591,14 @@ function canvasRoomLabels(calc) {
           bx += sw + 3;
         });
       out += `<text x="${c.x}" y="${c.y + 32}" text-anchor="middle" class="rsub" font-size="10.5" pointer-events="none">${nv(r.temp, 1)} °C</text>`;
+    }
+    // too little heat output: a red line under the label, in the zone only at the room that leads it
+    const sh = !k.unheated && shortMap[r.id];
+    if (sh && (sh.none || sh.lead)) {
+      const t = sh.none
+        ? tt('geen afgifte')
+        : tt(sh.multi ? '⚠ {kw} kW tekort in de zone' : '⚠ {kw} kW tekort', { kw: fmt(sh.short / 1000, 2) });
+      out += `<text x="${c.x}" y="${c.y + (full ? 47 : 22)}" text-anchor="middle" class="rshort${sh.none ? ' none' : ''}" font-size="${full ? 11 : 10}" pointer-events="none"><title>${esc(sh.none ? tt('Deze ruimte heeft geen radiator of vloerverwarming.') : tt('De afgifte is te klein bij de ontwerptemperatuur. Onder Installatie staat wat je kunt doen.'))}</title>${esc(t)}</text>`;
     }
   });
   return out;

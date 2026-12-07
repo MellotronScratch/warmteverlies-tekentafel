@@ -1121,6 +1121,25 @@ svg .rheat {
   font-family: var(--font-body);
   font-weight: 700;
 }
+svg .rshort {
+  fill: var(--warn);
+  font-family: var(--font-body);
+  font-weight: 700;
+}
+svg .rshort.none {
+  font-weight: 600;
+  fill: var(--muted);
+}
+svg .room.short {
+  fill: color-mix(in srgb, var(--warn) 13%, var(--room));
+}
+svg .dim.emup .was {
+  font-weight: 500;
+  fill-opacity: 0.65;
+}
+svg .dim.emup .new {
+  font-weight: 700;
+}
 svg .dim {
   fill: var(--heat);
   font-size: 11px;
@@ -1130,7 +1149,8 @@ svg .dim {
 svg .dim,
 svg .rname,
 svg .rsub,
-svg .rheat {
+svg .rheat,
+svg .rshort {
   paint-order: stroke;
   stroke: var(--surface);
   stroke-opacity: 0.9;

@@ -34,6 +34,10 @@ Onder de berekening staat de afgifte bij 20, 40, 60, 80 en 100 % toerental.
 
 Een regeling op de watertemperatuur, zoals een HeatMeister, mag dit toerental bijna gelijk houden over de hele stooklijn. De stooklijn verlaagt de aanvoertemperatuur al in dezelfde verhouding als het warmteverlies. Stel het minimale en maximale toerental dus dicht bij elkaar in, rond het advies. Het blijft een schatting. Wil je het precies weten, meet dan aan het water: vermogen = 1,16 × debiet (l/h) × temperatuurverschil aanvoer-retour (K). De ventilatortypen en de ijking staan in [`data/ventilatoren.json`](../data/ventilatoren.json).
 
+## Te weinig afgifte in de tekening
+
+Geeft de afgifte in een ruimte te weinig warmte bij de ingestelde aanvoertemperatuur, dan kleurt de ruimte in de tekening lichtrood en staat onder het warmteverlies in rood hoeveel er tekortkomt, bijvoorbeeld *⚠ 0,14 kW tekort*. Bij ruimtes die open met elkaar verbonden zijn (een zone), kleuren ze allemaal en staat het tekort bij de grootste. Een verwarmde ruimte zonder radiator of vloerverwarming krijgt *geen afgifte*, zodra er ergens in het project afgifte is getekend. De tekening rekent net als de rest van de installatie met de aangevinkte verbeteradviezen en de radiatoren die je vervangt. Zet je de laag *Radiatoren en vloerverwarming* uit, dan verdwijnt de kleur ook.
+
 ## Radiatoradvies
 
 Is de afgifte in een ruimte te klein bij de ingestelde aanvoer- en retourtemperatuur, dan staat bij die ruimte onder *Afgifte* een advies:
@@ -70,6 +74,8 @@ Eronder zie je wat het element nu geeft en wat het na de vervanging geeft, en of
 Net als bij aangevinkte verbeteradviezen rekent de installatie daarna met de vervanging: de afgifte per ruimte, de stooklijn, de leidingen, de voorinstelling van de kranen en de systeeminhoud. Onder **Installatie → Afgifte** staat dan een extra kolom **Nu** met de afgifte van wat er nu hangt (in rood als dat te weinig is), en in de kolom *Afgifte* staat *na vervanging*. De voorstellen bij te weinig afgifte gaan uit van de nieuwe radiator. Bij de ruimte staat *wordt vervangen* achter het element, en in het rapport staat in de tabel *Afgifte* wat het wordt.
 
 Met **Vervanging weghalen** rekent het element weer zoals het nu is.
+
+In de tekening staat bij een element met een vervanging eerst het vermogen van nu (lichter), een pijl en dan het vermogen na vervanging, bijvoorbeeld *0,23 → 0,78 kW*. Een ⟳ betekent: met ventilatoren.
 
 ## Vloerverwarming
 

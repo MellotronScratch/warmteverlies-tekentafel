@@ -1,6 +1,12 @@
 // Engels: vertalingen van de interface. Sleutel = de Nederlandse tekst, zie js/i18n.js.
 self.I18N_DATA = self.I18N_DATA || {};
 I18N_DATA.en = {
+  '⚠ {kw} kW tekort in de zone': '⚠ {kw} kW short in the zone',
+  '⚠ {kw} kW tekort': '⚠ {kw} kW short',
+  'Deze ruimte heeft geen radiator of vloerverwarming.': 'This room has no radiator or underfloor heating.',
+  'De afgifte is te klein bij de ontwerptemperatuur. Onder Installatie staat wat je kunt doen.':
+    'The heat output is too small at the design temperature. Installation shows what you can do.',
+  'Nu {a} kW, na vervanging {b} kW': 'Now {a} kW, after replacement {b} kW',
   'Laden…': 'Loading…',
   Plattegrond: 'Floor plan',
   'Ondergrond: {v}': 'Underlay: {v}',
