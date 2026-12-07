@@ -30,10 +30,31 @@ const sysFlow = () => (+P.settings.flow > 0 ? +P.settings.flow : designLoad() / 
 // rule of thumb for steel panel radiators: output per metre length at 75/65/20 °C (EN 442) for a height of 600 mm,
 // scaled with (height/600)^0.9. Within ±10 % of common brands; the manufacturer's table is always better.
 // Column radiators (data/radiatoren.json) are given per section; data.js turns that into output per metre as well.
-const radP = (t, h, l) =>
-  RAD_TYPES[t]
-    ? Math.round((RAD_TYPES[t][0] * Math.pow(Math.max(100, h) / 600, 0.9) * Math.max(0, l)) / 1000 / 10) * 10
-    : 0;
+// With a table per height (data/radiatoren.json, perHoogte): output per metre, exponent n and litres per metre for that
+// height, in a straight line between two heights in the table and with (height / edge)^0.9 outside it.
+function radAt(t, h) {
+  h = Math.max(100, +h || 600);
+  const T = RAD_H[t];
+  if (!T)
+    return {
+      w: (RAD_TYPES[t] ? RAD_TYPES[t][0] : 0) * Math.pow(h / 600, 0.9),
+      n: EM_N.rad,
+      l: ((RAD_L[t] || 0) * h) / 600,
+      tab: false
+    };
+  const lo = T[0],
+    hi = T[T.length - 1];
+  if (h <= lo.h) return { w: lo.w * Math.pow(h / lo.h, 0.9), n: lo.n, l: (lo.l * h) / lo.h, tab: h === lo.h };
+  if (h >= hi.h) return { w: hi.w * Math.pow(h / hi.h, 0.9), n: hi.n, l: (hi.l * h) / hi.h, tab: h === hi.h };
+  const i = T.findIndex(x => x.h >= h),
+    a = T[i - 1],
+    b = T[i],
+    f = (h - a.h) / (b.h - a.h);
+  return { w: a.w + (b.w - a.w) * f, n: a.n + (b.n - a.n) * f, l: a.l + (b.l - a.l) * f, tab: f === 1 };
+}
+const radP = (t, h, l) => (RAD_TYPES[t] ? Math.round((radAt(t, h).w * Math.max(0, l)) / 1000 / 10) * 10 : 0);
+// the exponent n of a radiator type: from the table per height, otherwise the usual 1.3 (a column radiator keeps its own)
+const radN = (t, h) => (RAD_H[t] ? Math.round(radAt(t, h).n * 1000) / 1000 : RAD_COL[t] ? null : EM_N.rad);
 // short text for reports: "T22 600×1200"
 const radText = em => `${em.rt} ${fmtW(em.rh)}×${fmtW(em.rl)}`;
 // change the length of a radiator/convector line: the start stays, the end moves along the same direction
@@ -44,8 +65,17 @@ function setEmLen(em, mm) {
   em.b = { x: r3(em.a.x + (ux * mm) / 1000), y: r3(em.a.y + (uy * mm) / 1000) };
 }
 function syncRad(em) {
-  if (em.kind === 'rad' && RAD_TYPES[em.rt]) em.p = radP(em.rt, em.rh, em.rl);
-  if (em.up && em.kind === 'rad' && RAD_TYPES[em.up.rt]) em.up.p = radP(em.up.rt, em.up.rh, em.up.rl);
+  if (em.kind !== 'rad') return;
+  if (RAD_TYPES[em.rt]) {
+    em.p = radP(em.rt, em.rh, em.rl);
+    const n = radN(em.rt, em.rh);
+    if (n && !(em.boost && em.boostMode === 'fab')) em.n = n;
+  }
+  if (em.up && RAD_TYPES[em.up.rt]) {
+    em.up.p = radP(em.up.rt, em.up.rh, em.up.rl);
+    const n = radN(em.up.rt, em.up.rh);
+    if (n) em.up.n = n;
+  }
 }
 /* ---------- vervanging: een radiator of convector die je door een andere vervangt ----------
    em.up = { rt, rh, rl, p, n, boost }: wat ervoor in de plaats komt. De installatie (afgifte, stooklijn, leidingen,
@@ -120,7 +150,7 @@ const pipeAtText = pp =>
 function emVolume(em) {
   em = emEff(em);
   if (em.kind === 'vv') return vvLoop(em) * pipeLpm('pex', '16');
-  if (em.kind === 'rad' && RAD_TYPES[em.rt]) return RAD_L[em.rt] * (em.rh / 600) * (em.rl / 1000);
+  if (em.kind === 'rad' && RAD_TYPES[em.rt]) return radAt(em.rt, em.rh).l * (em.rl / 1000);
   if (em.kind === 'conv') return Math.max(0, emLen(em) - 0.15) * 2 * (em.loops || 1) * pipeLpm('koper', '15'); // loop(s) of 15 mm copper through the fins
   return (Math.max(0, em.p) / 1000) * (em.kind === 'rad' ? 3.4 : 0.5);
 }
@@ -839,6 +869,23 @@ function upHtml(em, room, out, outNow) {
   <div class="row"><button class="btn small" data-act="emupdel">${tt('Vervanging weghalen')}</button></div></div>`;
   return h;
 }
+// how the output of a panel radiator follows from its type, height and length
+function radDetHtml(em) {
+  const a = radAt(em.rt, em.rh),
+    T = RAD_H[em.rt];
+  let how;
+  if (!T) how = `${fmtW(RAD_TYPES[em.rt][0])} W/m bij 600 mm hoog<br>× (${fmtW(em.rh)}/600)^0,9`;
+  else if (a.tab) how = `${fmtW(a.w)} W/m bij ${fmtW(em.rh)} mm hoog (tabel)`;
+  else {
+    const lo = T.filter(x => x.h < em.rh).pop(),
+      hi = T.find(x => x.h > em.rh);
+    how =
+      lo && hi
+        ? `${fmtW(a.w)} W/m bij ${fmtW(em.rh)} mm hoog (tussen ${fmtW(lo.h)} en ${fmtW(hi.h)} mm in de tabel)`
+        : `${fmtW((lo || hi).w)} W/m bij ${fmtW((lo || hi).h)} mm<br>× (${fmtW(em.rh)}/${fmtW((lo || hi).h)})^0,9 = ${fmtW(a.w)} W/m`;
+  }
+  return `<div class="det">${esc(em.rt)}: ${how}<br>× ${fmt(em.rl / 1000, 2)} m<br><b>= ${fmtW(em.p)} W bij 75/65/20 °C</b>${T ? `, exponent n = ${nv(em.n, 3)}` : ''}</div>`;
+}
 function viewEm(room, em) {
   const S = P.settings,
     up = em.up && canUp(em),
@@ -885,9 +932,9 @@ function viewEm(room, em) {
       h += `<div class="fields">${numField('f-em-rh', 'em.rh', tt('Hoogte'), 'mm', em.rh, 0)}${numField('f-em-rl', 'em.rl', tt('Lengte'), 'mm', em.rl, 0)}</div>${Math.abs(em.rl - emLen(em) * 1000) > 5 ? `<p class="note">In de tekening is deze radiator ${fmt(emLen(em))} m lang. Vul de lengte opnieuw in of sleep een uiteinde om ze gelijk te maken.</p>` : ''}
       ${em.rh < 250 ? `<div class="warnbox">Een hoogte van ${fmtW(em.rh)} mm is ongebruikelijk laag voor een paneelradiator (meestal 300 tot 900 mm). Klopt de hoogte, of zijn hoogte en lengte verwisseld?</div>` : ''}
       ${em.rh > 1000 ? `<p class="note">Bij een hoge, smalle radiator wijkt het vermogen vaak meer af van deze vuistregel. Neem liever het vermogen uit de tabel van de fabrikant (kies <i>Zelf invullen</i>).</p>` : ''}
-      <div class="det">${esc(em.rt)}: ${fmtW(RAD_TYPES[em.rt][0])} W/m bij 600 mm hoog<br>× (${fmtW(em.rh)}/600)^0,9 × ${fmt(em.rl / 1000, 2)} m<br><b>= ${fmtW(em.p)} W bij 75/65/20 °C</b></div>
-      <div class="fields">${numField('f-em-n', 'em.n', tt('Exponent n'), '–', em.n, 2)}</div>
-      <p class="note">Indicatief voor stalen paneelradiatoren, ongeveer ±10 %. Weet je merk en model, kies dan <i>Zelf invullen</i> en neem de waarde uit de tabel van de fabrikant. Een andere lengte, ingevuld of door een uiteinde in de tekening te slepen, past het vermogen meteen aan.</p>`;
+      ${radDetHtml(em)}
+      ${RAD_H[em.rt] ? '' : `<div class="fields">${numField('f-em-n', 'em.n', tt('Exponent n'), '–', em.n, 2)}</div>`}
+      <p class="note">${RAD_H[em.rt] ? 'Vermogen per meter en exponent n uit een tabel per bouwhoogte van een gangbare paneelradiator (EN 442); andere merken liggen meestal binnen enkele procenten.' : 'Indicatief voor stalen paneelradiatoren, ongeveer ±10 %.'} Weet je merk en model, kies dan <i>Zelf invullen</i> en neem de waarde uit de tabel van de fabrikant. Een andere lengte, ingevuld of door een uiteinde in de tekening te slepen, past het vermogen meteen aan.</p>`;
     else
       h += `<div class="fields">${numField('f-em-p', 'em.p', `Vermogen bij ${nom[0]}/${nom[1]}/${nom[2]} °C`, 'W', em.p, 0) + numField('f-em-n', 'em.n', tt('Exponent n'), '–', em.n, 2)}</div>
     <div class="fields">${numField('f-em-len', 'em.len', tt('Lengte'), 'mm', Math.round(emLen(em) * 1000), 0)}${

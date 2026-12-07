@@ -166,10 +166,15 @@ function curvePtsHtml(K) {
    aanvoer- en retourtemperatuur, en welke paneelradiatoren uit data/radiatoren.json dat leveren. */
 const ADV_HEIGHTS = [400, 500, 600, 900]; // mm
 const ADV_TYPES = ['T21', 'T22', 'T33'];
-const radLenFor = (type, h, pNom) => {
-  const per = RAD_TYPES[type] ? RAD_TYPES[type][0] * Math.pow(h / 600, 0.9) : 0;
+// the length (mm, in steps of 100) of a panel radiator of this type and height that gives W at the design flow and
+// return temperature in a room at ti, with the output and exponent n of the table for that height
+const radLenFor = (type, h, W, ti) => {
+  const lm = lmtd(P.settings.twSup, tRet(), ti);
+  if (!RAD_TYPES[type] || !(lm > 0)) return null;
+  const a = radAt(type, h),
+    per = a.w * Math.pow(lm / lmtd(75, 65, 20), a.n);
   if (!(per > 0)) return null;
-  const mm = Math.max(400, Math.ceil(((pNom / per) * 1000) / 100) * 100);
+  const mm = Math.max(400, Math.ceil(((W / per) * 1000) / 100) * 100);
   return mm <= 3000 ? mm : null;
 };
 // other = output of the emitters elsewhere in the room's heating zone (they stay as they are)
@@ -189,7 +194,10 @@ function radAdvice(room, need, other) {
       .reduce((a, e) => a + emOutput(e, room), 0),
     nomAll = Math.max(0, need - keep - other) / f;
   const table = nom =>
-    ADV_TYPES.filter(t => RAD_TYPES[t]).map(t => ({ t, lens: ADV_HEIGHTS.map(h => radLenFor(t, h, nom)) }));
+    ADV_TYPES.filter(t => RAD_TYPES[t]).map(t => ({
+      t,
+      lens: ADV_HEIGHTS.map(h => radLenFor(t, h, nom * f, room.temp))
+    }));
   // boosters on the radiators and convectors that do not have them yet
   const boostable = (room.emitters || []).filter(e => (e.kind === 'rad' || e.kind === 'conv') && !e.boost),
     boostGain = boostable.reduce(
@@ -251,7 +259,10 @@ function emitFixes(z, need) {
     sh = need - z.ems.reduce((a, x) => a + out(x), 0),
     as = (x, ch) => {
       const em = { ...noB(x), ...ch };
-      if (em.kind === 'rad' && RAD_TYPES[em.rt]) em.p = radP(em.rt, em.rh, em.rl);
+      if (em.kind === 'rad' && RAD_TYPES[em.rt]) {
+        em.p = radP(em.rt, em.rh, em.rl);
+        em.n = radN(em.rt, em.rh) || em.n;
+      }
       return emOutput(em, x.room) - out(x);
     },
     name = x => `<b>${esc(x.em.name)}</b>${z.multi ? ` (${esc(x.room.name)})` : ''}`,
@@ -346,10 +357,9 @@ function emitFixes(z, need) {
         gain: same.reduce((a, o) => a + o.g, 0),
         html: `Vervang ${same.map(o => `${name(o.x)} door een <b>${o.t}</b> van dezelfde maat`).join(' en ')}`
       });
-    const f = Math.pow(lmtd(S.twSup, tRet(), z.lead.temp) / lmtd(75, 65, 20), 1.3),
-      rest = Math.max(0, sh - (same.length ? same.reduce((a, o) => a + o.g, 0) : 0)),
-      // the first common size that gives nom (W at 75/65/20) within 2 m length
-      pick = nom => {
+    const rest = Math.max(0, sh - (same.length ? same.reduce((a, o) => a + o.g, 0) : 0)),
+      // the first common size that gives W at the design temperatures within 2 m length
+      pick = W => {
         for (const [t, h] of [
           ['T22', 600],
           ['T33', 600],
@@ -358,16 +368,16 @@ function emitFixes(z, need) {
           ['T22', 900],
           ['T33', 900]
         ]) {
-          const L = RAD_TYPES[t] ? radLenFor(t, h, nom) : null;
+          const L = RAD_TYPES[t] ? radLenFor(t, h, W, z.lead.temp) : null;
           if (L && L <= 2000) return `${t} van ${fmtW(h)}×${fmtW(L)} mm`;
         }
         return null;
       },
-      all = pick(sh / f),
-      part = same.length && rest > 1 ? pick(rest / f) : null;
+      all = pick(sh),
+      part = same.length && rest > 1 ? pick(rest) : null;
     let n = 2,
       several = null;
-    if (!all) for (; n <= 4 && !several; n++) several = pick(sh / f / n);
+    if (!all) for (; n <= 4 && !several; n++) several = pick(sh / n);
     fixes.push({
       gain: sh,
       html: all

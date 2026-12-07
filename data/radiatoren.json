@@ -1,5 +1,5 @@
 {
-  "toelichting": "Vuistregel voor stalen paneelradiatoren en kolomradiatoren. Paneelradiatoren: wattPerMeter is de afgifte per meter lengte bij 75/65/20 °C (EN 442) en 600 mm hoogte; literPerMeter de waterinhoud per meter bij 600 mm hoogte. Kolomradiatoren (ledenradiatoren): wattPerLid en literPerLid per lid bij 600 mm hoogte, lidbreedte in mm (hart op hart van de leden), diepte in mm ter informatie. Voor een andere hoogte rekent de app het vermogen met (hoogte / 600)^0,9 en de inhoud naar verhouding van de hoogte. Indicatieve waarden, ongeveer ±10 % (gietijzer meer); de tabel van de fabrikant is altijd beter.",
+  "toelichting": "Stalen paneelradiatoren en kolomradiatoren. Paneelradiatoren: wattPerMeter is de afgifte per meter lengte bij 75/65/20 °C (EN 442) en 600 mm hoogte, literPerMeter de waterinhoud per meter bij 600 mm. perHoogte geeft per bouwhoogte (mm) de afgifte per meter (watt), de exponent n en de waterinhoud per meter (liter); tussen twee hoogtes rekent de app rechtlijnig, buiten de tabel met (hoogte / dichtstbijzijnde hoogte)^0,9 vanaf de rand. Bron perHoogte: Thermrad-selector 2022 (Compact-4 Plus; T20 uit Super-8 Compact), als gangbare waarde voor een paneelradiator met profielfront; andere merken liggen meestal binnen enkele procenten. Zonder perHoogte (T10) geldt wattPerMeter met (hoogte / 600)^0,9 en n = 1,3. Kolomradiatoren (ledenradiatoren): wattPerLid en literPerLid per lid bij 600 mm hoogte, lidbreedte in mm (hart op hart van de leden), diepte in mm ter informatie; voor een andere hoogte (hoogte / 600)^0,9 en de inhoud naar verhouding. Indicatieve waarden; de tabel van de fabrikant is altijd beter.",
   "paneelradiatoren": {
     "T10": {
       "omschrijving": "Type 10 · één plaat, geen lamellen",
@@ -8,28 +8,173 @@
     },
     "T11": {
       "omschrijving": "Type 11 · één plaat met lamellen",
-      "wattPerMeter": 1000,
-      "literPerMeter": 3.0
+      "wattPerMeter": 1014,
+      "literPerMeter": 3.0,
+      "perHoogte": {
+        "300": {
+          "watt": 536,
+          "n": 1.285,
+          "liter": 2.6
+        },
+        "400": {
+          "watt": 705,
+          "n": 1.288,
+          "liter": 2.73
+        },
+        "500": {
+          "watt": 864,
+          "n": 1.292,
+          "liter": 2.87
+        },
+        "600": {
+          "watt": 1014,
+          "n": 1.295,
+          "liter": 3.0
+        },
+        "700": {
+          "watt": 1153,
+          "n": 1.296,
+          "liter": 3.3
+        },
+        "900": {
+          "watt": 1402,
+          "n": 1.298,
+          "liter": 3.9
+        }
+      }
     },
     "T20": {
       "omschrijving": "Type 20 · twee platen, geen lamellen",
-      "wattPerMeter": 1080,
-      "literPerMeter": 5.5
+      "wattPerMeter": 1026,
+      "literPerMeter": 6.26,
+      "perHoogte": {
+        "600": {
+          "watt": 1026,
+          "n": 1.3,
+          "liter": 6.26
+        },
+        "700": {
+          "watt": 1168,
+          "n": 1.3,
+          "liter": 7.13
+        },
+        "900": {
+          "watt": 1437,
+          "n": 1.32,
+          "liter": 8.79
+        }
+      }
     },
     "T21": {
       "omschrijving": "Type 21 · twee platen, één rij lamellen",
-      "wattPerMeter": 1300,
-      "literPerMeter": 5.5
+      "wattPerMeter": 1395,
+      "literPerMeter": 5.8,
+      "perHoogte": {
+        "300": {
+          "watt": 786,
+          "n": 1.317,
+          "liter": 3.5
+        },
+        "400": {
+          "watt": 1004,
+          "n": 1.321,
+          "liter": 4.27
+        },
+        "500": {
+          "watt": 1206,
+          "n": 1.326,
+          "liter": 5.03
+        },
+        "600": {
+          "watt": 1395,
+          "n": 1.331,
+          "liter": 5.8
+        },
+        "700": {
+          "watt": 1570,
+          "n": 1.342,
+          "liter": 6.37
+        },
+        "900": {
+          "watt": 1886,
+          "n": 1.365,
+          "liter": 7.5
+        }
+      }
     },
     "T22": {
       "omschrijving": "Type 22 · twee platen, twee rijen lamellen",
-      "wattPerMeter": 1700,
-      "literPerMeter": 5.8
+      "wattPerMeter": 1747,
+      "literPerMeter": 5.8,
+      "perHoogte": {
+        "300": {
+          "watt": 983,
+          "n": 1.313,
+          "liter": 3.5
+        },
+        "400": {
+          "watt": 1259,
+          "n": 1.324,
+          "liter": 4.27
+        },
+        "500": {
+          "watt": 1513,
+          "n": 1.335,
+          "liter": 5.03
+        },
+        "600": {
+          "watt": 1747,
+          "n": 1.346,
+          "liter": 5.8
+        },
+        "700": {
+          "watt": 1963,
+          "n": 1.345,
+          "liter": 6.37
+        },
+        "900": {
+          "watt": 2343,
+          "n": 1.345,
+          "liter": 7.5
+        }
+      }
     },
     "T33": {
       "omschrijving": "Type 33 · drie platen met lamellen",
-      "wattPerMeter": 2450,
-      "literPerMeter": 8.5
+      "wattPerMeter": 2484,
+      "literPerMeter": 8.78,
+      "perHoogte": {
+        "300": {
+          "watt": 1398,
+          "n": 1.303,
+          "liter": 5.2
+        },
+        "400": {
+          "watt": 1791,
+          "n": 1.31,
+          "liter": 6.39
+        },
+        "500": {
+          "watt": 2153,
+          "n": 1.317,
+          "liter": 7.59
+        },
+        "600": {
+          "watt": 2484,
+          "n": 1.324,
+          "liter": 8.78
+        },
+        "700": {
+          "watt": 2788,
+          "n": 1.328,
+          "liter": 9.69
+        },
+        "900": {
+          "watt": 3316,
+          "n": 1.337,
+          "liter": 11.5
+        }
+      }
     }
   },
   "kolomradiatoren": {

@@ -7,6 +7,7 @@ let MAT_PRESETS = []; // data/materialen.json, als [id, naam, soort, waarde, kle
 let PIPES = {}; // data/leidingen.json: {koper: {label, d: {buitendiameter: binnendiameter}}, ...}
 let RAD_TYPES = {}; // data/radiatoren.json: {T22: [watt per meter bij 600 mm, omschrijving], ...}
 let RAD_L = {}; // data/radiatoren.json: {T22: liter per meter bij 600 mm, ...}
+let RAD_H = {}; // data/radiatoren.json, perHoogte: {T22: [{h, w, n, l}, ...] oplopend in hoogte}
 let RAD_COL = {}; // data/radiatoren.json, kolomradiatoren: {K3: {pitch: mm per lid, w: watt per lid, l: liter per lid, depth}}
 let VV_COVER = {}; // data/vloerverwarming.json: {tegels: [naam, R], ...}
 let VV_KH = {}; // data/vloerverwarming.json: {15: [afgiftecoëfficiënt bij R = 0 / 0,05 / 0,10 / 0,15], ...}
@@ -47,6 +48,17 @@ async function loadData() {
     Object.entries(rad.paneelradiatoren).map(([k, v]) => [k, [v.wattPerMeter, v.omschrijving]])
   );
   RAD_L = Object.fromEntries(Object.entries(rad.paneelradiatoren).map(([k, v]) => [k, v.literPerMeter]));
+  RAD_H = Object.fromEntries(
+    Object.entries(rad.paneelradiatoren)
+      .map(([k, v]) => [
+        k,
+        Object.entries(v.perHoogte || {})
+          .map(([h, x]) => ({ h: +h, w: +x.watt, n: +x.n || 1.3, l: +x.liter || 0 }))
+          .filter(x => x.h > 0 && x.w > 0)
+          .sort((a, b) => a.h - b.h)
+      ])
+      .filter(([, T]) => T.length)
+  );
   // column radiators: per section; per metre as well, so everything that works with the length keeps working
   RAD_COL = Object.fromEntries(
     Object.entries(rad.kolomradiatoren || {})
