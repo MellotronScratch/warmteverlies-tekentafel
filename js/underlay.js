@@ -45,9 +45,11 @@ function setBgMode(m) {
   if (m) setTool('select');
   $('hint').textContent =
     m === 'move'
-      ? 'Sleep de afbeelding naar de goede plek. Esc of Klaar als je klaar bent.'
+      ? tt('Sleep de afbeelding naar de goede plek. Esc of Klaar als je klaar bent.')
       : m === 'scale'
-        ? 'Klik twee punten op de afbeelding waarvan je de afstand weet, bijvoorbeeld de uiteinden van een maatlijn of een gevel. Esc annuleert.'
+        ? tt(
+            'Klik twee punten op de afbeelding waarvan je de afstand weet, bijvoorbeeld de uiteinden van een maatlijn of een gevel. Esc annuleert.'
+          )
         : HINTS[tool];
   stage.classList.toggle('bgedit', !!m);
   renderCanvas();
@@ -58,7 +60,9 @@ function setBgMode(m) {
 function loadBgFile(file) {
   if (!file || !/^image\//.test(file.type)) {
     toast(
-      'Kies een afbeelding (jpg, png of webp). Een pdf kun je eerst als afbeelding opslaan of er een schermafbeelding van maken.'
+      tt(
+        'Kies een afbeelding (jpg, png of webp). Een pdf kun je eerst als afbeelding opslaan of er een schermafbeelding van maken.'
+      )
     );
     return;
   }
@@ -92,7 +96,7 @@ function loadBgFile(file) {
         `Afbeelding geplaatst (${fmtW(url.length / 1365)} kB). Klik nu twee punten met een bekende afstand om de schaal in te stellen.`
       );
     };
-    im.onerror = () => toast('Deze afbeelding kon niet worden gelezen.');
+    im.onerror = () => toast(tt('Deze afbeelding kon niet worden gelezen.'));
     im.src = rd.result;
   };
   rd.readAsDataURL(file);
@@ -155,13 +159,13 @@ function askBgDistance() {
   const box = $('ask');
   box.innerHTML = `<b>Schaal instellen</b>
     <p>De lijn is nu ${fmt(d, 2)} m lang in de tekening. Hoe lang is hij in werkelijkheid?</p>
-    <label class="f" for="ask-dist">Werkelijke afstand <span class="u">m</span><input class="in num" id="ask-dist" inputmode="decimal" value="${nv(d, 2)}"></label>
+    <label class="f" for="ask-dist">${tt('Werkelijke afstand')} <span class="u">m</span><input class="in num" id="ask-dist" inputmode="decimal" value="${nv(d, 2)}"></label>
     ${
       tilted
         ? `<label class="chk"><input type="checkbox" id="ask-rot" ${Math.abs(skew) <= 20 ? 'checked' : ''}> Deze lijn is horizontaal of verticaal: tekening recht leggen (${fmt(Math.abs(skew), 1)}° ${skew > 0 ? 'met de klok mee' : 'tegen de klok in'})</label>`
         : ''
     }
-    <div class="row"><button class="btn primary" id="ask-ok">Toepassen</button><button class="btn" id="ask-no">Annuleren</button></div>`;
+    <div class="row"><button class="btn primary" id="ask-ok">${tt('Toepassen')}</button><button class="btn" id="ask-no">${tt('Annuleren')}</button></div>`;
   box.hidden = false;
   const ok = () => {
     const v = num($('ask-dist').value),
@@ -223,12 +227,12 @@ function bgPanelHtml() {
     bg = floorBg(f);
   let h = `<div class="sec"><h3>Onderlegger: ${esc(f.name)}</h3>
     <p class="note">Leg een afbeelding van een bouwtekening of plattegrond onder deze verdieping en teken de ruimtes erop na. Stel eerst de schaal in met twee punten waarvan je de afstand weet; ligt een scan scheef, kies dan een lijn die horizontaal of verticaal hoort te zijn, dan legt de app de tekening meteen recht. Verplaats hem daarna naar de goede plek. Je kunt een afbeelding ook op de tekening slepen of plakken (Ctrl/Cmd+V), bijvoorbeeld een schermafbeelding. Een nieuwe afbeelding vervangt de huidige.</p>
-    <div class="row"><button class="btn small" data-act="bgpick">${bg ? 'Andere afbeelding' : 'Afbeelding kiezen'}</button>${bg ? `<button class="btn small" data-act="bgscale" aria-pressed="${bgMode === 'scale'}">Schaal instellen</button><button class="btn small" data-act="bgmove" aria-pressed="${bgMode === 'move'}">${bgMode === 'move' ? 'Klaar' : 'Verplaatsen'}</button><button class="btn small danger" data-act="bgdel">Weghalen</button>` : ''}</div>`;
+    <div class="row"><button class="btn small" data-act="bgpick">${bg ? tt('Andere afbeelding') : tt('Afbeelding kiezen')}</button>${bg ? `<button class="btn small" data-act="bgscale" aria-pressed="${bgMode === 'scale'}">Schaal instellen</button><button class="btn small" data-act="bgmove" aria-pressed="${bgMode === 'move'}">${bgMode === 'move' ? tt('Klaar') : tt('Verplaatsen')}</button><button class="btn small danger" data-act="bgdel">${tt('Weghalen')}</button>` : ''}</div>`;
   if (bg)
-    h += `<label class="f" for="f-bg-op">Dekking <span class="u">${fmtW(bg.op * 100)}%</span><input type="range" id="f-bg-op" data-f="bg.op" min="10" max="100" step="5" value="${Math.round(bg.op * 100)}"></label>
-    <div class="fields">${numField('f-bg-rot', 'bg.rot', 'Draaiing', 'graden, + is met de klok mee', bg.rot || 0, 2)}</div>
-    <div class="row"><button class="btn small" data-act="bgturn" data-v="-90" title="Een kwartslag tegen de klok in">↺ 90° linksom</button><button class="btn small" data-act="bgturn" data-v="90" title="Een kwartslag met de klok mee">↻ 90° rechtsom</button><button class="btn small" data-act="bgturn" data-v="180">180°</button></div>
-    <div class="row"><button class="btn small" data-act="bgflip" data-v="h">⇋ Spiegelen links-rechts</button><button class="btn small" data-act="bgflip" data-v="v">⇅ Spiegelen boven-onder</button></div>
+    h += `<label class="f" for="f-bg-op">${tt('Dekking')} <span class="u">${fmtW(bg.op * 100)}%</span><input type="range" id="f-bg-op" data-f="bg.op" min="10" max="100" step="5" value="${Math.round(bg.op * 100)}"></label>
+    <div class="fields">${numField('f-bg-rot', 'bg.rot', tt('Draaiing'), 'graden, + is met de klok mee', bg.rot || 0, 2)}</div>
+    <div class="row"><button class="btn small" data-act="bgturn" data-v="-90" title="${tt('Een kwartslag tegen de klok in')}">${tt('↺ 90° linksom')}</button><button class="btn small" data-act="bgturn" data-v="90" title="${tt('Een kwartslag met de klok mee')}">${tt('↻ 90° rechtsom')}</button><button class="btn small" data-act="bgturn" data-v="180">180°</button></div>
+    <div class="row"><button class="btn small" data-act="bgflip" data-v="h">${tt('⇋ Spiegelen links-rechts')}</button><button class="btn small" data-act="bgflip" data-v="v">${tt('⇅ Spiegelen boven-onder')}</button></div>
     <p class="note">${fmt(bg.w, 2)} × ${fmt(bg.h, 2)} m. Onder <b>Lagen</b> zet je de onderlegger aan of uit. De afbeelding wordt verkleind opgeslagen in het project (ook in de export).</p>`;
   return h + `</div>`;
 }

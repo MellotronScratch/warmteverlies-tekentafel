@@ -432,11 +432,11 @@ function network() {
 /* ---------- panels ---------- */
 function viewHp() {
   const N = network();
-  return `<div class="sec"><button class="crumb" data-act="desel">← Alle ruimtes</button><h2>Warmtepomp</h2>
+  return `<div class="sec"><button class="crumb" data-act="desel">${tt('← Alle ruimtes')}</button><h2>${tt('Warmtepomp')}</h2>
     <p class="note">Het beginpunt van het leidingnet: de warmtepomp of de plek waar de leidingen van het buitendeel binnenkomen. Sleep het blokje om het te verplaatsen.</p></div>
   <div class="fields">${floorSelect('f-hp-fl', 'hp.floorId', P.hpPos.floorId)}</div>
-  <div class="det">${N.root ? `Aangesloten op het leidingnet · ${fmtW(N.total)} l/h${N.index ? ` · indexcircuit ${fmt(N.index.dpTot, 1)} kPa${N.dpFit > 0.05 ? ` + appendages ${fmt(N.dpFit, 1)} kPa` : ''}` : ''}` : 'Nog niet aangesloten: laat een leiding hier beginnen.'}</div>
-  <div class="row">${N.root ? '<button class="btn" data-act="schema">Schema van het leidingnet</button>' : ''}<button class="btn danger" data-act="delhp">Warmtepomp weghalen</button></div>`;
+  <div class="det">${N.root ? `Aangesloten op het leidingnet · ${fmtW(N.total)} l/h${N.index ? ` · indexcircuit ${fmt(N.index.dpTot, 1)} kPa${N.dpFit > 0.05 ? ` + appendages ${fmt(N.dpFit, 1)} kPa` : ''}` : ''}` : tt('Nog niet aangesloten: laat een leiding hier beginnen.')}</div>
+  <div class="row">${N.root ? '<button class="btn" data-act="schema">Schema van het leidingnet</button>' : ''}<button class="btn danger" data-act="delhp">${tt('Warmtepomp weghalen')}</button></div>`;
 }
 function netEmHtml(em) {
   if (!(P.pipes || []).length) return '';
@@ -497,7 +497,7 @@ function networkHtml(rep) {
   if (!(P.pipes || []).length && !P.hpPos) return '';
   const N = network(),
     S = P.settings;
-  let h = `<div class="sec"><h3>Leidingnet en indexcircuit</h3>`;
+  let h = `<div class="sec"><h3>${tt('Leidingnet en indexcircuit')}</h3>`;
   if (!N.hp)
     return (
       h +
@@ -513,9 +513,9 @@ function networkHtml(rep) {
     small = N.edges.filter(e => e.inTree && vState(e.v, e.pp) === 'bad'),
     noisy = N.edges.filter(e => e.inTree && vState(e.v, e.pp) === 'warn'),
     pipeNames = es => [...new Set(es.map(e => (e.pp ? e.pp.name : 'leiding')))].map(esc).join(', ');
-  h += `<div class="kcard"><div class="kh"><span>${N.dpFit > 0.05 ? 'Indexcircuit + appendages' : 'Indexcircuit'}</span><b>${N.index ? fmt(N.dpPump, 1) + ' kPa' : '–'}</b></div>
-    <div class="row"><button class="btn small" data-act="schema">Schema van het leidingnet</button>${N.index ? '<button class="btn small" data-act="inregel">Inregelstaat (afdrukken)</button>' : ''}</div>
-    <span class="note">${N.index ? `Naar ${esc(N.index.em.name)} in ${esc(N.index.room.name)}: leidingen ${fmt(N.index.dpPath, 1)} kPa + element ${fmt(N.index.dpEm, 1)} kPa${N.dpFit > 0.05 ? ` + appendages bij de warmtepomp ${fmt(N.dpFit, 1)} kPa` : ''}. Dit is het drukverlies dat de pomp moet overwinnen bij ${fmtW(N.total)} l/h (ΔT ${nv(N.dT, 1)} K).` : 'Nog geen aangesloten afgifte met een warmteverlies.'}</span>
+  h += `<div class="kcard"><div class="kh"><span>${N.dpFit > 0.05 ? tt('Indexcircuit + appendages') : tt('Indexcircuit')}</span><b>${N.index ? fmt(N.dpPump, 1) + ' kPa' : '–'}</b></div>
+    <div class="row"><button class="btn small" data-act="schema">${tt('Schema van het leidingnet')}</button>${N.index ? '<button class="btn small" data-act="inregel">Inregelstaat (afdrukken)</button>' : ''}</div>
+    <span class="note">${N.index ? `Naar ${esc(N.index.em.name)} in ${esc(N.index.room.name)}: leidingen ${fmt(N.index.dpPath, 1)} kPa + element ${fmt(N.index.dpEm, 1)} kPa${N.dpFit > 0.05 ? ` + appendages bij de warmtepomp ${fmt(N.dpFit, 1)} kPa` : ''}. Dit is het drukverlies dat de pomp moet overwinnen bij ${fmtW(N.total)} l/h (ΔT ${nv(N.dT, 1)} K).` : tt('Nog geen aangesloten afgifte met een warmteverlies.')}</span>
     ${(() => {
       const hp = hpList && hpList.find(x => x.id === hpSel);
       if (!hp || !(+hp.restopvoerhoogte > 0) || !N.index) return '';
@@ -531,7 +531,7 @@ function networkHtml(rep) {
   if (noisy.length)
     h += `<p class="note" style="color:var(--warn)">⚠ Stromingsgeluid, ${nv(V_OK, 1)} tot ${nv(V_MAX, 1)} m/s in een zichtbare leiding: ${pipeNames(noisy)}. Zit zo'n leiding in de vloer, een muur of een koof, vink dan <i>Weggewerkt</i> aan bij die leiding.</p>`;
   if (reached.length) {
-    h += `<div class="tablewrap"><table class="calc"><thead><tr><th>Element</th><th>l/h</th><th>Δp kPa</th><th>Inregelen</th></tr></thead><tbody>`;
+    h += `<div class="tablewrap"><table class="calc"><thead><tr><th>${tt('Element')}</th><th>l/h</th><th>${tt('Δp kPa')}</th><th>${tt('Inregelen')}</th></tr></thead><tbody>`;
     reached
       .slice()
       .sort((a, b) => b.dpTot - a.dpTot)
@@ -544,7 +544,7 @@ function networkHtml(rep) {
     (rep
       ? `<p class="note">Thermostaatkranen: ${esc((TRV.kranen[S.trv] || TRV.kranen.onbekend || {}).naam || '')}.</p>`
       : trvHtml(N)) + fittingsHtml(N, rep);
-  h += `<div class="fields">${numField('f-s-fit', 'set.fitPct', 'Opslag bochten en koppelingen', '%', S.fitPct, 0)}</div>
+  h += `<div class="fields">${numField('f-s-fit', 'set.fitPct', tt('Opslag bochten en koppelingen'), '%', S.fitPct, 0)}</div>
     <p class="note">Debiet per element: zijn aandeel in het warmteverlies van de ruimte bij ΔT ${nv(N.dT, 1)} K. Drukverlies van de leidingen met Darcy-Weisbach (water van 35 °C, aanvoer + retour), plus de opslag voor bochten en koppelingen. Per element rekent de app ${['kv', 'debiet', 'hand'].includes((TRV.kranen[S.trv] || {}).soort) ? `voor radiator of convector ${nv(TRV.lichaam, 1)} kPa voor radiator en retourkoppeling plus de thermostaatkraan (helemaal open, of het minimum van een debietbegrenzer)` : `indicatief ${nv(EM_DP.rad, 0)} kPa voor radiator of convector met kraan`}, ${nv(EM_DP.fan, 0)} kPa voor een fancoil, en bij vloerverwarming de lussen van 16×2 (verdeeld over groepen van hoogstens 100 m) plus ${nv(VV_MANIFOLD_DP, 0)} kPa voor de verdeler. Bij <i>Inregelen</i> staat de voorinstelling van de kraan, of, als die niet bekend is, hoeveel extra weerstand een element nodig heeft om niet meer water te krijgen dan het indexcircuit.</p>
     <p class="note">Stijgleidingen: laat een leiding beginnen of eindigen op het punt van een leiding op de verdieping erboven of eronder, of kies bij een leiding <i>Stijgleiding bij het eindpunt</i>. Het indexcircuit licht oranje op in de plattegrond.</p></div>`;
   return h;
@@ -556,7 +556,7 @@ function trvHtml(N) {
     cur = TRV.kranen[S.trv] ? S.trv : 'onbekend',
     v = TRV.kranen[cur],
     own = N.ems.filter(o => o.em.trv && TRV.kranen[o.em.trv]).length;
-  return `<div class="sec"><h3>Thermostaatkranen</h3><label class="f" for="f-s-trv">Kranen in het hele huis<select class="in" id="f-s-trv" data-f="set.trv">${Object.entries(
+  return `<div class="sec"><h3>${tt('Thermostaatkranen')}</h3><label class="f" for="f-s-trv">${tt('Kranen in het hele huis')}<select class="in" id="f-s-trv" data-f="set.trv">${Object.entries(
     TRV.kranen
   )
     .map(([k, x]) => `<option value="${k}" ${k === cur ? 'selected' : ''}>${esc(x.naam)}</option>`)
@@ -574,7 +574,7 @@ function trvHtml(N) {
 // appendages in the main pipe at the heat pump
 function fittingsHtml(N, rep) {
   const list = N.fittings || [];
-  let h = `<div class="sec"><h3>Appendages bij de warmtepomp</h3>`;
+  let h = `<div class="sec"><h3>${tt('Appendages bij de warmtepomp')}</h3>`;
   if (rep)
     return list.length
       ? h +
@@ -589,10 +589,10 @@ function fittingsHtml(N, rep) {
           .map(([k, x]) => `<option value="${k}" ${k === f.type ? 'selected' : ''}>${esc(x.naam)}</option>`)
           .join(
             ''
-          )}</select></label>${numField('f-fit-' + f.id + '-n', 'fit.' + f.id + '.n', 'Aantal', '×', f.n, 0)}${numField('f-fit-' + f.id + '-kv', 'fit.' + f.id + '.kv', 'kv', 'm³/h', f.kv, 1)}<span class="fitdp">${fmt(dp, 1)} kPa</span><button class="btn small" data-act="delfit" data-f="${f.id}" aria-label="Verwijder ${esc((FITTINGS[f.type] || {}).naam || 'onderdeel')}">✕</button></div>`
+          )}</select></label>${numField('f-fit-' + f.id + '-n', 'fit.' + f.id + '.n', tt('Aantal'), '×', f.n, 0)}${numField('f-fit-' + f.id + '-kv', 'fit.' + f.id + '.kv', 'kv', 'm³/h', f.kv, 1)}<span class="fitdp">${fmt(dp, 1)} kPa</span><button class="btn small" data-act="delfit" data-f="${f.id}" aria-label="Verwijder ${esc((FITTINGS[f.type] || {}).naam || 'onderdeel')}">✕</button></div>`
     )
     .join('');
-  h += `<div class="row"><button class="btn small" data-act="addfit">+ Appendage</button>${list.length ? `<span class="note">Samen ${fmt(N.dpFit, 1)} kPa bij ${fmtW(N.total)} l/h</span>` : ''}</div>
+  h += `<div class="row"><button class="btn small" data-act="addfit">${tt('+ Appendage')}</button>${list.length ? `<span class="note">Samen ${fmt(N.dpFit, 1)} kPa bij ${fmtW(N.total)} l/h</span>` : ''}</div>
     <p class="note">Onderdelen in de hoofdleiding waar al het water doorheen gaat, zoals een vuilfilter, afsluiters, een terugslagklep of de driewegklep voor tapwater. Hun drukverlies (debiet ÷ kv)² telt op bij het indexcircuit, en dat moet de pomp samen leveren. De kv staat in de datasheet van het onderdeel; de voorgestelde waarde is een typische waarde voor 1 inch. Een afsluiter die helemaal open staat, telt bijna niet.</p></div>`;
   return h;
 }

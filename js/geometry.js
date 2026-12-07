@@ -350,9 +350,9 @@ function innerOutsideHtml(list, scope) {
   if (!list.length) return '';
   const W = list.reduce((a, x) => a + x.phi, 0),
     names = [...new Set(list.map(x => x.con.name))];
-  return `<div class="warnbox">${scope === 'seg' ? 'Dit wanddeel' : list.length === 1 ? '1 wanddeel' : list.length + ' wanddelen'} met ${names.map(esc).join(', ')} (aan beide kanten binnen) ${scope === 'seg' || list.length === 1 ? 'rekent' : 'rekenen'} toch naar buiten: ${fmtW(W)} W. Is dit een muur naar de buren? Dan hoort <i>Grenst aan</i> op <b>Buurwoning</b>.
+  return `<div class="warnbox">${scope === 'seg' ? tt('Dit wanddeel') : list.length === 1 ? '1 wanddeel' : list.length + ' wanddelen'} met ${names.map(esc).join(', ')} (aan beide kanten binnen) ${scope === 'seg' || list.length === 1 ? 'rekent' : 'rekenen'} toch naar buiten: ${fmtW(W)} W. Is dit een muur naar de buren? Dan hoort <i>Grenst aan</i> op <b>Buurwoning</b>.
     ${scope === 'all' ? `<br>${list.map(x => `<button class="crumb" data-act="selseg" data-r="${x.room.id}" data-w="${x.w}" data-s="${x.s}">${esc(x.room.name)} · wand ${x.w + 1}</button>`).join(', ')}` : ''}
-    <div class="row"><button class="btn small" data-act="fixinner" ${scope === 'room' || scope === 'seg' ? `data-r="${list[0].room.id}"` : ''} ${scope === 'seg' ? `data-w="${list[0].w}" data-s="${list[0].s}"` : ''}>${scope === 'seg' ? 'Zet op Buurwoning' : 'Zet ' + (list.length > 1 ? 'ze' : 'hem') + ' op Buurwoning'}</button></div></div>`;
+    <div class="row"><button class="btn small" data-act="fixinner" ${scope === 'room' || scope === 'seg' ? `data-r="${list[0].room.id}"` : ''} ${scope === 'seg' ? `data-w="${list[0].w}" data-s="${list[0].s}"` : ''}>${scope === 'seg' ? tt('Zet op Buurwoning') : 'Zet ' + (list.length > 1 ? 'ze' : 'hem') + ' op Buurwoning'}</button></div></div>`;
 }
 function triangulate(pts) {
   // ear clipping for a simple polygon (also L and U shapes)

@@ -2,7 +2,7 @@
 
 Teken de plattegrond van je woning en zie direct het warmteverlies per ruimte. Daarnaast rekent de app de afgifte van radiatoren en vloerverwarming door en laat zien welke warmtepomp past.
 
-**[Open de app →](https://warmtepomptekentafel.nl/)**
+**[Open de app →](https://warmtepomptekentafel.nl/)** · Ook in het Engels en Duits (de handleiding is Nederlands).
 
 ![Schermafbeelding van de Warmtepomp Tekentafel](docs/screenshot.png)
 

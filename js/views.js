@@ -6,10 +6,10 @@ function sanityHtml(c) {
     w = [];
   if (S.tRet < 5 || S.tRet > 35)
     w.push(
-      `De temperatuur van de afvoer- en overstroomlucht staat op ${nv(S.tRet, 1)} °C. Dat is vrijwel zeker een tikfout (bedoeld is meestal 20 à 22 °C). Pas het aan onder <button class="crumb" data-act="gotab" data-tab="vent">Ventilatie</button>.`
+      `De temperatuur van de afvoer- en overstroomlucht staat op ${nv(S.tRet, 1)} °C. Dat is vrijwel zeker een tikfout (bedoeld is meestal 20 à 22 °C). Pas het aan onder <button class="crumb" data-act="gotab" data-tab="vent">${tt('Ventilatie')}</button>.`
     );
   if (!(+S.flow > 0) && S.twSup <= S.twRet)
-    w.push('De aanvoertemperatuur is niet hoger dan de retourtemperatuur. Controleer het afgiftesysteem.');
+    w.push(tt('De aanvoertemperatuur is niet hoger dan de retourtemperatuur. Controleer het afgiftesysteem.'));
   // a little negative is fine: heat from a warmer room next door (a bathroom at 22 °C beside a landing at 20 °C)
   const neg = c.per.filter(x => x.c.total < -50);
   if (neg.length)
@@ -33,13 +33,13 @@ function livingHtml() {
     low = rs.filter(r => inLiving(r) && livingArea(r) < Math.abs(polyArea(r.pts)) - 0.05);
   const list = a =>
     a.map(r => `<button class="crumb" data-act="selroom" data-r="${r.id}">${esc(r.name)}</button>`).join(', ');
-  return `<div class="sec"><div class="kcard"><div class="kh"><span>Woonoppervlak</span><b>${fmt(tot, 1)} m²</b></div>${perF.length > 1 ? `<div class="det">${perF.map(x => `${esc(x.f.name)} ${fmt(x.A, 1)} m²`).join(' · ')}</div>` : ''}</div>
+  return `<div class="sec"><div class="kcard"><div class="kh"><span>${tt('Woonoppervlak')}</span><b>${fmt(tot, 1)} m²</b></div>${perF.length > 1 ? `<div class="det">${perF.map(x => `${esc(x.f.name)} ${fmt(x.A, 1)} m²`).join(' · ')}</div>` : ''}</div>
     <p class="note">De vloeroppervlakte van de ruimtes waar je woont, ongeveer zoals de gebruiksoppervlakte uit NEN 2580. Onder een schuin dak telt alleen het deel waar het minstens 1,5 m hoog is${low.length ? ` (${list(low)})` : ''}. ${out.length ? `Niet meegeteld: ${list(out)}.` : ''} Per ruimte zet je dit aan of uit met <b>Telt mee voor woonoppervlak</b>. Gemeten wordt binnen de getekende wanden; dakkapellen tellen niet extra mee.</p></div>`;
 }
 // Installatie: afgifte, leidingnet, thermostaatkranen en appendages
 function viewInst() {
   const c = calcAll();
-  return `<div class="sec"><h2>Installatie</h2><p class="note">Hoe de warmte in de ruimtes komt: radiatoren, convectoren en vloerverwarming, de aanvoertemperatuur en het leidingnet. De stooklijn en de warmtepompkeuze staan onder <button class="crumb" data-act="gotab" data-tab="wp">Warmtepomp</button>.</p></div>
+  return `<div class="sec"><h2>${tt('Installatie')}</h2><p class="note">Hoe de warmte in de ruimtes komt: radiatoren, convectoren en vloerverwarming, de aanvoertemperatuur en het leidingnet. De stooklijn en de warmtepompkeuze staan onder <button class="crumb" data-act="gotab" data-tab="wp">${tt('Warmtepomp')}</button>.</p></div>
   ${emitOverviewHtml(c)}
   ${shortageSummaryHtml(c)}
   ${networkHtml()}
@@ -49,7 +49,7 @@ function viewInst() {
 function viewWp() {
   const c = calcAll(),
     save = adviceSaving(c);
-  return `<div class="sec"><h2>Warmtepomp</h2><p class="note">Op welke aanvoertemperatuur de warmtepomp moet draaien en welke past, bij ${fmt(c.total / 1000, 2)} kW warmteverlies${save > 0 ? ` (na de aangevinkte verbeteradviezen ${fmt((c.total - save) / 1000, 2)} kW)` : ''}. Wat hij per jaar verbruikt en kost, staat onder <button class="crumb" data-act="gotab" data-tab="kost">Verbruik</button>.</p></div>
+  return `<div class="sec"><h2>${tt('Warmtepomp')}</h2><p class="note">Op welke aanvoertemperatuur de warmtepomp moet draaien en welke past, bij ${fmt(c.total / 1000, 2)} kW warmteverlies${save > 0 ? ` (na de aangevinkte verbeteradviezen ${fmt((c.total - save) / 1000, 2)} kW)` : ''}. Wat hij per jaar verbruikt en kost, staat onder <button class="crumb" data-act="gotab" data-tab="kost">${tt('Verbruik')}</button>.</p></div>
   ${fitHtml(c)}
   ${curveHtml()}
   ${dhwHtml()}
@@ -58,7 +58,7 @@ function viewWp() {
 // Verbruik: jaarverbruik, kosten, prijzen en de vergelijking met gas
 function viewCost() {
   const c = calcAll();
-  return `<div class="sec"><h2>Verbruik en kosten</h2><p class="note">Wat het huis per jaar verbruikt aan warmte, stroom en gas, en wat dat kost met de warmtepomp en ter vergelijking met een cv-ketel.</p></div>
+  return `<div class="sec"><h2>${tt('Verbruik en kosten')}</h2><p class="note">Wat het huis per jaar verbruikt aan warmte, stroom en gas, en wat dat kost met de warmtepomp en ter vergelijking met een cv-ketel.</p></div>
   ${annualHtml(c)}
   ${costHtml(c)}`;
 }
@@ -68,7 +68,7 @@ function roomTableHtml(c, fl) {
   const all = fl ? c.per.filter(x => x.room.floorId === fl.id) : c.per,
     max = Math.max(1, ...all.map(x => (x.c.unheated ? 0 : x.c.total)));
   if (!all.length) return '';
-  let h = `<div class="sec"><h3>${fl ? 'Ruimtes op ' + esc(fl.name) : 'Per ruimte'}</h3><div class="tablewrap"><table class="calc rtab"><thead><tr><th>Ruimte</th><th>θi</th><th>m²</th><th>W</th><th>W/m²</th></tr></thead><tbody>`;
+  let h = `<div class="sec"><h3>${fl ? tt('Ruimtes op ') + esc(fl.name) : tt('Per ruimte')}</h3><div class="tablewrap"><table class="calc rtab"><thead><tr><th>${tt('Ruimte')}</th><th>θi</th><th>m²</th><th>W</th><th>W/m²</th></tr></thead><tbody>`;
   (fl ? [fl] : P.floors).forEach(f => {
     const per = all.filter(x => x.room.floorId === f.id);
     if (!per.length) return;
@@ -85,7 +85,7 @@ function roomTableHtml(c, fl) {
   return (
     h +
     (heated.length
-      ? `<tr class="sum"><td>${fl ? 'Totaal ' + esc(fl.name) : 'Totaal'}</td><td></td><td>${fmt(Af, 1)}</td><td>${fmtW(tot)}</td><td>${Af ? fmtW(tot / Af) : ''}</td></tr>`
+      ? `<tr class="sum"><td>${fl ? tt('Totaal ') + esc(fl.name) : tt('Totaal')}</td><td></td><td>${fmt(Af, 1)}</td><td>${fmtW(tot)}</td><td>${Af ? fmtW(tot / Af) : ''}</td></tr>`
       : '') +
     `</tbody></table></div><p class="note">Klik op een ruimte voor de berekening per wand, raam en vloer. Het balkje toont het aandeel van schil, ramen en deuren, en lucht, naar verhouding van de grootste ruimte.</p></div>`
   );
@@ -93,9 +93,9 @@ function roomTableHtml(c, fl) {
 // the total at the top: the heat loss now and, with ticked improvement measures, the loss after them
 function totalHtml(c) {
   const save = c.total > 0 ? adviceSaving(c) : 0;
-  return `Warmteverlies <b>${fmt(c.total / 1000, 2)} kW</b>${
+  return `${tt('Warmteverlies')} <b>${fmt(c.total / 1000, 2)} kW</b>${
     save > 0.5
-      ? `<span class="tafter" title="Na de aangevinkte verbeteradviezen onder Resultaten">na isoleren <b>${fmt((c.total - save) / 1000, 2)} kW</b> (−${fmt((save / c.total) * 100, 0)}%)</span>`
+      ? `<span class="tafter" title="${tt('Na de aangevinkte verbeteradviezen onder Resultaten')}">${tt('na isoleren')} <b>${fmt((c.total - save) / 1000, 2)} kW</b> (−${fmt((save / c.total) * 100, 0)}%)</span>`
       : ''
   }`;
 }
@@ -106,13 +106,13 @@ function viewRes() {
     vent: c.per.reduce((a, x) => a + x.c.vent, 0),
     inf: c.per.reduce((a, x) => a + x.c.inf, 0)
   };
-  let h = `<div class="sec"><div class="row" style="justify-content:space-between;align-items:center"><h2 style="margin:0">Resultaten</h2><button class="btn small" data-act="report">Rapport (PDF)</button></div><div class="kcard"><div class="kh"><span>Som van alle ruimtes</span><b>${fmt(c.total / 1000, 2)} kW</b></div>${segHtml(tb, true)}</div></div>
+  let h = `<div class="sec"><div class="row" style="justify-content:space-between;align-items:center"><h2 style="margin:0">${tt('Resultaten')}</h2><button class="btn small" data-act="report">${tt('Rapport (PDF)')}</button></div><div class="kcard"><div class="kh"><span>${tt('Som van alle ruimtes')}</span><b>${fmt(c.total / 1000, 2)} kW</b></div>${segHtml(tb, true)}</div></div>
   ${sanityHtml(c)}
   ${checksHtml(c)}
   ${roomTableHtml(c)}
   ${livingHtml()}
   ${adviceHtml(c)}
-  <div class="sec"><p class="note">Het totaal per ruimte is wat de afgifte daar moet leveren; de som is een bovengrens voor de warmtepomp. Hoe de app rekent, staat in de <a href="handleiding/rekenmethode/" target="_blank" rel="noopener">handleiding</a>. Exporteren (ook als CSV) doe je onder <button class="crumb" data-act="gotab" data-tab="set">Project</button>.</p></div>`;
+  <div class="sec"><p class="note">Het totaal per ruimte is wat de afgifte daar moet leveren; de som is een bovengrens voor de warmtepomp. Hoe de app rekent, staat in de <a href="handleiding/rekenmethode/" target="_blank" rel="noopener">handleiding</a>. Exporteren (ook als CSV) doe je onder <button class="crumb" data-act="gotab" data-tab="set">${tt('Project')}</button>.</p></div>`;
   return h;
 }
 function ventBalance() {
@@ -129,7 +129,7 @@ function balanceHtml() {
   if (S.ventSys === 'D' && b.off > 0.1)
     h += `<div class="warnbox">Balansventilatie is niet in balans: toevoer en afvoer verschillen ${fmtW(b.off * 100)}%. Het verschil gaat in werkelijkheid via kieren naar binnen of buiten.</div>`;
   if (b.auto > 0)
-    h += `<p class="note">Je hebt ${fmtW(b.auto)} m³/h minder toevoer ingevuld dan er wordt afgezogen. Bij natuurlijke toevoer komt alle afgezogen lucht van buiten, door welk rooster of welke kier ook. De app rekent dat verschil daarom als buitenlucht, ${autoVia() === 'rooster' ? 'verdeeld over de ramen met een ventilatierooster, naar de breedte van het raam' : 'verdeeld naar vloeroppervlak over de verwarmde ruimtes zonder afzuiging'}. Het totale warmteverlies klopt zo altijd. ${autoVia() === 'rooster' ? 'Vul je bij een ruimte zelf de toevoer in, dan krijgt die ruimte niets extra.' : 'Vink bij de ramen aan waar een ventilatierooster zit (klik in de tekening op de wand), of vul de toevoer per ruimte in; dat maakt de verdeling over de ruimtes nauwkeuriger.'}</p>`;
+    h += `<p class="note">Je hebt ${fmtW(b.auto)} m³/h minder toevoer ingevuld dan er wordt afgezogen. Bij natuurlijke toevoer komt alle afgezogen lucht van buiten, door welk rooster of welke kier ook. De app rekent dat verschil daarom als buitenlucht, ${autoVia() === 'rooster' ? 'verdeeld over de ramen met een ventilatierooster, naar de breedte van het raam' : 'verdeeld naar vloeroppervlak over de verwarmde ruimtes zonder afzuiging'}. Het totale warmteverlies klopt zo altijd. ${autoVia() === 'rooster' ? tt('Vul je bij een ruimte zelf de toevoer in, dan krijgt die ruimte niets extra.') : tt('Vink bij de ramen aan waar een ventilatierooster zit (klik in de tekening op de wand), of vul de toevoer per ruimte in; dat maakt de verdeling over de ruimtes nauwkeuriger.')}</p>`;
   return h;
 }
 // how much of the infiltration is left on top of the extract fans
@@ -142,23 +142,23 @@ function infOverlapHtml() {
 function ventSettingsHtml() {
   const S = P.settings,
     it = infTotal();
-  return `<div class="sec"><h3>Systeem</h3>
-    <label class="f" for="f-s-vs">Ventilatiesysteem<select class="in" id="f-s-vs" data-f="set.ventSys">${Object.entries(
+  return `<div class="sec"><h3>${tt('Systeem')}</h3>
+    <label class="f" for="f-s-vs">${tt('Ventilatiesysteem')}<select class="in" id="f-s-vs" data-f="set.ventSys">${Object.entries(
       VENT_SYS
     )
       .map(([k, v]) => `<option value="${k}" ${S.ventSys === k ? 'selected' : ''}>${v}</option>`)
       .join('')}</select></label>
-    <div class="fields">${S.ventSys === 'D' ? numField('f-s-eta', 'set.eta', 'WTW-rendement η', '0–1', S.eta, 3) : ''}${numField('f-s-tr', 'set.tRet', 'Afvoer- en overstroomlucht', '°C', S.tRet, 1)}</div>
+    <div class="fields">${S.ventSys === 'D' ? numField('f-s-eta', 'set.eta', tt('WTW-rendement η'), '0–1', S.eta, 3) : ''}${numField('f-s-tr', 'set.tRet', tt('Afvoer- en overstroomlucht'), '°C', S.tRet, 1)}</div>
     ${balanceHtml()}
     <p class="note">Per ruimte vul je inblaas (of toevoer via roosters) en afzuiging in m³/h in. Een ruimte met inblaas verliest warmte omdat de lucht kouder binnenkomt: bij WTW op ${fmt(supplyTemp(), 1)} °C, anders op de buitentemperatuur. Een ruimte met alleen afzuiging krijgt lucht uit de rest van het huis, op de temperatuur van de afvoerlucht; een warme badkamer verliest daardoor nog iets. Gebruik voor η het rendement uit de productspecificatie; in de praktijk ligt het vaak lager dan het opgegeven maximum.</p></div>
-  <div class="sec"><h3>Infiltratie</h3>
-    <label class="f" for="f-s-im">Methode<select class="in" id="f-s-im" data-f="set.infMode"><option value="qv10" ${S.infMode === 'qv10' ? 'selected' : ''}>Uit de luchtdoorlatendheid qv10</option><option value="n" ${S.infMode === 'n' ? 'selected' : ''}>Vast luchtwisselingsgetal n</option></select></label>
+  <div class="sec"><h3>${tt('Infiltratie')}</h3>
+    <label class="f" for="f-s-im">${tt('Methode')}<select class="in" id="f-s-im" data-f="set.infMode"><option value="qv10" ${S.infMode === 'qv10' ? 'selected' : ''}>Uit de luchtdoorlatendheid qv10</option><option value="n" ${S.infMode === 'n' ? 'selected' : ''}>Vast luchtwisselingsgetal n</option></select></label>
     ${
       S.infMode === 'qv10'
-        ? `<div class="fields">${numField('f-s-qv10', 'set.qv10', 'qv10 (specifiek)', 'dm³/s·m²', S.qv10, 2)}${numField('f-s-finf', 'set.fInf', 'Correctiefactor', '–', S.fInf, 2)}</div>
+        ? `<div class="fields">${numField('f-s-qv10', 'set.qv10', 'qv10 (specifiek)', 'dm³/s·m²', S.qv10, 2)}${numField('f-s-finf', 'set.fInf', tt('Correctiefactor'), '–', S.fInf, 2)}</div>
     <div class="det">qi = 0,46 × ${nv(S.qv10, 2)} × ${fmt(it.Ag, 1)} m² × ${nv(S.fInf, 2)} = ${fmt(it.q / 3.6, 1)} dm³/s (${fmtW(it.q)} m³/h)</div>
     <p class="note">qv10 is de lekkage bij 10 Pa drukverschil, per m² vloeroppervlak. Bij gewone omstandigheden is het drukverschil kleiner; daarom rekent de norm met 0,46 × qv10 en correctiefactoren voor wind, gebouwtype en ventilatiesysteem. Die factoren staan in ISSO 51 en zijn niet openbaar; met 1 zit je aan de veilige kant. De infiltratie wordt over de ruimtes verdeeld naar hun oppervlak aan de buitenschil. Richtwaarden qv10: nieuwbouw na 2010 ca. 0,4–1,0, woning 1990–2010 ca. 1,0–1,5, ouder dan 1970 ca. 2–4. Wil je het zeker weten, laat dan een blowerdoortest doen: die meet de echte qv10 van je huis.</p>`
-        : `<div class="fields">${numField('f-s-n', 'set.nInf', 'Infiltratie n', '1/h', S.nInf, 2)}</div>`
+        : `<div class="fields">${numField('f-s-n', 'set.nInf', tt('Infiltratie n'), '1/h', S.nInf, 2)}</div>`
     }${infOverlapHtml()}</div>`;
 }
 // <option>s of all rooms (per floor) as a destination for air from room
@@ -173,7 +173,7 @@ const ventRoom = r =>
   (P.transfers || []).some(t => t.from === r.id || t.to === r.id);
 function flowOptions(room, selected) {
   return (
-    `<option value="">— nergens heen —</option>` +
+    `<option value="">${tt('— nergens heen —')}</option>` +
     P.floors
       .map(f => {
         const rs = P.rooms.filter(r => r.floorId === f.id && r !== room && (ventRoom(r) || r.id === selected));
@@ -188,19 +188,28 @@ function roomAirHtml(room) {
   const a = airBalance(room);
   const au = autoSup(room);
   const ins = [
-    `toevoer ${nv(room.sup, 0)}`,
-    ...(au > 0 ? [`buitenlucht ${autoVia() === 'rooster' ? 'via roosters' : 'automatisch'} ${nv(au, 0)}`] : []),
-    ...a.tin.map(t => `uit ${esc(t.room.name)} ${nv(t.q, 0)}`)
+    tt('toevoer {q}', { q: nv(room.sup, 0) }),
+    ...(au > 0
+      ? [
+          autoVia() === 'rooster'
+            ? tt('buitenlucht via roosters {q}', { q: nv(au, 0) })
+            : tt('buitenlucht automatisch {q}', { q: nv(au, 0) })
+        ]
+      : []),
+    ...a.tin.map(t => tt('uit {r} {q}', { r: esc(t.room.name), q: nv(t.q, 0) }))
   ];
-  if (a.rest > 0) ins.push(`aanvulling ${nv(a.rest, 0)}`);
-  const outs = [`afzuiging ${nv(room.ext, 0)}`, ...a.tout.map(t => `naar ${esc(t.room.name)} ${nv(t.q, 0)}`)];
-  return `<label class="f" for="f-room-flow">Lucht stroomt over naar<select class="in" id="f-room-flow" data-f="room.flowTo">${flowOptions(room, room.flowTo)}</select></label>
-  <div class="det">Lucht in: ${ins.join(' + ')} = ${nv(a.inn + a.rest, 0)} m³/h<br>Lucht uit: ${outs.join(' + ')} = ${nv(a.out, 0)} m³/h</div>
+  if (a.rest > 0) ins.push(tt('aanvulling {q}', { q: nv(a.rest, 0) }));
+  const outs = [
+    tt('afzuiging {q}', { q: nv(room.ext, 0) }),
+    ...a.tout.map(t => tt('naar {r} {q}', { r: esc(t.room.name), q: nv(t.q, 0) }))
+  ];
+  return `<label class="f" for="f-room-flow">${tt('Lucht stroomt over naar')}<select class="in" id="f-room-flow" data-f="room.flowTo">${flowOptions(room, room.flowTo)}</select></label>
+  <div class="det">${tt('Lucht in')}: ${ins.join(' + ')} = ${nv(a.inn + a.rest, 0)} m³/h<br>${tt('Lucht uit')}: ${outs.join(' + ')} = ${nv(a.out, 0)} m³/h</div>
   ${
     a.surplus - au > 1
       ? `<div class="warnbox">Er komt ${nv(a.surplus, 0)} m³/h meer binnen dan er weggaat (in: ${ins.join(' + ')}; uit: ${outs.join(' + ')}). ${
           room.flowTo
-            ? 'Controleer de handmatige overstroom onder Ventilatie.'
+            ? tt('Controleer de handmatige overstroom onder Ventilatie.')
             : `Kies hierboven bij <i>Lucht stroomt over naar</i> waar de rest heen gaat${a.tout.length ? '. Dat werkt samen met de handmatige overstroom: die ruimte krijgt automatisch wat er overblijft' : ''}.`
         }</div>`
       : ''
@@ -217,16 +226,16 @@ function transferRow(t) {
           : '';
       })
       .join('');
-  return `<div class="matrow" style="flex-wrap:nowrap"><select class="in" style="flex:1 1 0;min-width:0" id="f-tr-${t.id}-f" data-f="tr.${t.id}.from" aria-label="Van ruimte">${opts(t.from)}</select><span class="note">→</span>
-    <select class="in" style="flex:1 1 0;min-width:0" id="f-tr-${t.id}-t" data-f="tr.${t.id}.to" aria-label="Naar ruimte">${opts(t.to)}</select>
-    <span class="mmwrap"><input class="in num" style="width:52px" id="f-tr-${t.id}-q" data-f="tr.${t.id}.q" inputmode="decimal" value="${nv(t.q, 0)}" aria-label="Debiet in m³/h">m³/h</span>
-    <button class="xbtn" data-act="deltr" data-t="${t.id}" aria-label="Overstroom verwijderen">✕</button></div>`;
+  return `<div class="matrow" style="flex-wrap:nowrap"><select class="in" style="flex:1 1 0;min-width:0" id="f-tr-${t.id}-f" data-f="tr.${t.id}.from" aria-label="${tt('Van ruimte')}">${opts(t.from)}</select><span class="note">→</span>
+    <select class="in" style="flex:1 1 0;min-width:0" id="f-tr-${t.id}-t" data-f="tr.${t.id}.to" aria-label="${tt('Naar ruimte')}">${opts(t.to)}</select>
+    <span class="mmwrap"><input class="in num" style="width:52px" id="f-tr-${t.id}-q" data-f="tr.${t.id}.q" inputmode="decimal" value="${nv(t.q, 0)}" aria-label="${tt('Debiet in m³/h')}">m³/h</span>
+    <button class="xbtn" data-act="deltr" data-t="${t.id}" aria-label="${tt('Overstroom verwijderen')}">✕</button></div>`;
 }
 function viewVent() {
   const S = P.settings;
-  let h = `<div class="sec"><h2>Ventilatie</h2><p class="note">Kies het ventilatiesysteem en vul per ruimte de luchthoeveelheden in. Dat kan hieronder in één overzicht, of per ruimte onder Selectie.</p></div>
+  let h = `<div class="sec"><h2>${tt('Ventilatie')}</h2><p class="note">Kies het ventilatiesysteem en vul per ruimte de luchthoeveelheden in. Dat kan hieronder in één overzicht, of per ruimte onder Selectie.</p></div>
   ${ventSettingsHtml()}
-  <div class="sec"><h3>Debieten per ruimte</h3><div class="tablewrap"><table class="calc"><thead><tr><th>Ruimte</th><th>θi</th><th>${S.ventSys === 'D' ? 'Inblaas' : 'Toevoer'} m³/h</th><th>Afzuig m³/h</th><th>Stroomt naar</th><th>Over&shy;stroom in/uit</th><th>Φ W</th></tr></thead><tbody>`;
+  <div class="sec"><h3>${tt('Debieten per ruimte')}</h3><div class="tablewrap"><table class="calc"><thead><tr><th>${tt('Ruimte')}</th><th>θi</th><th>${S.ventSys === 'D' ? tt('Inblaas') : tt('Toevoer')} m³/h</th><th>${tt('Afzuig m³/h')}</th><th>${tt('Stroomt naar')}</th><th>${tt('Over&shy;stroom in/uit')}</th><th>Φ W</th></tr></thead><tbody>`;
   P.floors.forEach(f => {
     const rs = P.rooms.filter(r => r.floorId === f.id && ventRoom(r));
     if (!rs.length) return;
@@ -242,13 +251,13 @@ function viewVent() {
             ? `<small>${nv(a.rest, 0)} m³/h aanvulling uit woning</small>`
             : '';
       h += `<tr><td><button class="crumb" data-act="selroom" data-r="${r.id}">${esc(r.name)}</button>${st}</td><td>${nv(r.temp, 1)}</td>
-      <td><input class="in num" style="width:56px" id="f-vr-${r.id}-s" data-f="vr.${r.id}.sup" inputmode="decimal" value="${nv(r.sup, 0)}" aria-label="${S.ventSys === 'D' ? 'Inblaas' : 'Toevoer'} ${esc(r.name)}">${autoSup(r) > 0 ? `<small>+ ${nv(autoSup(r), 0)} ${autoVia() === 'rooster' ? 'via roosters' : 'automatisch'}</small>` : ''}</td>
+      <td><input class="in num" style="width:56px" id="f-vr-${r.id}-s" data-f="vr.${r.id}.sup" inputmode="decimal" value="${nv(r.sup, 0)}" aria-label="${S.ventSys === 'D' ? tt('Inblaas') : tt('Toevoer')} ${esc(r.name)}">${autoSup(r) > 0 ? `<small>+ ${nv(autoSup(r), 0)} ${autoVia() === 'rooster' ? 'via roosters' : 'automatisch'}</small>` : ''}</td>
       <td><input class="in num" style="width:56px" id="f-vr-${r.id}-e" data-f="vr.${r.id}.ext" inputmode="decimal" value="${nv(r.ext, 0)}" aria-label="Afzuiging ${esc(r.name)}"></td><td><select class="in" style="min-width:90px" id="f-vr-${r.id}-to" data-f="vr.${r.id}.flowTo" aria-label="Lucht van ${esc(r.name)} stroomt naar">${flowOptions(r, r.flowTo)}</select></td><td style="white-space:nowrap">${nv(a.qin, 0)}/${nv(a.qout, 0)}</td><td id="vphi-${r.id}">${fmtW(c.vent)}</td></tr>`;
     });
   });
   h += `</tbody></table></div></div>
   <div class="sec"><p class="note">Bij <i>Stroomt naar</i> kies je per ruimte waar de lucht heen gaat, via een spleet onder de deur, een overstroomrooster of een open verbinding (bijvoorbeeld slaapkamer → overloop → badkamer). Hoeveel het is, rekent de app zelf uit: wat er na de afzuiging in die ruimte overblijft, plus wat er uit andere ruimtes binnenkomt. De ontvangende ruimte rekent met de temperatuur van de ruimte waar de lucht vandaan komt. De pijlen in de tekening laten de luchtstromen zien.</p></div>
-  <div class="sec"><h3>Handmatige overstroom (geavanceerd)</h3><p class="note">Voor een vaste aftakking, bijvoorbeeld als lucht uit de hal naar twee ruimtes gaat: vul hier de vaste hoeveelheid in (hal → toilet 20 m³/h) en kies bij <i>Stroomt naar</i> de ruimte die de rest krijgt (hal → woonkamer). Die krijgt dan automatisch wat er overblijft. Gaat er uit een ruimte meer lucht weg dan er binnenkomt, dan rekent de app het verschil als lucht uit de woning op ${nv(S.tRet, 1)} °C.</p>
+  <div class="sec"><h3>${tt('Handmatige overstroom (geavanceerd)')}</h3><p class="note">Voor een vaste aftakking, bijvoorbeeld als lucht uit de hal naar twee ruimtes gaat: vul hier de vaste hoeveelheid in (hal → toilet 20 m³/h) en kies bij <i>Stroomt naar</i> de ruimte die de rest krijgt (hal → woonkamer). Die krijgt dan automatisch wat er overblijft. Gaat er uit een ruimte meer lucht weg dan er binnenkomt, dan rekent de app het verschil als lucht uit de woning op ${nv(S.tRet, 1)} °C.</p>
   ${(P.transfers || []).map(transferRow).join('') || '<p class="note">Geen handmatige overstroom.</p>'}
   <div class="row"><button class="btn small" data-act="addtr" ${P.rooms.length < 2 ? 'disabled' : ''}>+ Handmatige overstroom</button></div></div>`;
   return h;
@@ -256,39 +265,39 @@ function viewVent() {
 function viewSet() {
   const S = P.settings;
   const list = Object.values(all).sort((a, b) => (b.updatedAt || 0) - (a.updatedAt || 0));
-  return `<div class="sec"><h2>Project</h2><label class="f" for="f-proj-name">Projectnaam<input class="in" id="f-proj-name" data-f="proj.name" value="${esc(P.name)}"></label></div>
-  <div class="sec"><h3>Verdiepingen</h3><p class="note">Van onder naar boven. Boven de tekening kies je welke verdieping lichtgrijs als ondergrond staat; standaard is dat de verdieping eronder.</p>
+  return `<div class="sec"><h2>${tt('Project')}</h2><label class="f" for="f-proj-name">${tt('Projectnaam')}<input class="in" id="f-proj-name" data-f="proj.name" value="${esc(P.name)}"></label></div>
+  <div class="sec"><h3>${tt('Verdiepingen')}</h3><p class="note">Van onder naar boven. Boven de tekening kies je welke verdieping lichtgrijs als ondergrond staat; standaard is dat de verdieping eronder.</p>
     ${P.floors
       .map((f, i) => {
         const n = P.rooms.filter(r => r.floorId === f.id).length;
-        return `<div class="row"><div class="lmove"><button data-act="floormove" data-f="${f.id}" data-dir="1" aria-label="Hoger" ${i === P.floors.length - 1 ? 'disabled' : ''}>▲</button><button data-act="floormove" data-f="${f.id}" data-dir="-1" aria-label="Lager" ${i === 0 ? 'disabled' : ''}>▼</button></div>
-      <input class="in grow" id="f-fl-${f.id}" data-f="fl.${f.id}.name" value="${esc(f.name)}" aria-label="Naam verdieping"><span class="note">${n} ruimte${n === 1 ? '' : 's'}</span>
+        return `<div class="row"><div class="lmove"><button data-act="floormove" data-f="${f.id}" data-dir="1" aria-label="${tt('Hoger')}" ${i === P.floors.length - 1 ? 'disabled' : ''}>▲</button><button data-act="floormove" data-f="${f.id}" data-dir="-1" aria-label="${tt('Lager')}" ${i === 0 ? 'disabled' : ''}>▼</button></div>
+      <input class="in grow" id="f-fl-${f.id}" data-f="fl.${f.id}.name" value="${esc(f.name)}" aria-label="${tt('Naam verdieping')}"><span class="note">${n} ruimte${n === 1 ? '' : 's'}</span>
       <button class="xbtn" data-act="delfloor" data-f="${f.id}" ${P.floors.length < 2 ? 'disabled title="Er moet minstens één verdieping blijven"' : `title="${esc(f.name)} verwijderen${n ? ' met ' + n + (n === 1 ? ' ruimte' : ' ruimtes') : ''} (ongedaan maken kan)"`} aria-label="Verwijder ${esc(f.name)}">✕</button></div>`;
       })
       .reverse()
       .join('')}
-    <div class="row"><button class="btn small" data-act="addfloor">+ Verdieping</button>${P.floors[0] && P.floors[0].below ? '' : '<button class="btn small" data-act="addbelow" data-k="kruip">+ Kruipruimte</button><button class="btn small" data-act="addbelow" data-k="kelder">+ Kelder</button>'}</div>
+    <div class="row"><button class="btn small" data-act="addfloor">${tt('+ Verdieping')}</button>${P.floors[0] && P.floors[0].below ? '' : '<button class="btn small" data-act="addbelow" data-k="kruip">+ Kruipruimte</button><button class="btn small" data-act="addbelow" data-k="kelder">+ Kelder</button>'}</div>
     <p class="note">Een kruipruimte of kelder komt onder de laagste verdieping. Ruimtes daar zijn onverwarmd: ze tellen niet mee in het warmteverlies, maar de vloer erboven rekent met hun temperatuur. Je kunt er ook leidingen, de warmtepomp of een boilervat tekenen.</p></div>
   ${bgPanelHtml()}
-  <div class="sec"><h3>Rekenwaarden</h3><div class="fields">
-    ${numField('f-s-te', 'set.te', 'Buitentemperatuur θe', '°C', S.te, 1)}${numField('f-s-tg', 'set.tGround', 'Grond / kruipruimte', '°C', S.tGround, 1)}
-    ${numField('f-s-tu', 'set.tUnheated', 'Onverwarmde ruimte', '°C', S.tUnheated, 1)}${numField('f-s-tn', 'set.tNeighbour', 'Buurwoning', '°C', S.tNeighbour, 1)}
-    ${numField('f-s-du', 'set.dU', 'Koudebrugtoeslag ΔU', 'W/m²K', S.dU, 3)}${numField('f-s-h', 'set.height', 'Standaard hoogte', 'm', S.height, 2)}</div>
-    <p class="note">ΔU geldt voor delen die aan buiten, grond of een onverwarmde ruimte grenzen. Ventilatiesysteem, WTW en infiltratie stel je in onder <button class="crumb" data-act="gotab" data-tab="vent">Ventilatie</button>.</p></div>
-  <div class="sec"><h3>Vloeren en plafonds</h3><p class="note">Met <i>Automatisch</i> leidt de app uit de tekening af welke ruimtes onder een vloer en boven een plafond liggen.</p>
-    <div class="row"><button class="btn small" data-act="autoall">Alle vloeren en plafonds op automatisch</button></div></div>
-  <div class="sec"><h3>Tekenen</h3><div class="fields">${numField('f-s-snap', 'set.snap', 'Snapraster', 'm', S.snap, 3)}${numField('f-s-mw', 'set.maxWall', 'Max. wanddikte aangrenzing', 'm', S.maxWall, 2)}</div>
+  <div class="sec"><h3>${tt('Rekenwaarden')}</h3><div class="fields">
+    ${numField('f-s-te', 'set.te', tt('Buitentemperatuur θe'), '°C', S.te, 1)}${numField('f-s-tg', 'set.tGround', tt('Grond / kruipruimte'), '°C', S.tGround, 1)}
+    ${numField('f-s-tu', 'set.tUnheated', tt('Onverwarmde ruimte'), '°C', S.tUnheated, 1)}${numField('f-s-tn', 'set.tNeighbour', tt('Buurwoning'), '°C', S.tNeighbour, 1)}
+    ${numField('f-s-du', 'set.dU', tt('Koudebrugtoeslag ΔU'), 'W/m²K', S.dU, 3)}${numField('f-s-h', 'set.height', tt('Standaard hoogte'), 'm', S.height, 2)}</div>
+    <p class="note">ΔU geldt voor delen die aan buiten, grond of een onverwarmde ruimte grenzen. Ventilatiesysteem, WTW en infiltratie stel je in onder <button class="crumb" data-act="gotab" data-tab="vent">${tt('Ventilatie')}</button>.</p></div>
+  <div class="sec"><h3>${tt('Vloeren en plafonds')}</h3><p class="note">Met <i>Automatisch</i> leidt de app uit de tekening af welke ruimtes onder een vloer en boven een plafond liggen.</p>
+    <div class="row"><button class="btn small" data-act="autoall">${tt('Alle vloeren en plafonds op automatisch')}</button></div></div>
+  <div class="sec"><h3>${tt('Tekenen')}</h3><div class="fields">${numField('f-s-snap', 'set.snap', tt('Snapraster'), 'm', S.snap, 3)}${numField('f-s-mw', 'set.maxWall', tt('Max. wanddikte aangrenzing'), 'm', S.maxWall, 2)}</div>
     <p class="note">Teken ruimtes hart-op-hart (wanden vallen samen) of op binnenmaat. Twee evenwijdige wanden binnen de maximale wanddikte gelden als gedeelde wand.</p></div>
-  <div class="sec"><h3>Projecten</h3>${list.map(p => `<button class="linkrow" data-act="openproj" data-p="${p.id}"><span>${esc(p.name)}${p.id === P.id ? ' <span class="note">· geopend</span>' : ''}</span><span class="note">${p.rooms.length} ruimte${p.rooms.length === 1 ? '' : 's'}</span></button>`).join('')}
-    <div class="row"><button class="btn small" data-act="newproj">+ Leeg project</button><button class="btn small" data-act="dupproj">Kopie maken</button><button class="btn small" data-act="import">Importeren (.json)</button><button class="btn small" data-act="export">Exporteren (.json)</button></div>
-    <div class="row"><button class="btn small" data-act="csv">Warmteverlies als CSV</button><button class="btn small" data-act="export-hljs">Exporteren naar heatlossjs</button></div>
+  <div class="sec"><h3>${tt('Projecten')}</h3>${list.map(p => `<button class="linkrow" data-act="openproj" data-p="${p.id}"><span>${esc(p.name)}${p.id === P.id ? ' <span class="note">· geopend</span>' : ''}</span><span class="note">${p.rooms.length} ruimte${p.rooms.length === 1 ? '' : 's'}</span></button>`).join('')}
+    <div class="row"><button class="btn small" data-act="newproj">${tt('+ Leeg project')}</button><button class="btn small" data-act="dupproj">${tt('Kopie maken')}</button><button class="btn small" data-act="import">${tt('Importeren (.json)')}</button><button class="btn small" data-act="export">${tt('Exporteren (.json)')}</button></div>
+    <div class="row"><button class="btn small" data-act="csv">${tt('Warmteverlies als CSV')}</button><button class="btn small" data-act="export-hljs">${tt('Exporteren naar heatlossjs')}</button></div>
     <p class="note">Het heatlossjs-bestand open je in <a href="https://github.com/trystanLea/heatlossjs" target="_blank" rel="noopener">heatlossjs</a> met Open. Daar kun je radiatoren, vloerverwarming en de warmtepomp doorrekenen. De tekening zit in het bestand: importeer je het hier weer, dan komt alles terug en worden in heatlossjs gewijzigde temperaturen en U-waarden overgenomen. Een heatlossjs-bestand zonder tekening levert alleen de constructietypen op.</p>
-    <div class="row">${confirmDel ? `<span class="note">“${esc(P.name)}” definitief verwijderen?</span><button class="btn small danger" data-act="delproj-yes">Ja, verwijderen</button><button class="btn small" data-act="delproj-no">Annuleren</button>` : `<button class="btn small danger" data-act="delproj" ${list.length < 2 ? 'disabled title="Er moet minstens één project blijven"' : ''}>Project verwijderen</button>`}</div>
+    <div class="row">${confirmDel ? `<span class="note">“${esc(P.name)}” definitief verwijderen?</span><button class="btn small danger" data-act="delproj-yes">${tt('Ja, verwijderen')}</button><button class="btn small" data-act="delproj-no">${tt('Annuleren')}</button>` : `<button class="btn small danger" data-act="delproj" ${list.length < 2 ? 'disabled title="Er moet minstens één project blijven"' : ''}>Project verwijderen</button>`}</div>
     <p class="note" id="store-note">${storeNote()}</p></div>
   ${shareHtml()}
   ${
     GOATCOUNTER_CODE
-      ? `<div class="sec"><h3>Statistiek</h3><label class="chk"><input type="checkbox" id="f-stats" data-f="stats.on" ${statsOptOut() ? '' : 'checked'}> Anoniem meetellen in de bezoekersstatistiek</label>
+      ? `<div class="sec"><h3>${tt('Statistiek')}</h3><label class="chk"><input type="checkbox" id="f-stats" data-f="stats.on" ${statsOptOut() ? '' : 'checked'}> ${tt('Anoniem meetellen in de bezoekersstatistiek')}</label>
     <p class="note">De app telt anoniem hoe vaak hij wordt bezocht en welke functies (zoals het rapport of exporteren) worden gebruikt, met <a href="https://www.goatcounter.com" target="_blank" rel="noopener">GoatCounter</a>: zonder cookies en zonder persoonsgegevens. Je projecten en tekeningen blijven altijd in je eigen browser en worden nooit verstuurd. Met "Do Not Track" in je browser wordt er ook niets geteld.</p></div>`
       : ''
   }`;
@@ -305,7 +314,7 @@ function resBadge() {
     n = 0;
   }
   b.classList.toggle('warn', n > 0);
-  b.title = n ? 'Er staan aandachtspunten onder Resultaten' : '';
+  b.title = n ? tt('Er staan aandachtspunten onder Resultaten') : '';
 }
 // long explanations in the panel: the first sentence stays, the rest goes behind "Meer uitleg" (the report and the
 // manual keep the whole text). Warnings and the explanation boxes behind an (i) are left alone.
@@ -331,7 +340,7 @@ function foldNotes(root) {
     d.className = 'fold inl';
     d.dataset.fold = id;
     if (OPEN_FOLDS.has(id)) d.open = true;
-    d.innerHTML = '<summary>Meer uitleg</summary>';
+    d.innerHTML = `<summary>${tt('Meer uitleg')}</summary>`;
     body.className = 'note';
     let x = rest;
     while (x) {
@@ -400,7 +409,7 @@ function renderHeader() {
     .map(p => `<option value="${p.id}" ${p.id === P.id ? 'selected' : ''}>${esc(p.name)}</option>`)
     .join('')
     .concat(
-      `<option disabled>──────────</option><option value="act:newproj">+ Leeg project</option><option value="act:import">Importeren (.json)…</option>`
+      `<option disabled>──────────</option><option value="act:newproj">${tt('+ Leeg project')}</option><option value="act:import">${tt('Importeren (.json)…')}</option>`
     );
   updateUndoBtns();
 }
@@ -495,7 +504,7 @@ const FIELDS = {
         }
       }
       if (clipAbove(room)) {
-        toast('De vide is uitgeknipt uit de ruimtes op de verdieping(en) erboven.');
+        toast(tt('De vide is uitgeknipt uit de ruimtes op de verdieping(en) erboven.'));
         renderAll();
       }
       return true;
@@ -509,7 +518,7 @@ const FIELDS = {
         room.height = r3(room.height * (l[1] - l[0] + 1));
       }
       if (clipAbove(room)) {
-        toast('De vide is uitgeknipt uit de ruimtes op de verdieping(en) erboven.');
+        toast(tt('De vide is uitgeknipt uit de ruimtes op de verdieping(en) erboven.'));
         renderAll();
       }
       return true;
@@ -653,7 +662,7 @@ const FIELDS = {
       const i = floorIdx(v),
         o = floorIdx(k === 'from' ? rs.to : rs.from);
       if (i < 0 || i === o) {
-        toast('Een stijgleiding loopt over minstens twee verdiepingen.');
+        toast(tt('Een stijgleiding loopt over minstens twee verdiepingen.'));
         renderPanel();
         return false;
       }
@@ -1113,7 +1122,8 @@ const FIELDS = {
       const n = num(v);
       const max = k === 'rh' ? 3000 : 6000; // tall vertical radiators go up to 2 m and more
       if (n == null || n < 100 || n > max) {
-        if (final && n != null) toast(`${k === 'rh' ? 'Hoogte' : 'Lengte'} moet tussen 100 en ${fmtW(max)} mm liggen.`);
+        if (final && n != null)
+          toast(`${k === 'rh' ? tt('Hoogte') : tt('Lengte')} moet tussen 100 en ${fmtW(max)} mm liggen.`);
         return false;
       }
       em[k] = n;
@@ -1157,7 +1167,8 @@ const FIELDS = {
       const n = num(v),
         max = k === 'rh' ? 3000 : 6000;
       if (n == null || n < 100 || n > max) {
-        if (final && n != null) toast(`${k === 'rh' ? 'Hoogte' : 'Lengte'} moet tussen 100 en ${fmtW(max)} mm liggen.`);
+        if (final && n != null)
+          toast(`${k === 'rh' ? tt('Hoogte') : tt('Lengte')} moet tussen 100 en ${fmtW(max)} mm liggen.`);
         return false;
       }
       u[k] = n;
@@ -1216,8 +1227,8 @@ function applyField(el, final) {
     setStatsOptOut(!el.checked);
     toast(
       el.checked
-        ? 'Bedankt! Bezoeken worden weer anoniem geteld.'
-        : 'Je bezoeken worden niet meer geteld (in deze browser).'
+        ? tt('Bedankt! Bezoeken worden weer anoniem geteld.')
+        : tt('Je bezoeken worden niet meer geteld (in deze browser).')
     );
     return;
   }
@@ -1446,7 +1457,10 @@ const ACTIONS = {
     validateSel();
     markDirty();
     renderAll();
-    toast(n ? `${n} ${n > 1 ? 'wanddelen staan' : 'wanddeel staat'} nu op Buurwoning.` : 'Er is niets veranderd.', !!n);
+    toast(
+      n ? `${n} ${n > 1 ? 'wanddelen staan' : 'wanddeel staat'} nu op Buurwoning.` : tt('Er is niets veranderd.'),
+      !!n
+    );
   },
   addri(b, room) {
     if (!room) return;
@@ -1457,11 +1471,11 @@ const ACTIONS = {
     const n = room.roof.items.filter(x => x.kind === (raam ? 'raam' : 'kapel')).length + 1;
     room.roof.items.push(
       raam
-        ? { id: rid(), kind: 'raam', name: 'Dakraam ' + n, slope: 0, w: 0.78, h: 1.4, cid: defaultCid('raam') }
+        ? { id: rid(), kind: 'raam', name: tt('Dakraam ') + n, slope: 0, w: 0.78, h: 1.4, cid: defaultCid('raam') }
         : {
             id: rid(),
             kind: 'kapel',
-            name: 'Dakkapel ' + n,
+            name: tt('Dakkapel ') + n,
             slope: 0,
             w: 2.4,
             hf: 1.5,
@@ -1577,7 +1591,7 @@ const ACTIONS = {
     const em = {
       id: rid(),
       kind: 'vv',
-      name: 'Vloerverwarming' + (n > 1 ? ' ' + n : ''),
+      name: tt('Vloerverwarming') + (n > 1 ? ' ' + n : ''),
       pts,
       spacing: 15,
       cover: 'tegels',
@@ -1615,7 +1629,7 @@ const ACTIONS = {
       to: P.floors[Math.max(fi, oi)].id,
       mat: pp.mat,
       dn: pp.dn,
-      name: 'Stijgleiding ' + (P.risers.length + 1),
+      name: tt('Stijgleiding ') + (P.risers.length + 1),
       ...(pp.hidden ? { hidden: true } : {})
     };
     P.risers.push(rs);
@@ -1636,7 +1650,7 @@ const ACTIONS = {
     sel = null;
     markDirty();
     renderAll();
-    toast('Leiding verwijderd.', true);
+    toast(tt('Leiding verwijderd.'), true);
   },
   autoall() {
     pushUndo();
@@ -1652,7 +1666,9 @@ const ACTIONS = {
     markDirty();
     renderAll();
     toast(
-      n ? `${n} vloeren en plafonds staan nu op automatisch.` : 'Alle vloeren en plafonds stonden al op automatisch.',
+      n
+        ? `${n} vloeren en plafonds staan nu op automatisch.`
+        : tt('Alle vloeren en plafonds stonden al op automatisch.'),
       !!n
     );
   },
@@ -1734,11 +1750,11 @@ const ACTIONS = {
     const sg = selSeg();
     if (!sg) return;
     pushUndo();
-    const o = opening('Raam ' + (sg.openings.length + 1), 1.2, 1.4, defaultCid('raam'));
+    const o = opening(tt('Raam ') + (sg.openings.length + 1), 1.2, 1.4, defaultCid('raam'));
     sg.openings.push(o);
     const m = mirrorPartner(room, sel.w, sel.s);
     if (m) {
-      o.name = 'Binnendeur ' + sg.openings.length;
+      o.name = tt('Binnendeur ') + sg.openings.length;
       o.w = 0.9;
       o.h = 2.1;
       o.lk = rid();
@@ -1772,7 +1788,7 @@ const ACTIONS = {
     isolatePartners(room, sel.w, sel.s).forEach(p => (p.o.walls[p.k].segs[p.jj].cid = sg.cid));
     markDirty();
     renderAll();
-    toast('Constructie overgenomen in de aangrenzende ruimte.');
+    toast(tt('Constructie overgenomen in de aangrenzende ruimte.'));
   },
   alignseg(_b, room) {
     const sg = selSeg();
@@ -1795,7 +1811,7 @@ const ACTIONS = {
     );
     markDirty();
     renderAll();
-    toast('Wand gesplitst op de grens met de aangrenzende ruimte.');
+    toast(tt('Wand gesplitst op de grens met de aangrenzende ruimte.'));
   },
   addcon(b) {
     pushUndo();
@@ -1873,7 +1889,7 @@ const ACTIONS = {
   },
   addmat() {
     pushUndo();
-    const m = { id: rid(), name: 'Nieuw materiaal', type: 'lambda', lambda: 0.04, R: 0, color: '#BBBBBB' };
+    const m = { id: rid(), name: tt('Nieuw materiaal'), type: 'lambda', lambda: 0.04, R: 0, color: '#BBBBBB' };
     P.materials.push(m);
     OPEN_FOLDS.add('mats');
     markDirty();
@@ -1903,12 +1919,12 @@ const ACTIONS = {
     exportCsv();
   },
   newproj() {
-    const p = emptyProject('Nieuw project');
+    const p = emptyProject(tt('Nieuw project'));
     all[p.id] = p;
     openProject(p.id);
     tab = 'set';
     renderAll();
-    toast('Leeg project aangemaakt. De constructies van het voorbeeld zijn meegekopieerd.');
+    toast(tt('Leeg project aangemaakt. De constructies van het voorbeeld zijn meegekopieerd.'));
     markDirty();
   },
   dupproj() {
@@ -1920,7 +1936,7 @@ const ACTIONS = {
     openProject(p.id);
     markDirty();
     renderAll();
-    toast('Kopie gemaakt.');
+    toast(tt('Kopie gemaakt.'));
   },
   openproj(b) {
     openProject(b.dataset.p);
@@ -1943,7 +1959,7 @@ const ACTIONS = {
     openProject(next.id);
     saveLocal();
     renderAll();
-    toast('Project verwijderd.');
+    toast(tt('Project verwijderd.'));
   },
   import() {
     $('file-in').click();
@@ -2027,7 +2043,7 @@ const ACTIONS = {
     hpList = null;
     hpErr = '';
     loadHpList();
-    toast('Standaardlijst met warmtepompen teruggezet.');
+    toast(tt('Standaardlijst met warmtepompen teruggezet.'));
   }
 };
 ACTIONS['selseg'] = ACTIONS['selroom'];

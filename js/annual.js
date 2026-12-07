@@ -180,10 +180,10 @@ function savingHtml(c, save, rep) {
   const D = savingCalc(c, save);
   if (!D || D.heat <= 0) return '';
   const eur = v => '€ ' + fmt(v, 0);
-  return `<div class="tablewrap"><table class="calc savtab"><thead><tr><th>Besparing per jaar</th><th></th><th></th></tr></thead><tbody>
-    <tr><td>Warmtevraag<small>voor verwarming, gemiddeld jaar</small></td><td>${fmt(D.heat, 0)} kWh</td><td></td></tr>
-    <tr><td>Met een cv-ketel<small>gas × € ${fmt(priceGas(), 3)}</small></td><td>${fmt(D.gas, 0)} m³</td><td>${eur(D.eurGas)}</td></tr>
-    ${D.hp ? `<tr><td>Met de warmtepomp<small>${esc(D.hp.merk)} ${esc(D.hp.model)}, stroom × € ${fmt(priceEl(), 3)}</small></td><td>${fmt(D.el, 0)} kWh</td><td>${eur(D.eurEl)}</td></tr>` : ''}
+  return `<div class="tablewrap"><table class="calc savtab"><thead><tr><th>${tt('Besparing per jaar')}</th><th></th><th></th></tr></thead><tbody>
+    <tr><td>${tt('Warmtevraag')}<small>voor verwarming, gemiddeld jaar</small></td><td>${fmt(D.heat, 0)} kWh</td><td></td></tr>
+    <tr><td>${tt('Met een cv-ketel')}<small>gas × € ${fmt(priceGas(), 3)}</small></td><td>${fmt(D.gas, 0)} m³</td><td>${eur(D.eurGas)}</td></tr>
+    ${D.hp ? `<tr><td>${tt('Met de warmtepomp')}<small>${esc(D.hp.merk)} ${esc(D.hp.model)}, stroom × € ${fmt(priceEl(), 3)}</small></td><td>${fmt(D.el, 0)} kWh</td><td>${eur(D.eurEl)}</td></tr>` : ''}
     </tbody></table></div><p class="note">Het verschil in jaarverbruik zonder en met de aangevinkte maatregelen, zonder warm tapwater.${D.hp ? '' : rep ? '' : ' Kies onder <button class="crumb" data-act="gotab" data-tab="wp">Warmtepomp</button> een warmtepomp om ook de besparing op stroom te zien.'}</p>`;
 }
 
@@ -191,7 +191,7 @@ function savingHtml(c, save, rep) {
 function gridField(S) {
   const ops = Object.entries(GRID.gas || {});
   if (!ops.length) return '';
-  return `<label class="f" for="f-s-gnet">Netbeheerder gas <span class="u">vult vaste kosten in</span><select class="in" id="f-s-gnet" data-f="set.gasNet"><option value="">Zelf invullen</option>${ops
+  return `<label class="f" for="f-s-gnet">${tt('Netbeheerder gas')} <span class="u">${tt('vult vaste kosten in')}</span><select class="in" id="f-s-gnet" data-f="set.gasNet"><option value="">${tt('Zelf invullen')}</option>${ops
     .map(
       ([k, g]) =>
         `<option value="${esc(k)}" ${S.gasNet === k ? 'selected' : ''}>${esc(g.naam)} (€ ${fmt(+g.perJaar, 0)})</option>`
@@ -205,33 +205,33 @@ function annualHtml(c, rep) {
     hp = curHp(c),
     R = annualCalc(c, hp),
     kwh = v => fmt(v, 0) + ' kWh';
-  let h = `<div class="sec"><h3>Jaarverbruik</h3>
-    <p class="note">Een schatting voor een gemiddeld jaar bij weerstation ${esc(climate().naam)}${climate().jaren ? ` (KNMI, ${esc(climate().jaren)})` : ''}${hp ? `, met de ${esc(hp.merk)} ${esc(hp.model)} die onder <button class="crumb" data-act="gotab" data-tab="wp">Warmtepomp</button> is gekozen` : ''}. ${S.dhwOn ? 'Verwarming en warm tapwater' : 'Alleen ruimteverwarming (warm tapwater staat uit)'}; nachtverlaging en je eigen stookgedrag zitten er niet in.</p>`;
+  let h = `<div class="sec"><h3>${tt('Jaarverbruik')}</h3>
+    <p class="note">Een schatting voor een gemiddeld jaar bij weerstation ${esc(climate().naam)}${climate().jaren ? ` (KNMI, ${esc(climate().jaren)})` : ''}${hp ? `, met de ${esc(hp.merk)} ${esc(hp.model)} die onder <button class="crumb" data-act="gotab" data-tab="wp">${tt('Warmtepomp')}</button> is gekozen` : ''}. ${S.dhwOn ? tt('Verwarming en warm tapwater') : tt('Alleen ruimteverwarming (warm tapwater staat uit)')}; nachtverlaging en je eigen stookgedrag zitten er niet in.</p>`;
   if (R.heat <= 0) return h + `<p class="note">Geen warmtevraag boven de stookgrens.</p></div>`;
-  h += `<div class="kcard"><div class="kh"><span>Warmtevraag per jaar</span><b>${kwh(R.heat)}</b></div><span class="note">Voor verwarming. Zoveel warmte als ${fmt(R.gasHeat, 0)} m³ gas in een cv-ketel met ${fmt(S.etaGas * 100, 0)}% rendement.${R.dhw ? ` Daarbij komt ${kwh(R.dhwHeat)} voor warm tapwater (${fmt(S.dhwPers, 0)} ${+S.dhwPers === 1 ? 'bewoner' : 'bewoners'}, met het warmhoudverlies van de boiler).` : ''}</span></div>`;
+  h += `<div class="kcard"><div class="kh"><span>${tt('Warmtevraag per jaar')}</span><b>${kwh(R.heat)}</b></div><span class="note">Voor verwarming. Zoveel warmte als ${fmt(R.gasHeat, 0)} m³ gas in een cv-ketel met ${fmt(S.etaGas * 100, 0)}% rendement.${R.dhw ? ` Daarbij komt ${kwh(R.dhwHeat)} voor warm tapwater (${fmt(S.dhwPers, 0)} ${+S.dhwPers === 1 ? 'bewoner' : 'bewoners'}, met het warmhoudverlies van de boiler).` : ''}</span></div>`;
   h += `<div class="tablewrap"><table class="calc"><tbody>`;
   if (hp) {
     h += `<tr><td>Stroom voor de warmtepomp${R.dhwEl > 0 ? `<small>verwarming ${kwh(R.elHeat)}, warm tapwater ${kwh(R.dhwEl)}</small>` : ''}</td><td>${kwh(R.el)}</td></tr>
       ${
         R.backup - R.backupCold > 0.5
-          ? `<tr class="miss"><td>Waarvan elektrische bijverwarming<small>de warmtepomp is te klein op de koudste dagen</small></td><td>${kwh(R.backup)}</td></tr>`
+          ? `<tr class="miss"><td>${tt('Waarvan elektrische bijverwarming')}<small>de warmtepomp is te klein op de koudste dagen</small></td><td>${kwh(R.backup)}</td></tr>`
           : R.backup > 0.5
-            ? `<tr><td>Waarvan elektrische bijverwarming<small>alleen in de ${R.coldHours >= 0.5 ? `ongeveer ${fmt(R.coldHours, 0)} ` : 'enkele '}uur per jaar dat het kouder is dan ${fmtT(S.te)} (de ontwerptemperatuur)</small></td><td>${kwh(R.backup)}</td></tr>`
+            ? `<tr><td>${tt('Waarvan elektrische bijverwarming')}<small>alleen in de ${R.coldHours >= 0.5 ? `ongeveer ${fmt(R.coldHours, 0)} ` : 'enkele '}uur per jaar dat het kouder is dan ${fmtT(S.te)} (de ontwerptemperatuur)</small></td><td>${kwh(R.backup)}</td></tr>`
             : ''
       }
-      <tr><td>Seizoensrendement verwarming (SCOP)<small>warmte gedeeld door stroom over het hele jaar</small></td><td>${fmt(R.scop, 1)}</td></tr>
-      ${R.dhwCop ? `<tr><td>Rendement warm tapwater (COP)<small>boiler op ${nv(S.dhwTemp, 0)} °C, over het hele jaar</small></td><td>${fmt(R.dhwCop, 1)}</td></tr>` : ''}
-      <tr><td>Gemiddelde aanvoertemperatuur<small>gewogen naar de geleverde warmte</small></td><td>${fmt(R.tsAvg, 0)} °C</td></tr>
-      ${R.cycHours > 0 ? `<tr><td>Uren met kans op pendelen<small>vraag onder het minimale vermogen: hij draait dan aan en uit; de app rekent daar 10% minder rendement</small></td><td>${fmt(R.cycHours, 0)} uur</td></tr>` : ''}`;
+      <tr><td>${tt('Seizoensrendement verwarming (SCOP)')}<small>warmte gedeeld door stroom over het hele jaar</small></td><td>${fmt(R.scop, 1)}</td></tr>
+      ${R.dhwCop ? `<tr><td>${tt('Rendement warm tapwater (COP)')}<small>boiler op ${nv(S.dhwTemp, 0)} °C, over het hele jaar</small></td><td>${fmt(R.dhwCop, 1)}</td></tr>` : ''}
+      <tr><td>${tt('Gemiddelde aanvoertemperatuur')}<small>gewogen naar de geleverde warmte</small></td><td>${fmt(R.tsAvg, 0)} °C</td></tr>
+      ${R.cycHours > 0 ? `<tr><td>${tt('Uren met kans op pendelen')}<small>vraag onder het minimale vermogen: hij draait dan aan en uit; de app rekent daar 10% minder rendement</small></td><td>${fmt(R.cycHours, 0)} uur</td></tr>` : ''}`;
   }
   h += `<tr><td>Gas bij een cv-ketel ${rep ? '' : itip('gas', 'gasverbruik')}<small>ter vergelijking${R.dhwGas > 0 ? `, waarvan ${fmt(R.dhwGas, 0)} m³ voor tapwater met een combiketel` : ''}</small>${rep ? '' : itipBox('gas', gasHow(R, true))}</td><td>${fmt(R.gas, 0)} m³</td></tr>`;
   h += `</tbody></table></div>`;
   if (!hp)
-    h += `<p class="note">Kies onder <button class="crumb" data-act="gotab" data-tab="wp">Warmtepomp</button> een warmtepomp om het stroomverbruik te zien.</p>`;
+    h += `<p class="note">Kies onder <button class="crumb" data-act="gotab" data-tab="wp">${tt('Warmtepomp')}</button> een warmtepomp om het stroomverbruik te zien.</p>`;
   if (hp && R.atMax)
-    h += `<div class="warnbox">De stooklijn staat bij de koudste dagen op het maximum van ${nv(S.tMax, 0)} °C, omdat de afgifte in een of meer ruimtes te klein is (zie de stooklijn onder <button class="crumb" data-act="gotab" data-tab="wp">Warmtepomp</button>). Een hoge aanvoertemperatuur kost rendement: meer of grotere radiatoren verlagen de stooklijn en de stroomrekening.</div>`;
+    h += `<div class="warnbox">De stooklijn staat bij de koudste dagen op het maximum van ${nv(S.tMax, 0)} °C, omdat de afgifte in een of meer ruimtes te klein is (zie de stooklijn onder <button class="crumb" data-act="gotab" data-tab="wp">${tt('Warmtepomp')}</button>). Een hoge aanvoertemperatuur kost rendement: meer of grotere radiatoren verlagen de stooklijn en de stroomrekening.</div>`;
   if (hp && R.groups.length) {
-    h += `<div class="tablewrap"><table class="calc"><thead><tr><th>Buiten</th><th>Uren</th><th>Warmte</th><th>COP</th><th>Stroom</th></tr></thead><tbody>${R.groups
+    h += `<div class="tablewrap"><table class="calc"><thead><tr><th>${tt('Buiten')}</th><th>${tt('Uren')}</th><th>${tt('Warmte')}</th><th>${tt('COP')}</th><th>${tt('Stroom')}</th></tr></thead><tbody>${R.groups
       .map(
         g =>
           `<tr><td>${g.lo === -Infinity ? `onder ${fmtT(g.hi)}` : g.hi === Infinity ? `vanaf ${fmtT(g.lo)}` : `${fmtT(g.lo)} tot ${fmtT(g.hi)}`}</td><td>${fmt(g.hours, 0)}</td><td>${fmt(g.heat, 0)} kWh</td><td>${g.el > 0 ? fmt(g.heat / g.el, 1) : '–'}</td><td>${fmt(g.el, 0)} kWh</td></tr>`
@@ -239,7 +239,7 @@ function annualHtml(c, rep) {
       .join('')}</tbody></table></div>`;
   }
   if (!rep) h += climateFields(); // the report names the station in the first line
-  h += `<div class="fields">${numField('f-s-stook', 'set.stook', 'Stookgrens', '°C buiten', S.stook, 1)}</div>
+  h += `<div class="fields">${numField('f-s-stook', 'set.stook', tt('Stookgrens'), '°C buiten', S.stook, 1)}</div>
     <p class="note">De stookgrens is de buitentemperatuur waarboven je huis geen verwarming meer nodig heeft door warmte van mensen, apparaten en zon: in een goed geïsoleerd huis lager (13–15 °C), in een oud huis hoger (16–18 °C). Wat dit verbruik kost, staat hieronder.</p>
     ${R.fix > 0.5 ? `<p class="note">Het verlies naar de buurwoning (${fmtW(R.fix)} W bij de ontwerptemperatuur) hangt niet af van het weer buiten. Het telt mee voor het vermogen van de warmtepomp, maar niet in de warmtevraag per buitentemperatuur: samen met de warmte van mensen, apparaten en zon zit het al in de stookgrens.</p>` : ''}
     <p class="note">De COP volgt uit het verschil tussen de aanvoertemperatuur van de stooklijn (onder Warmtepomp) en de buitenlucht${R.cf.own ? `, geschaald naar de opgegeven COP-waarden van deze warmtepomp (factor ${fmt(R.cf.f, 2)})` : ', met een gemiddelde lijn voor lucht/water-warmtepompen. Staan er COP-waarden van de fabrikant bij de warmtepomp in de lijst, dan rekent de app daarmee'}. Een lagere stooklijn geeft een hogere COP.</p></div>`;
@@ -270,8 +270,8 @@ function climateFields() {
   if (ids.length < 2) return '';
   const def = st[CLIMATE.standaard] || {},
     pcBad = String(S.postcode || '').trim() !== '' && !near;
-  return `<div class="fields"><label class="f" for="f-s-pc">Postcode <span class="u">4 cijfers</span><input class="in num" id="f-s-pc" data-f="set.postcode" inputmode="numeric" maxlength="7" value="${esc(S.postcode || '')}"></label>
-    <label class="f grow" for="f-s-station">Weerstation<select class="in" id="f-s-station" data-f="set.station"><option value="" ${S.station && st[S.station] ? '' : 'selected'}>${st[near] ? `Dichtstbij: ${esc(st[near].naam)}` : `Automatisch: ${esc((st[auto] || {}).naam || '')}`}</option>${ids
+  return `<div class="fields"><label class="f" for="f-s-pc">${tt('Postcode')} <span class="u">${tt('4 cijfers')}</span><input class="in num" id="f-s-pc" data-f="set.postcode" inputmode="numeric" maxlength="7" value="${esc(S.postcode || '')}"></label>
+    <label class="f grow" for="f-s-station">${tt('Weerstation')}<select class="in" id="f-s-station" data-f="set.station"><option value="" ${S.station && st[S.station] ? '' : 'selected'}>${st[near] ? `Dichtstbij: ${esc(st[near].naam)}` : `Automatisch: ${esc((st[auto] || {}).naam || '')}`}</option>${ids
       .map(
         id =>
           `<option value="${esc(id)}" ${S.station === id ? 'selected' : ''}>${esc(st[id].naam)}${st[id].graaddagen ? ` (${fmt(st[id].graaddagen, 0)} graaddagen)` : ''}</option>`
@@ -297,32 +297,32 @@ function costTableHtml(c, rep) {
       h += `<p class="note">Voor een gemiddeld jaar, met het verbruik hierboven${hp ? ` (${esc(hp.merk)} ${esc(hp.model)})` : ''}.</p>`;
     h += `<div class="tablewrap"><table class="calc"><tbody>`;
     if (hp)
-      h += `<tr><td>Warmtepomp<small>${fmt(R.el, 0)} kWh stroom × € ${fmt(priceEl(), 3)}</small></td><td>${eur(R.costHp)}</td></tr>`;
-    h += `<tr><td>Gas met een cv-ketel<small>${fmt(R.gas, 0)} m³ × € ${fmt(priceGas(), 3)}${S.gasFix > 0 ? ` + ${eur(S.gasFix)} vaste kosten` : ''}</small></td><td>${eur(R.costGas)}</td></tr>`;
+      h += `<tr><td>${tt('Warmtepomp')}<small>${fmt(R.el, 0)} kWh stroom × € ${fmt(priceEl(), 3)}</small></td><td>${eur(R.costHp)}</td></tr>`;
+    h += `<tr><td>${tt('Gas met een cv-ketel')}<small>${fmt(R.gas, 0)} m³ × € ${fmt(priceGas(), 3)}${S.gasFix > 0 ? ` + ${eur(S.gasFix)} vaste kosten` : ''}</small></td><td>${eur(R.costGas)}</td></tr>`;
     if (hp)
-      h += `<tr class="sum"><td>${R.costGas >= R.costHp ? 'Goedkoper met de warmtepomp' : 'Duurder met de warmtepomp'}</td><td>${eur(Math.abs(R.costGas - R.costHp))} per jaar</td></tr>`;
+      h += `<tr class="sum"><td>${R.costGas >= R.costHp ? tt('Goedkoper met de warmtepomp') : tt('Duurder met de warmtepomp')}</td><td>${eur(Math.abs(R.costGas - R.costHp))} per jaar</td></tr>`;
     h += `</tbody></table></div>`;
     if (!hp)
-      h += `<p class="note">Kies onder <button class="crumb" data-act="gotab" data-tab="wp">Warmtepomp</button> een warmtepomp om de kosten met de warmtepomp te zien.</p>`;
+      h += `<p class="note">Kies onder <button class="crumb" data-act="gotab" data-tab="wp">${tt('Warmtepomp')}</button> een warmtepomp om de kosten met de warmtepomp te zien.</p>`;
   }
   return h;
 }
 function costHtml(c) {
   const S = P.settings;
-  return `<div class="sec"><h3>Kosten per jaar</h3>${costTableHtml(c)}</div><div class="sec"><h3>Prijzen</h3><div class="fields">
-      ${numField('f-s-pel', 'set.pEl', 'Stroomprijs', S.pEl != null ? '€ per kWh, eigen prijs' : '€ per kWh, gemiddeld', priceEl(), 3)}
-      ${numField('f-s-pgas', 'set.pGas', 'Gasprijs', S.pGas != null ? '€ per m³, eigen prijs' : '€ per m³, gemiddeld', priceGas(), 3)}
+  return `<div class="sec"><h3>${tt('Kosten per jaar')}</h3>${costTableHtml(c)}</div><div class="sec"><h3>${tt('Prijzen')}</h3><div class="fields">
+      ${numField('f-s-pel', 'set.pEl', tt('Stroomprijs'), S.pEl != null ? '€ per kWh, eigen prijs' : '€ per kWh, gemiddeld', priceEl(), 3)}
+      ${numField('f-s-pgas', 'set.pGas', tt('Gasprijs'), S.pGas != null ? '€ per m³, eigen prijs' : '€ per m³, gemiddeld', priceGas(), 3)}
     </div>
     <p class="note">${
       S.pEl == null && S.pGas == null
         ? `De stroom- en gasprijs zijn het gemiddelde van het CBS${PRICES.maandNaam ? ` over ${esc(PRICES.maandNaam)}` : ''}: het leveringstarief van een vast of variabel contract plus energiebelasting, inclusief btw. De app werkt ze elke maand bij. Vul de prijzen van je eigen contract in als je die weet (inclusief belastingen); leeg maken zet het gemiddelde terug.`
-        : `${S.pEl != null ? 'De stroomprijs' : ''}${S.pEl != null && S.pGas != null ? ' en de gasprijs zijn' : S.pEl != null ? ' is' : 'De gasprijs is'} je eigen prijs. Het gemiddelde van het CBS${PRICES.maandNaam ? ` over ${esc(PRICES.maandNaam)}` : ''} is € ${fmt(PRICES.stroom, 3)} per kWh en € ${fmt(PRICES.gas, 3)} per m³. <button class="crumb" data-act="pricesavg">Actuele prijzen gebruiken</button>`
+        : `${S.pEl != null ? tt('De stroomprijs') : ''}${S.pEl != null && S.pGas != null ? ' en de gasprijs zijn' : S.pEl != null ? ' is' : tt('De gasprijs is')} je eigen prijs. Het gemiddelde van het CBS${PRICES.maandNaam ? ` over ${esc(PRICES.maandNaam)}` : ''} is € ${fmt(PRICES.stroom, 3)} per kWh en € ${fmt(PRICES.gas, 3)} per m³. <button class="crumb" data-act="pricesavg">${tt('Actuele prijzen gebruiken')}</button>`
     }</p></div>
-    <div class="sec"><h3>Vergelijking met gas</h3><div class="fields">
+    <div class="sec"><h3>${tt('Vergelijking met gas')}</h3><div class="fields">
       ${gridField(S)}
-      ${numField('f-s-gfix', 'set.gasFix', 'Vaste kosten gas', '€ per jaar', S.gasFix, 2)}
-      ${numField('f-s-eta', 'set.etaGas', 'Rendement cv-ketel', '0 tot 1', S.etaGas, 2)}
-      ${S.dhwOn ? numField('f-s-etat', 'set.etaTap', 'Tapwater met een combiketel', 'rendement 0 tot 1', S.etaTap, 2) : ''}
+      ${numField('f-s-gfix', 'set.gasFix', tt('Vaste kosten gas'), '€ per jaar', S.gasFix, 2)}
+      ${numField('f-s-eta', 'set.etaGas', tt('Rendement cv-ketel'), '0 tot 1', S.etaGas, 2)}
+      ${S.dhwOn ? numField('f-s-etat', 'set.etaTap', tt('Tapwater met een combiketel'), 'rendement 0 tot 1', S.etaTap, 2) : ''}
     </div>
     <p class="note">Bij <i>Vaste kosten gas</i> vul je in wat je bespaart als de gasaansluiting eruit gaat. Kies je je netbeheerder, dan vult de app de netbeheerkosten voor gas${GRID.jaar ? ` van ${GRID.jaar}` : ''} in (gewone huisaansluiting, 500 tot 4.000 m³ per jaar, inclusief btw). Tel daar de vaste leveringskosten van je energieleverancier bij op: die vervallen ook. Beide staan op je energierekening. Met gas rekent de app met een combiketel voor het tapwater; die heeft geen boiler, maar wel een lager rendement voor tapwater dan voor verwarming.</p></div>`;
 }
@@ -335,8 +335,8 @@ function dhwHtml() {
     pct = (dhwFactor(hp) - 1) * 100,
     full = (Math.max(0, +S.dhwVol || 0) * 1.163 * Math.max(0, S.dhwTemp - 10)) / 1000, // kWh: the whole tank from 10 °C
     pw = dhwPower(hp);
-  let h = `<div class="sec"><h3>Warm tapwater</h3>
-    <label class="chk"><input type="checkbox" id="f-s-dhw" data-f="set.dhwOn" ${S.dhwOn ? 'checked' : ''}> De warmtepomp maakt ook het warme tapwater (met een boiler)</label>`;
+  let h = `<div class="sec"><h3>${tt('Warm tapwater')}</h3>
+    <label class="chk"><input type="checkbox" id="f-s-dhw" data-f="set.dhwOn" ${S.dhwOn ? 'checked' : ''}> ${tt('De warmtepomp maakt ook het warme tapwater (met een boiler)')}</label>`;
   if (!S.dhwOn)
     return (
       h +
@@ -345,12 +345,12 @@ function dhwHtml() {
   return (
     h +
     `<div class="fields">
-      ${numField('f-s-dhwp', 'set.dhwPers', 'Bewoners', 'personen', S.dhwPers, 0)}
-      ${numField('f-s-dhwk', 'set.dhwKwh', 'Warmte per bewoner', 'kWh per jaar', S.dhwKwh, 0)}
-      ${numField('f-s-dhwh', 'set.dhwHours', 'Tapwater op een koude dag', S.dhwHours != null ? 'uur per dag, eigen waarde' : 'uur per dag, berekend', hrs, 1)}
-      ${numField('f-s-dhwv', 'set.dhwVol', 'Inhoud boiler', 'liter', S.dhwVol, 0)}
-      ${numField('f-s-dhwt', 'set.dhwTemp', 'Boilertemperatuur', '°C', S.dhwTemp, 0)}
-      ${numField('f-s-dhwl', 'set.dhwLossW', 'Warmhoudverlies boiler', 'W, zoals op het label', S.dhwLossW, 0)}
+      ${numField('f-s-dhwp', 'set.dhwPers', tt('Bewoners'), 'personen', S.dhwPers, 0)}
+      ${numField('f-s-dhwk', 'set.dhwKwh', tt('Warmte per bewoner'), 'kWh per jaar', S.dhwKwh, 0)}
+      ${numField('f-s-dhwh', 'set.dhwHours', tt('Tapwater op een koude dag'), S.dhwHours != null ? 'uur per dag, eigen waarde' : 'uur per dag, berekend', hrs, 1)}
+      ${numField('f-s-dhwv', 'set.dhwVol', tt('Inhoud boiler'), 'liter', S.dhwVol, 0)}
+      ${numField('f-s-dhwt', 'set.dhwTemp', tt('Boilertemperatuur'), '°C', S.dhwTemp, 0)}
+      ${numField('f-s-dhwl', 'set.dhwLossW', tt('Warmhoudverlies boiler'), tt('W, zoals op het label'), S.dhwLossW, 0)}
     </div>
     <p class="note">Terwijl de warmtepomp de boiler opwarmt, verwarmt hij het huis niet. ${
       S.dhwHours != null

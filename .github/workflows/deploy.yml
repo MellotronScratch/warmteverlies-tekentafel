@@ -40,7 +40,7 @@ jobs:
           node tools/handleiding.mjs
           # version behind scripts and stylesheet, so a browser with an old copy fetches the new one
           V=${GITHUB_SHA::8}
-          sed -i -E "s#(src=\"js/[a-z0-9]+\.js|href=\"css/app\.css)\"#\1?v=$V\"#g" index.html
+          sed -i -E "s#(src=\"(js|lang)/[a-z0-9]+\.js|href=\"css/app\.css)\"#\1?v=$V\"#g" index.html
           grep -c "?v=$V" index.html
       # lftp (het uploadprogramma) zit niet standaard op de runner. De pakketservers van Ubuntu haperen soms even:
       # dan een paar keer opnieuw proberen in plaats van de hele deploy te laten mislukken.

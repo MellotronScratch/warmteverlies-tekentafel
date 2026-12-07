@@ -140,7 +140,7 @@ async function currentShortLink(create) {
 }
 async function makeShareLink(long = false) {
   if (typeof CompressionStream === 'undefined') {
-    toast('Deze browser kan geen deellink maken. Gebruik Exporteren (.json).');
+    toast(tt('Deze browser kan geen deellink maken. Gebruik Exporteren (.json).'));
     return;
   }
   const base = location.origin + location.pathname;
@@ -169,9 +169,9 @@ async function makeShareLink(long = false) {
 }
 
 function shareHtml() {
-  let h = `<div class="sec"><h3>Delen via een link</h3>
+  let h = `<div class="sec"><h3>${tt('Delen via een link')}</h3>
     <p class="note">Maak een link naar een kopie van dit project, om het te laten zien op een forum of aan een installateur. Wie de link opent, krijgt een kopie in de eigen browser; jouw project verandert niet.</p>
-    <div class="row"><button class="btn small" data-act="share">Link maken</button><button class="btn small" data-act="share-long">Lange link zonder server</button></div>`;
+    <div class="row"><button class="btn small" data-act="share">${tt('Link maken')}</button><button class="btn small" data-act="share-long">${tt('Lange link zonder server')}</button></div>`;
   if (shareInfo && shareInfo.id === P.id) {
     const long = shareInfo.url.length > 8000;
     h += `<label class="f" for="f-share">Link${shareInfo.copied ? ' <span class="u">gekopieerd naar het klembord</span>' : ''}<input class="in" id="f-share" readonly value="${esc(shareInfo.url)}"></label>`;
@@ -181,7 +181,9 @@ function shareHtml() {
       h += `<div class="warnbox">De server voor korte links was niet bereikbaar. Dit is daarom de lange link, met het hele project erin.</div>`;
     h += `<p class="note">${
       shareInfo.short
-        ? 'Het project is in je browser versleuteld en zo bewaard op de server. De sleutel staat alleen in de link, achter het #, en komt nooit op de server: zonder de link kan niemand het lezen. Een link die meer dan een jaar niet is geopend, wordt verwijderd.'
+        ? tt(
+            'Het project is in je browser versleuteld en zo bewaard op de server. De sleutel staat alleen in de link, achter het #, en komt nooit op de server: zonder de link kan niemand het lezen. Een link die meer dan een jaar niet is geopend, wordt verwijderd.'
+          )
         : `${fmt(shareInfo.url.length, 0)} tekens. Het project zit in de link zelf; er wordt niets opgeslagen.${long ? ' Sommige fora en chat-apps knippen zo’n lange link af; stuur dan het .json-bestand.' : ''}`
     }${shareInfo.hadBg ? ' De onderlegger gaat niet mee.' : ''} Iedereen met de link ziet alles in het project, ook de naam: haal daar je adres uit als je dat niet wilt delen.</p>`;
   }
@@ -196,7 +198,7 @@ async function openSharedLink() {
   const code = h.slice(SHARE_PREFIX.length);
   history.replaceState(null, '', location.pathname + location.search);
   if (typeof DecompressionStream === 'undefined' || (isShort && !canShort())) {
-    toast('Deze browser kan de gedeelde link niet openen. Vraag om het .json-bestand.');
+    toast(tt('Deze browser kan de gedeelde link niet openen. Vraag om het .json-bestand.'));
     return;
   }
   const tag = (isShort ? 's' : '') + shareTag(code);
@@ -215,10 +217,14 @@ async function openSharedLink() {
     const why = e && e.message;
     toast(
       why === 'weg'
-        ? 'Dit gedeelde project bestaat niet meer: de link is verlopen of verkeerd overgenomen. Vraag om een nieuwe link.'
+        ? tt(
+            'Dit gedeelde project bestaat niet meer: de link is verlopen of verkeerd overgenomen. Vraag om een nieuwe link.'
+          )
         : isShort && (why === 'server' || (e && (e.name === 'TypeError' || e.name === 'TimeoutError')))
-          ? 'Het gedeelde project kon niet worden opgehaald. Controleer je internetverbinding en open de link opnieuw.'
-          : 'Deze link is niet compleet of beschadigd. Vraag om een nieuwe link of het .json-bestand.'
+          ? tt(
+              'Het gedeelde project kon niet worden opgehaald. Controleer je internetverbinding en open de link opnieuw.'
+            )
+          : tt('Deze link is niet compleet of beschadigd. Vraag om een nieuwe link of het .json-bestand.')
     );
     return;
   }

@@ -10,10 +10,10 @@ let db = null,
   lastErr = null;
 function storeNote() {
   return storeMode === 'db'
-    ? 'Projecten worden automatisch opgeslagen in je Claude-account, alleen zichtbaar voor jou.'
+    ? tt('Projecten worden automatisch opgeslagen in je Claude-account, alleen zichtbaar voor jou.')
     : storeMode === 'loading'
-      ? 'Verbinden met je opslag…'
-      : 'Projecten worden alleen in deze browser bewaard. Exporteer een .json als reservekopie.';
+      ? tt('Verbinden met je opslag…')
+      : tt('Projecten worden alleen in deze browser bewaard. Exporteer een .json als reservekopie.');
 }
 function setStatus(txt, cls) {
   const s = $('status');
@@ -29,7 +29,9 @@ function saveLocal() {
     // usually the browser storage is full, for example by large underlay images
     if (!storeFull)
       toast(
-        'De opslag in deze browser is vol: de laatste wijzigingen zijn niet opgeslagen. Haal een onderlegger weg of exporteer het project als .json.'
+        tt(
+          'De opslag in deze browser is vol: de laatste wijzigingen zijn niet opgeslagen. Haal een onderlegger weg of exporteer het project als .json.'
+        )
       );
     storeFull = true;
   }
@@ -57,14 +59,14 @@ function markDirty(noStamp) {
   }
   P.example = false;
   all[P.id] = P;
-  setStatus('Wijzigingen…');
+  setStatus(tt('Wijzigingen…'));
   clearTimeout(saveTimer);
   saveTimer = setTimeout(flush, 900);
 }
 async function flush() {
   saveLocal();
   if (storeMode !== 'db') {
-    setStatus(storeMode === 'loading' ? 'Opgeslagen in browser' : 'Opgeslagen in deze browser', 'ok');
+    setStatus(storeMode === 'loading' ? tt('Opgeslagen in browser') : tt('Opgeslagen in deze browser'), 'ok');
     return;
   }
   if (saving) {
@@ -74,16 +76,16 @@ async function flush() {
   saving = true;
   const p = P;
   try {
-    setStatus('Opslaan…');
+    setStatus(tt('Opslaan…'));
     await db
       .collection('data/users/' + uid)
       .doc(p.id)
       .set({ name: p.name, updatedAt: p.updatedAt || Date.now(), project: JSON.parse(JSON.stringify(p)) });
-    setStatus('Opgeslagen', 'ok');
+    setStatus(tt('Opgeslagen'), 'ok');
     lastErr = null;
   } catch (err) {
     lastErr = err;
-    setStatus(err && err.code === 'quota_exceeded' ? 'Opslag vol' : 'Niet opgeslagen in account', 'warn');
+    setStatus(err && err.code === 'quota_exceeded' ? tt('Opslag vol') : tt('Niet opgeslagen in account'), 'warn');
   } finally {
     saving = false;
     if (saveAgain) {
@@ -108,11 +110,11 @@ async function initStore() {
   const c = window.claude;
   if (!c || typeof c.use !== 'function') {
     storeMode = 'local';
-    setStatus('Opgeslagen in deze browser', 'ok');
+    setStatus(tt('Opgeslagen in deze browser'), 'ok');
     return;
   }
   storeMode = 'loading';
-  setStatus('Verbinden…');
+  setStatus(tt('Verbinden…'));
   c.use('downloads')
     .then(d => {
       downloads = d;
@@ -123,7 +125,7 @@ async function initStore() {
     const id = u ? await u.id() : null;
     if (!d || !id) {
       storeMode = 'local';
-      setStatus('Opgeslagen in deze browser', 'ok');
+      setStatus(tt('Opgeslagen in deze browser'), 'ok');
       if (tab === 'set') renderPanel();
       return;
     }
@@ -184,13 +186,15 @@ async function initStore() {
           .set({ name: p.name, updatedAt: p.updatedAt || Date.now(), project: JSON.parse(JSON.stringify(p)) });
       } catch (_) {}
     }
-    setStatus('Opgeslagen in account', 'ok');
+    setStatus(tt('Opgeslagen in account'), 'ok');
     renderAll();
     loadHpFromAccount();
   } catch (err) {
     storeMode = 'local';
     setStatus(
-      err && err.code === 'timeout' ? 'Account niet bereikbaar · lokaal opgeslagen' : 'Opgeslagen in deze browser',
+      err && err.code === 'timeout'
+        ? tt('Account niet bereikbaar · lokaal opgeslagen')
+        : tt('Opgeslagen in deze browser'),
       err && err.code === 'timeout' ? 'warn' : 'ok'
     );
     if (tab === 'set') renderPanel();

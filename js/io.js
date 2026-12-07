@@ -40,9 +40,9 @@ async function saveFile(filename, data) {
   } catch (_) {}
   try {
     await navigator.clipboard.writeText(data);
-    toast('Downloaden kan hier niet. De inhoud staat op je klembord.');
+    toast(tt('Downloaden kan hier niet. De inhoud staat op je klembord.'));
   } catch (_) {
-    toast('Downloaden is in deze weergave niet beschikbaar.');
+    toast(tt('Downloaden is in deze weergave niet beschikbaar.'));
   }
 }
 function exportJson() {
@@ -52,13 +52,13 @@ function exportCsv() {
   const c = calcAll();
   const rows = [
     [
-      'Ruimte',
-      'Temperatuur C',
-      'Vloeroppervlak m2',
-      'Transmissie W',
-      'Ventilatie W',
-      'Infiltratie W',
-      'Totaal W',
+      tt('Ruimte'),
+      tt('Temperatuur C'),
+      tt('Vloeroppervlak m2'),
+      tt('Transmissie W'),
+      tt('Ventilatie W'),
+      tt('Infiltratie W'),
+      tt('Totaal W'),
       'W/m2'
     ]
   ];
@@ -74,7 +74,7 @@ function exportCsv() {
       x.c.Af ? (x.c.total / x.c.Af).toFixed(0) : ''
     ])
   );
-  rows.push(['Totaal', '', '', '', '', '', c.total.toFixed(0), '']);
+  rows.push([tt('Totaal'), '', '', '', '', '', c.total.toFixed(0), '']);
   saveFile(
     safeName(P.name) + ' - warmteverlies.csv',
     rows
@@ -100,7 +100,7 @@ function toHeatlossjs() {
     names = {};
   const taken = new Set(['external', 'ground', 'unheated', 'buurwoning']);
   P.rooms.forEach(r => {
-    const n = (r.name || '').trim() || 'Ruimte';
+    const n = (r.name || '').trim() || tt('Ruimte');
     let k = n,
       i = 2;
     while (taken.has(k)) k = n + ' ' + i++;
@@ -124,7 +124,7 @@ function toHeatlossjs() {
   const tname = (cid, type) => {
     const c = conById(cid);
     const du = !!(c && DU_TYPES.has(type) && S.dU > 0);
-    const k = (c ? c.name : 'Geen constructie') + (du ? ' (+ΔU)' : '');
+    const k = (c ? c.name : tt('Geen constructie')) + (du ? ' (+ΔU)' : '');
     if (!element_type[k]) {
       const u = Math.round((c ? c.U + (du ? S.dU : 0) : 0) * 10000) / 10000;
       element_type[k] = { uvalue: u };
@@ -320,7 +320,7 @@ function importHeatlossjs(o) {
     toast(
       n
         ? `Tekening teruggeladen. ${n} waarde${n > 1 ? 'n' : ''} uit heatlossjs overgenomen.`
-        : 'Tekening teruggeladen uit het heatlossjs-bestand.'
+        : tt('Tekening teruggeladen uit het heatlossjs-bestand.')
     );
     return;
   }
@@ -361,14 +361,16 @@ $('file-in').addEventListener('change', e => {
     try {
       o = JSON.parse(rd.result);
     } catch (_) {
-      toast('Dit bestand is geen geldig JSON-bestand.');
+      toast(tt('Dit bestand is geen geldig JSON-bestand.'));
       return;
     }
     if (o && Array.isArray(o.warmtepompen)) {
       const l = hpValid(o.warmtepompen);
       if (!l.length) {
         toast(
-          'Geen bruikbare warmtepompen gevonden. Elke warmtepomp heeft minstens twee punten met buiten en max nodig.'
+          tt(
+            'Geen bruikbare warmtepompen gevonden. Elke warmtepomp heeft minstens twee punten met buiten en max nodig.'
+          )
         );
         return;
       }
@@ -385,7 +387,7 @@ $('file-in').addEventListener('change', e => {
       try {
         importHeatlossjs(o);
       } catch (_) {
-        toast('Dit heatlossjs-bestand kon niet worden gelezen.');
+        toast(tt('Dit heatlossjs-bestand kon niet worden gelezen.'));
       }
       return;
     }
@@ -400,7 +402,7 @@ $('file-in').addEventListener('change', e => {
       renderAll();
       toast(`“${p.name}” geïmporteerd.`);
     } catch (_) {
-      toast('Dit bestand is geen geldig project (.json uit deze app).');
+      toast(tt('Dit bestand is geen geldig project (.json uit deze app).'));
     }
   };
   rd.readAsText(f);

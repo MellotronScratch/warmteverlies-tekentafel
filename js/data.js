@@ -84,13 +84,15 @@ async function loadData() {
 function showDataError(err) {
   const local = location.protocol === 'file:';
   const msg = local
-    ? 'De gegevens in de map data/ kunnen niet worden geladen omdat index.html direct is geopend. Start een webserver in de map van de app, bijvoorbeeld met `python3 -m http.server`, en open http://localhost:8000.'
-    : 'De gegevens in de map data/ konden niet worden geladen: ' +
+    ? tt(
+        'De gegevens in de map data/ kunnen niet worden geladen omdat index.html direct is geopend. Start een webserver in de map van de app, bijvoorbeeld met `python3 -m http.server`, en open http://localhost:8000.'
+      )
+    : tt('De gegevens in de map data/ konden niet worden geladen: ') +
       (err && err.message ? err.message : err) +
       '. Controleer of de JSON-bestanden geldig zijn.';
   const s = document.getElementById('status');
   if (s) {
-    s.textContent = 'Fout bij laden';
+    s.textContent = tt('Fout bij laden');
     s.className = 'pill bad';
   }
   const b = document.getElementById('pbody');

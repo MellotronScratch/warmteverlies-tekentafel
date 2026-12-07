@@ -2,18 +2,57 @@
 'use strict';
 /* ---------- hints & tools ---------- */
 const HINTS = {
-  hp: 'Klik waar de warmtepomp (of de aansluiting van het buitendeel) staat. Laat daarna een leiding hier beginnen: het leidingnet wordt vanaf dit punt doorgerekend.',
-  select:
-    'Klik een wanddeel of ruimte om te bewerken. Sleep hoekpunten of een hele ruimte. Dubbelklik op een wand om een hoekpunt toe te voegen. Sleep een lege plek om te schuiven, scroll om te zoomen.',
-  rect: 'Sleep een rechthoek voor een nieuwe ruimte. Punten klikken vast op het raster en op hoeken van andere ruimtes. Alt: niet vastklikken.',
-  poly: 'Klik de hoekpunten. Sluit door op het eerste punt te klikken, te dubbelklikken of Enter. Backspace haalt het laatste punt weg, Esc annuleert.',
-  wall: 'Klik op de rand van een ruimte, zet eventueel knikpunten binnen de ruimte en eindig op een andere rand. Daarna kun je de ruimte langs die lijn in tweeën splitsen. Backspace haalt het laatste punt weg, Esc annuleert.',
-  split:
-    'Klik op een wand om hem op die plek in twee delen te splitsen. Elk deel krijgt een eigen constructie en isolatiewaarde.',
-  emit: 'Sleep een lijn binnen een ruimte voor een radiator, convector of fancoil. Daarna kies je de soort en vul je het vermogen in. De aansluitleiding volgt uit de leiding die je naar het element tekent.',
-  vv: 'Klik de hoekpunten van de vloerverwarming (bijvoorbeeld een L-vorm) en sluit op het eerste punt, met dubbelklik of Enter. Slepen geeft een rechthoek. Een hele ruimte vullen kan ook met de knop bij de ruimte.',
-  pipe: 'Klik de punten van een leiding, bijvoorbeeld van de warmtepomp naar de verdeler of de radiatoren. Eén lijn is aanvoer en retour samen. Rond af met dubbelklik of Enter.'
+  hp: tt(
+    'Klik waar de warmtepomp (of de aansluiting van het buitendeel) staat. Laat daarna een leiding hier beginnen: het leidingnet wordt vanaf dit punt doorgerekend.'
+  ),
+  select: tt(
+    'Klik een wanddeel of ruimte om te bewerken. Sleep hoekpunten of een hele ruimte. Dubbelklik op een wand om een hoekpunt toe te voegen. Sleep een lege plek om te schuiven, scroll om te zoomen.'
+  ),
+  rect: tt(
+    'Sleep een rechthoek voor een nieuwe ruimte. Punten klikken vast op het raster en op hoeken van andere ruimtes. Alt: niet vastklikken.'
+  ),
+  poly: tt(
+    'Klik de hoekpunten. Sluit door op het eerste punt te klikken, te dubbelklikken of Enter. Backspace haalt het laatste punt weg, Esc annuleert.'
+  ),
+  wall: tt(
+    'Klik op de rand van een ruimte, zet eventueel knikpunten binnen de ruimte en eindig op een andere rand. Daarna kun je de ruimte langs die lijn in tweeën splitsen. Backspace haalt het laatste punt weg, Esc annuleert.'
+  ),
+  split: tt(
+    'Klik op een wand om hem op die plek in twee delen te splitsen. Elk deel krijgt een eigen constructie en isolatiewaarde.'
+  ),
+  emit: tt(
+    'Sleep een lijn binnen een ruimte voor een radiator, convector of fancoil. Daarna kies je de soort en vul je het vermogen in. De aansluitleiding volgt uit de leiding die je naar het element tekent.'
+  ),
+  vv: tt(
+    'Klik de hoekpunten van de vloerverwarming (bijvoorbeeld een L-vorm) en sluit op het eerste punt, met dubbelklik of Enter. Slepen geeft een rechthoek. Een hele ruimte vullen kan ook met de knop bij de ruimte.'
+  ),
+  pipe: tt(
+    'Klik de punten van een leiding, bijvoorbeeld van de warmtepomp naar de verdeler of de radiatoren. Eén lijn is aanvoer en retour samen. Rond af met dubbelklik of Enter.'
+  )
 };
+// the explanation in the drawing area can be hidden; the browser remembers it. A small button brings it back.
+let hintOff = false;
+try {
+  hintOff = localStorage.getItem('wvt.hint') === 'off';
+} catch (e) {}
+function applyHint() {
+  stage.classList.toggle('nohint', hintOff);
+  const b = $('hint-x'),
+    lab = hintOff ? tt('Uitleg tonen') : tt('Uitleg verbergen');
+  b.textContent = hintOff ? '?' : '×';
+  b.setAttribute('aria-label', lab);
+  b.title = lab;
+  b.setAttribute('aria-expanded', String(!hintOff));
+}
+$('hint-x').addEventListener('click', () => {
+  hintOff = !hintOff;
+  try {
+    if (hintOff) localStorage.setItem('wvt.hint', 'off');
+    else localStorage.removeItem('wvt.hint');
+  } catch (e) {}
+  applyHint();
+});
+applyHint();
 function setTool(t) {
   if ((t === 'pipe' || t === 'hp') && !layerOn('pipes')) setLayer('pipes', true);
   if ((t === 'emit' || t === 'vv') && !layerOn('emit')) setLayer('emit', true);
@@ -23,7 +62,7 @@ function setTool(t) {
     stage.classList.remove('is3d');
     const b = $('z-3d');
     b.setAttribute('aria-pressed', 'false');
-    b.textContent = '2,5D';
+    b.textContent = tt('2,5D');
   }
   tool = t;
   drawPts = [];
@@ -31,7 +70,7 @@ function setTool(t) {
   hover = null;
   hoverSplit = null;
   document.querySelectorAll('[data-tool]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.tool === t)));
-  stage.className = 'stage t-' + t;
+  stage.className = 'stage t-' + t + (hintOff ? ' nohint' : '');
   $('hint').textContent = HINTS[t];
   renderCanvas();
 }
@@ -115,9 +154,9 @@ function makeRoom(pts) {
     id: rid(),
     name: (P.floors[floorIdx(curFloor)] || {}).below
       ? P.floors[floorIdx(curFloor)].below === 'kelder'
-        ? 'Kelder'
-        : 'Kruipruimte'
-      : 'Ruimte ' + n,
+        ? tt('Kelder')
+        : tt('Kruipruimte')
+      : tt('Ruimte ') + n,
     floorId: curFloor,
     temp: (P.floors[floorIdx(curFloor)] || {}).below ? (P.floors[floorIdx(curFloor)].below === 'kelder' ? 12 : 10) : 20,
     heated: !(P.floors[floorIdx(curFloor)] || {}).below,
@@ -154,7 +193,7 @@ function makeRoom(pts) {
   }
   const pieces = clipToVides(r);
   if (!pieces.length) {
-    toast('Deze ruimte valt helemaal in een vide van een verdieping lager.');
+    toast(tt('Deze ruimte valt helemaal in een vide van een verdieping lager.'));
     renderCanvas();
     return;
   }
@@ -274,7 +313,7 @@ function finishPipe() {
     mat: lastPipeSpec.mat,
     dn: lastPipeSpec.dn,
     extra: 0,
-    name: 'Leiding ' + (P.pipes.length + 1)
+    name: tt('Leiding ') + (P.pipes.length + 1)
   };
   P.pipes.push(pp);
   linkEmitters(pp);
@@ -330,7 +369,7 @@ function autoRisers(pp) {
           to: P.floors[Math.max(fi, oi)].id,
           mat: lo.mat,
           dn: lo.dn,
-          name: 'Stijgleiding ' + (P.risers.length + 1),
+          name: tt('Stijgleiding ') + (P.risers.length + 1),
           ...(lo.hidden ? { hidden: true } : {})
         });
       n++;
@@ -437,7 +476,7 @@ function deleteSelection() {
     sel = null;
     markDirty();
     renderAll();
-    toast('Warmtepomp weggehaald.', true);
+    toast(tt('Warmtepomp weggehaald.'), true);
     return;
   }
   if (sel.t === 'pipe') {
@@ -446,7 +485,7 @@ function deleteSelection() {
     sel = null;
     markDirty();
     renderAll();
-    toast('Leiding verwijderd.', true);
+    toast(tt('Leiding verwijderd.'), true);
     return;
   }
   if (sel.t === 'riser') {
@@ -455,7 +494,7 @@ function deleteSelection() {
     sel = null;
     markDirty();
     renderAll();
-    toast('Stijgleiding verwijderd.', true);
+    toast(tt('Stijgleiding verwijderd.'), true);
     return;
   }
   const room = getRoom(sel.r);
@@ -466,12 +505,12 @@ function deleteSelection() {
     sel = { t: 'room', r: room.id };
     markDirty();
     renderAll();
-    toast('Afgifte-element verwijderd.', true);
+    toast(tt('Afgifte-element verwijderd.'), true);
     return;
   }
   if (sel.t === 'vtx') {
     if (room.pts.length <= 3) {
-      toast('Een ruimte heeft minstens drie hoekpunten.');
+      toast(tt('Een ruimte heeft minstens drie hoekpunten.'));
       return;
     }
     pushUndo();
@@ -487,8 +526,8 @@ function deleteSelection() {
     if (room.walls[sel.w].segs.length > 1) {
       const c = sel.s > 0 ? sel.s - 1 : 0;
       removeCut(room, sel.w, c);
-      toast('Splitsing verwijderd.', true);
-    } else toast('Selecteer de ruimte zelf om hem te verwijderen.');
+      toast(tt('Splitsing verwijderd.'), true);
+    } else toast(tt('Selecteer de ruimte zelf om hem te verwijderen.'));
     return;
   }
   pushUndo();
@@ -959,7 +998,7 @@ function wallClick(p) {
   const onAny = curRooms().some(r => onBoundary(r, p) >= 0) || onKneeLine(p);
   if (!drawPts.length) {
     if (!onAny) {
-      toast('Begin de wand op de rand van een ruimte of op een knieschot.');
+      toast(tt('Begin de wand op de rand van een ruimte of op een knieschot.'));
       return;
     }
     drawPts.push({ x: p.x, y: p.y });
@@ -977,11 +1016,11 @@ function wallClick(p) {
       askSplit(r, line);
       return;
     }
-    toast('Deze lijn deelt geen ruimte in tweeën. Trek hem binnen één ruimte van wand naar wand.');
+    toast(tt('Deze lijn deelt geen ruimte in tweeën. Trek hem binnen één ruimte van wand naar wand.'));
     return;
   }
   if (!curRooms().some(r => pointInPoly(p, r.pts))) {
-    toast('Zet knikpunten binnen de ruimte.');
+    toast(tt('Zet knikpunten binnen de ruimte.'));
     return;
   }
   drawPts.push({ x: p.x, y: p.y });
@@ -997,9 +1036,9 @@ function askSplit(room, line) {
   const box = $('ask');
   box.innerHTML = `<b>Ruimte splitsen?</b>
     <p>De lijn deelt <b>${esc(room.name)}</b> in ${fmt(aB, 1)} m² en ${fmt(aS, 1)} m². Beide delen houden de wanden, ramen, vloer, plafond, hoogte en temperatuur van ${esc(room.name)}. De nieuwe wand krijgt ${c ? 'de constructie <b>' + esc(c.name) + '</b>' : 'nog geen constructie'} en grenst aan de andere ruimte.${room.sup || room.ext ? ' Toevoer en afzuiging worden naar oppervlak verdeeld.' : ''}${room.roof && room.roof.type !== 'plat' ? ' Controleer daarna het dak van beide ruimtes.' : ''}</p>
-    <label class="f" for="ask-name">Naam van het gemarkeerde deel<input class="in" id="ask-name" value="${esc('Ruimte ' + (P.rooms.length + 1))}"></label>
-    <label class="f" for="ask-kind">De nieuwe scheiding is<select class="in" id="ask-kind"><option value="wand">een binnenwand</option><option value="open">een open verbinding (geen wand, bijvoorbeeld hal en trapvide)</option></select></label>
-    <div class="row"><button class="btn primary" id="ask-ok">Splitsen</button><button class="btn" id="ask-no">Annuleren</button></div>`;
+    <label class="f" for="ask-name">${tt('Naam van het gemarkeerde deel')}<input class="in" id="ask-name" value="${esc(tt('Ruimte ') + (P.rooms.length + 1))}"></label>
+    <label class="f" for="ask-kind">${tt('De nieuwe scheiding is')}<select class="in" id="ask-kind"><option value="wand">${tt('een binnenwand')}</option><option value="open">${tt('een open verbinding (geen wand, bijvoorbeeld hal en trapvide)')}</option></select></label>
+    <div class="row"><button class="btn primary" id="ask-ok">${tt('Splitsen')}</button><button class="btn" id="ask-no">${tt('Annuleren')}</button></div>`;
   box.hidden = false;
   $('ask-ok').onclick = doSplit;
   $('ask-no').onclick = closeAsk;
@@ -1035,7 +1074,7 @@ function doSplit() {
   const parts = room && splitRoomParts(room, ps.line, open);
   if (!parts) return;
   pushUndo();
-  parts.small.name = name || 'Ruimte ' + (P.rooms.length + 1);
+  parts.small.name = name || tt('Ruimte ') + (P.rooms.length + 1);
   P.rooms.splice(P.rooms.indexOf(room), 1, parts.big, parts.small);
   sel = { t: 'room', r: parts.small.id };
   tab = 'sel';
@@ -1134,7 +1173,7 @@ const DOWN_SELECT = {
         em.pts.splice(i, 1);
         markDirty();
         renderAll();
-      } else toast('Vloerverwarming heeft minstens drie hoekpunten.');
+      } else toast(tt('Vloerverwarming heeft minstens drie hoekpunten.'));
       return true;
     }
     lastPtDown = { id: em.id, i, t: now };
@@ -1557,7 +1596,7 @@ const DOWN_TOOL = {
     markDirty();
     setTool('select');
     renderAll();
-    toast('Warmtepomp geplaatst. Teken met Leiding (L) vanaf hier naar de verdeler en de radiatoren.');
+    toast(tt('Warmtepomp geplaatst. Teken met Leiding (L) vanaf hier naar de verdeler en de radiatoren.'));
     return true;
   },
   vv(e, wp) {
@@ -1713,7 +1752,7 @@ function endPointer() {
     if (d.type === 'pipept' && d.moved) {
       const pp = P.pipes.find(x => x.id === d.p);
       if (pp) linkEmitters(pp);
-      if (pp && autoRisers(pp)) toast('Stijgleiding naar de verdieping ernaast gemaakt.', true);
+      if (pp && autoRisers(pp)) toast(tt('Stijgleiding naar de verdieping ernaast gemaakt.'), true);
     }
     if (d.moved) {
       const r = getRoom(d.r);

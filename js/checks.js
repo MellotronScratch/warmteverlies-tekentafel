@@ -8,8 +8,8 @@ const CHECK_WM2 = [15, 130]; // W/m² heated floor area at the design temperatur
 // names that say something about the U-value: [pattern, test on U, what is usual]
 const NAME_U = [
   [/triple|hr\+\+\+/i, U => U > 1.3, 'triple glas is ongeveer U 0,7 tot 1,0'],
-  [/hr\+\+(?!\+)/i, U => U > 2.2, 'HR++ glas is ongeveer U 1,1 tot 1,8, met kozijn'],
-  [/(^|[^r])hr\+(?!\+)/i, U => U > 2.6 || U < 1.6, 'HR+ glas is ongeveer U 2,0 tot 2,4, met kozijn'],
+  [/hr\+\+(?!\+)/i, U => U > 2.2, tt('HR++ glas is ongeveer U 1,1 tot 1,8, met kozijn')],
+  [/(^|[^r])hr\+(?!\+)/i, U => U > 2.6 || U < 1.6, tt('HR+ glas is ongeveer U 2,0 tot 2,4, met kozijn')],
   [/enkel\s*glas/i, U => U < 4, 'enkel glas is ongeveer U 5 tot 6'],
   [
     { test: s => /ge[iï]soleerd/i.test(s) && !/(on|niet\s*)ge[iï]soleerd/i.test(s) },
@@ -137,18 +137,18 @@ function inputChecks(c, rep) {
   // settings and ventilation
   if (S.tNeighbour > 17 && lines.some(l => l.type === 'buurwoning'))
     out.push(
-      `De buurwoning staat op ${nv(S.tNeighbour, 0)} °C. Voor het ontwerp is 15 °C gebruikelijk: zo is de warmtepomp ook groot genoeg als de buren weg zijn of zuinig stoken. Het jaarverbruik rekent het verlies naar de buren toch al niet mee. Aan te passen onder ${tabBtn('set', 'Project')}.`
+      `De buurwoning staat op ${nv(S.tNeighbour, 0)} °C. Voor het ontwerp is 15 °C gebruikelijk: zo is de warmtepomp ook groot genoeg als de buren weg zijn of zuinig stoken. Het jaarverbruik rekent het verlies naar de buren toch al niet mee. Aan te passen onder ${tabBtn('set', tt('Project'))}.`
     );
   const H = P.rooms.filter(r => r.heated !== false),
     ext = H.reduce((a, r) => a + r.ext, 0),
     sup = H.reduce((a, r) => a + r.sup, 0);
   if ((S.ventSys === 'C' || S.ventSys === 'D') && ext <= 0)
     out.push(
-      `Ventilatiesysteem ${S.ventSys}, maar er is nergens afzuiging ingevuld. Vul de afzuiging per ruimte in onder ${tabBtn('vent', 'Ventilatie')}.`
+      `Ventilatiesysteem ${S.ventSys}, maar er is nergens afzuiging ingevuld. Vul de afzuiging per ruimte in onder ${tabBtn('vent', tt('Ventilatie'))}.`
     );
   if (S.ventSys === 'D' && sup <= 0 && ext > 0)
     out.push(
-      `Ventilatiesysteem D, maar er is nergens inblaas ingevuld. Vul die in onder ${tabBtn('vent', 'Ventilatie')}.`
+      `Ventilatiesysteem D, maar er is nergens inblaas ingevuld. Vul die in onder ${tabBtn('vent', tt('Ventilatie'))}.`
     );
 
   // the outcome
@@ -159,7 +159,7 @@ function inputChecks(c, rep) {
   if (tot > 0) {
     if (inf / tot > CHECK_INFIL)
       out.push(
-        `De infiltratie is ${fmt((inf / tot) * 100, 0)}% van het warmteverlies (${fmt(inf / 1000, 2)} kW). Kijk de luchtdichtheid na onder ${tabBtn('vent', 'Ventilatie')}${S.infMode === 'qv10' ? ` (nu qv10 = ${nv(S.qv10, 2)})` : ''}: een blowerdoortest geeft de echte waarde.`
+        `De infiltratie is ${fmt((inf / tot) * 100, 0)}% van het warmteverlies (${fmt(inf / 1000, 2)} kW). Kijk de luchtdichtheid na onder ${tabBtn('vent', tt('Ventilatie'))}${S.infMode === 'qv10' ? ` (nu qv10 = ${nv(S.qv10, 2)})` : ''}: een blowerdoortest geeft de echte waarde.`
       );
     if (heated.length >= 4) {
       const big = heated.filter(x => x.c.total / tot > CHECK_ROOM);
@@ -182,5 +182,5 @@ function inputChecks(c, rep) {
 function checksHtml(c, rep) {
   const L = inputChecks(c, rep);
   if (!L.length) return '';
-  return `<div class="sec"><h3>Om na te kijken</h3><p class="note">Dingen die vaak per ongeluk gebeuren of opvallen. Klopt het, dan kun je ze negeren.</p><ul class="checks">${L.map(t => `<li>${t}</li>`).join('')}</ul></div>`;
+  return `<div class="sec"><h3>${tt('Om na te kijken')}</h3><p class="note">Dingen die vaak per ongeluk gebeuren of opvallen. Klopt het, dan kun je ze negeren.</p><ul class="checks">${L.map(t => `<li>${t}</li>`).join('')}</ul></div>`;
 }

@@ -3,7 +3,7 @@
 'use strict';
 const THEMES = ['auto', 'light', 'dark'];
 const THEME_LABEL = { auto: 'automatisch (volgt je systeem)', light: 'licht', dark: 'donker' };
-const THEME_SHORT = { auto: 'Auto', light: 'Licht', dark: 'Donker' };
+const THEME_SHORT = { auto: tt('Auto'), light: tt('Licht'), dark: tt('Donker') };
 const THEME_ICON = {
   auto: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/></svg>',
   light:
@@ -35,6 +35,6 @@ function applyTheme(t) {
 $('btn-theme').onclick = () => {
   const t = THEMES[(THEMES.indexOf(themeNow()) + 1) % THEMES.length];
   applyTheme(t);
-  toast('Weergave: ' + THEME_LABEL[t] + '.');
+  toast(tt('Weergave: ') + THEME_LABEL[t] + '.');
 };
 applyTheme(themeNow());

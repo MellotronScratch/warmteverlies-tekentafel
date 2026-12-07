@@ -149,12 +149,12 @@ function schemaSvg(N) {
   // heat pump
   const yr = Y(T.y);
   s += `<rect x="${SCH.pad}" y="${yr - 20}" width="66" height="40" rx="6" fill="var(--surface)" stroke="var(--c-supply)" stroke-width="2"/><text x="${SCH.pad + 33}" y="${yr - 2}" font-size="12" text-anchor="middle" fill="var(--c-supply)" font-weight="700">WP</text><text x="${SCH.pad + 33}" y="${yr + 12}" font-size="9.5" text-anchor="middle" class="schs">${fmtW(N.total)} l/h</text>`;
-  return `<svg class="schsvg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="Schema van het leidingnet">${s}</svg>`;
+  return `<svg class="schsvg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="${tt('Schema van het leidingnet')}">${s}</svg>`;
 }
 
 function schemaHtml() {
   const N = network();
-  let h = `<div class="schhead"><h2>Schema leidingnet</h2><button class="btn small" id="sch-print">Afdrukken</button><button class="btn small" id="sch-close" aria-label="Sluiten">Sluiten ✕</button></div>`;
+  let h = `<div class="schhead"><h2>${tt('Schema leidingnet')}</h2><button class="btn small" id="sch-print">${tt('Afdrukken')}</button><button class="btn small" id="sch-close" aria-label="${tt('Sluiten')}">${tt('Sluiten ✕')}</button></div>`;
   if (!N.hp)
     return (
       h +

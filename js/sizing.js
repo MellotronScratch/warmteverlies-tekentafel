@@ -55,7 +55,7 @@ function curveHtml() {
   const S = P.settings,
     K = heatingCurve(),
     D = K.design;
-  let h = `<div class="sec"><h3>Stooklijn</h3>${designNote(true)}${emUpNote()}`;
+  let h = `<div class="sec"><h3>${tt('Stooklijn')}</h3>${designNote(true)}${emUpNote()}`;
   if (!D || D.ts == null)
     return (
       h +
@@ -96,7 +96,7 @@ function curveHtml() {
   const limits = [...new Set(pts.map(p => p.room && p.room.name))].filter(Boolean);
   const diff = S.twSup - D.ts;
   h += `<div class="chartleg"><span><i style="background:var(--c-loss)"></i>nodig</span><span><i style="background:repeating-linear-gradient(90deg,var(--c-hp) 0 6px,transparent 6px 9px)"></i>stooklijn om in te stellen</span></div>
-    <div class="chart"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Stooklijn: aanvoertemperatuur tegen buitentemperatuur">${o}</svg></div>
+    <div class="chart"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${tt('Stooklijn: aanvoertemperatuur tegen buitentemperatuur')}">${o}</svg></div>
     <div class="det">Eindpunt: bij ${nv(D.t, 0)} °C buiten ${fmt(D.ts, 1)} °C aanvoer<br>Voetpunt: bij +${CURVE_TOP} °C buiten ${fmt(F.ts, 1)} °C aanvoer<br>Helling: ${fmt(slope, 2)} K aanvoer per K buiten (ΔT aanvoer/retour ${nv(K.dT, 1)} K)</div>
     ${limits.length ? `<p class="note">Maatgevend: ${limits.map(esc).join(', ')}. Die ruimte heeft bij die buitentemperatuur de hoogste aanvoertemperatuur nodig. Vergroot je daar de afgifte, dan kan de hele stooklijn omlaag.</p>` : ''}
     ${
@@ -120,7 +120,7 @@ function curveHtml() {
           ? `<p class="note" style="color:var(--warn)">⚠ Bij de ingestelde ${nv(S.twSup, 0)} °C aanvoer is de afgifte in ${esc(D.room.name)} niet genoeg: daar is ${fmt(D.ts, 1)} °C nodig.</p>`
           : ''
     }
-    <div class="fields">${numField('f-s-tmax', 'set.tMax', 'Maximale aanvoer warmtepomp', '°C', K.tMax, 0)}</div>
+    <div class="fields">${numField('f-s-tmax', 'set.tMax', tt('Maximale aanvoer warmtepomp'), '°C', K.tMax, 0)}</div>
     ${K.missing.length ? `<p class="note" style="color:var(--warn)">⚠ Zonder afgifte, dus niet meegenomen: ${K.missing.map(r => esc(r.name)).join(', ')}.</p>` : ''}
     <p class="note">Stel op de warmtepomp de rechte lijn in: het eindpunt bij de laagste buitentemperatuur en het voetpunt bij +${CURVE_TOP} °C. Fabrikanten noemen dat ook wel stooklijn, weerafhankelijke regeling of heating curve. Daarna regel je de lijn in de praktijk bij: is het overal net warm genoeg, zet hem dan stapjes lager. De berekening gaat uit van één aanvoertemperatuur voor het hele huis. Vloerverwarming met een eigen mengregeling heeft een eigen, lagere lijn.</p></div>${curvePtsHtml(K)}`;
   return h;
@@ -152,12 +152,12 @@ function curvePtsHtml(K) {
       .join('');
   return `<div class="sec">${fold(
     'curvepts',
-    'Stooklijn in punten, om in te stellen op de warmtepomp',
+    tt('Stooklijn in punten, om in te stellen op de warmtepomp'),
     `
     <p class="note">Kan je warmtepomp of regeling de stooklijn met losse punten instellen? Kies hoeveel punten, en vul de buitentemperatuur van elk punt in. Een leeg vakje telt niet mee.</p>
-    <div class="fields">${numField('f-cp-n', 'set.curveN', 'Aantal punten', '2 tot 10', cp.length, 0)}</div>
+    <div class="fields">${numField('f-cp-n', 'set.curveN', tt('Aantal punten'), '2 tot 10', cp.length, 0)}</div>
     <div class="row">${fields}</div>
-    ${rows ? `<div class="tablewrap"><table class="calc"><thead><tr><th>Buiten °C</th><th>Aanvoer °C</th><th>Maatgevend</th></tr></thead><tbody>${rows}</tbody></table></div><p class="note">De aanvoer is per punt uitgerekend en naar boven afgerond op een halve graad. Tussen de punten trekt de regeling meestal een rechte lijn; dat ligt dicht bij wat nodig is.</p>` : ''}`
+    ${rows ? `<div class="tablewrap"><table class="calc"><thead><tr><th>${tt('Buiten °C')}</th><th>${tt('Aanvoer °C')}</th><th>${tt('Maatgevend')}</th></tr></thead><tbody>${rows}</tbody></table></div><p class="note">De aanvoer is per punt uitgerekend en naar boven afgerond op een halve graad. Tussen de punten trekt de regeling meestal een rechte lijn; dat ligt dicht bij wat nodig is.</p>` : ''}`
   )}</div>`;
 }
 
@@ -214,7 +214,7 @@ function radAdviceHtml(room, need, other) {
   if (A.impossible)
     return `<div class="card"><b>Advies</b><p class="note">Met een aanvoertemperatuur van ${nv(S.twSup, 0)} °C kan geen radiator deze ruimte van ${nv(room.temp, 1)} °C verwarmen. Verhoog de aanvoertemperatuur.</p></div>`;
   const tbl = rows =>
-    `<div class="tablewrap"><table class="calc"><thead><tr><th>Type</th>${ADV_HEIGHTS.map(h => `<th>${h} hoog</th>`).join('')}</tr></thead><tbody>${rows
+    `<div class="tablewrap"><table class="calc"><thead><tr><th>${tt('Type')}</th>${ADV_HEIGHTS.map(h => `<th>${h} hoog</th>`).join('')}</tr></thead><tbody>${rows
       .map(r => `<tr><td>${esc(r.t)}</td>${r.lens.map(l => `<td>${l ? fmtW(l) : '–'}</td>`).join('')}</tr>`)
       .join('')}</tbody></table></div>`;
   const hasRad = (room.emitters || []).some(e => e.kind === 'rad' || e.kind === 'conv');
@@ -398,7 +398,7 @@ function shortageSummaryHtml(c) {
               `${f.html}: <b>+${fmtW(f.gain)} W</b>${f.gain >= (f.boost ? F.short : F.sh) - 1 ? '' : ' (te weinig)'}.`
           );
       const extra = z.ems.some(x => x.em.kind === 'vv')
-        ? 'Vloerverwarming kun je achteraf moeilijk vergroten; een extra radiator of convector erbij kan wel.'
+        ? tt('Vloerverwarming kun je achteraf moeilijk vergroten; een extra radiator of convector erbij kan wel.')
         : '';
       const head =
         F.short > 1
@@ -407,7 +407,7 @@ function shortageSummaryHtml(c) {
       return `<li>${zoneLinks(z)}: ${head}${opts.length ? `<ul>${opts.map(o => `<li>${o}</li>`).join('')}</ul>` : ''}${extra ? `<span class="note">${extra}</span>` : ''}</li>`;
     })
     .join('');
-  return `<div class="sec"><h3>Te weinig afgifte: wat kun je doen</h3><p class="note">Bij ${nv(S.twSup, 0)}/${fmt(tRet(), 0)} °C geeft de afgifte in deze ruimtes te weinig warmte${after ? ', na het isoleren (zie de melding hierboven). Wie eerst isoleert, heeft kleinere radiatoren nodig' : ''}. Per ruimte een paar mogelijkheden, met wat ze opleveren; één ervan is genoeg, tenzij er <i>te weinig</i> staat. De voorstellen voor de radiatoren zelf zijn zonder boosters; boosters staan er apart bij. Een hogere aanvoertemperatuur helpt ook, maar kost rendement (zie de kolom <i>Nodig °C</i> hierboven). Bij de ruimte zelf, onder <i>Selectie</i>, staat een tabel met maten voor een extra radiator.</p>${solved.length ? `<p class="note">Na de aangevinkte maatregelen is de afgifte <b>genoeg</b> in ${solved.map(zoneLinks).join(', ')}: daar hoeft geen radiator te worden vervangen.</p>` : ''}${items ? `<ul class="checks fixes">${items}</ul>` : ''}</div>`;
+  return `<div class="sec"><h3>${tt('Te weinig afgifte: wat kun je doen')}</h3><p class="note">Bij ${nv(S.twSup, 0)}/${fmt(tRet(), 0)} °C geeft de afgifte in deze ruimtes te weinig warmte${after ? ', na het isoleren (zie de melding hierboven). Wie eerst isoleert, heeft kleinere radiatoren nodig' : ''}. Per ruimte een paar mogelijkheden, met wat ze opleveren; één ervan is genoeg, tenzij er <i>te weinig</i> staat. De voorstellen voor de radiatoren zelf zijn zonder boosters; boosters staan er apart bij. Een hogere aanvoertemperatuur helpt ook, maar kost rendement (zie de kolom <i>Nodig °C</i> hierboven). Bij de ruimte zelf, onder <i>Selectie</i>, staat een tabel met maten voor een extra radiator.</p>${solved.length ? `<p class="note">Na de aangevinkte maatregelen is de afgifte <b>genoeg</b> in ${solved.map(zoneLinks).join(', ')}: daar hoeft geen radiator te worden vervangen.</p>` : ''}${items ? `<ul class="checks fixes">${items}</ul>` : ''}</div>`;
 }
 
 /* ---------- geschikt voor een warmtepomp? ----------
@@ -481,11 +481,11 @@ function fitHtml(c, rep) {
     // without emitters only the power can be judged
     ok = N.hp !== 0 ? null : false;
     parts.push(
-      `<b>Nog niet te beoordelen.</b> Teken eerst de radiatoren of vloerverwarming onder ${tab('inst', 'Installatie')}: of een huis geschikt is voor een warmtepomp, hangt vooral af van de afgifte. Pas dan rekent de app uit welke aanvoertemperatuur nodig is.`
+      `<b>Nog niet te beoordelen.</b> Teken eerst de radiatoren of vloerverwarming onder ${tab('inst', tt('Installatie'))}: of een huis geschikt is voor een warmtepomp, hangt vooral af van de afgifte. Pas dan rekent de app uit welke aanvoertemperatuur nodig is.`
     );
     if (N.hp === 0)
       parts.push(
-        `Geen enkele warmtepomp in de lijst levert bij ${nv(S.te, 0)} °C de ${fmt(N.kw, 1)} kW die nodig is. Isoleer eerst (zie de verbeteradviezen onder ${tab('res', 'Resultaten')}).`
+        `Geen enkele warmtepomp in de lijst levert bij ${nv(S.te, 0)} °C de ${fmt(N.kw, 1)} kW die nodig is. Isoleer eerst (zie de verbeteradviezen onder ${tab('res', tt('Resultaten'))}).`
       );
   } else if (N.ok) {
     ok = true;
@@ -502,7 +502,7 @@ function fitHtml(c, rep) {
     // only one or two rooms a little short: the house is fine, those rooms need more emitter
     ok = false;
     parts.push(
-      `<b>Bijna geschikt voor een warmtepomp.</b> Alleen in ${shortList(N)} is meer afgifte nodig: ook bij de maximale aanvoer van ${nv(tMax, 0)} °C wordt het daar bij ${nv(S.te, 0)} °C buiten niet warm genoeg. Een grotere of extra radiator in die ${N.short.length === 1 ? 'ruimte' : 'ruimtes'} lost dat op; onder ${tab('inst', 'Installatie')} staat welke.`
+      `<b>Bijna geschikt voor een warmtepomp.</b> Alleen in ${shortList(N)} is meer afgifte nodig: ook bij de maximale aanvoer van ${nv(tMax, 0)} °C wordt het daar bij ${nv(S.te, 0)} °C buiten niet warm genoeg. Een grotere of extra radiator in die ${N.short.length === 1 ? 'ruimte' : 'ruimtes'} lost dat op; onder ${tab('inst', tt('Installatie'))} staat welke.`
     );
     if (F.tick && F.tick.ok)
       parts.push(`Na ${F.tick.label} is de afgifte wel genoeg (${fmt(F.tick.ts, 0)} °C aanvoer).`);
@@ -525,17 +525,19 @@ function fitHtml(c, rep) {
       );
     else if (A && A.ok)
       parts.push(
-        `<b>Na ${A.label} wel</b>${A.ts > FIT_LT ? ', maar niet zuinig' : ''} (${fmt(A.ts, 0)} °C aanvoer). Vink ze aan onder ${tab('res', 'Resultaten')} om te zien wat ze opleveren.`
+        `<b>Na ${A.label} wel</b>${A.ts > FIT_LT ? ', maar niet zuinig' : ''} (${fmt(A.ts, 0)} °C aanvoer). Vink ze aan onder ${tab('res', tt('Resultaten'))} om te zien wat ze opleveren.`
       );
     const B = (T && T.ok) || (A && A.ok) ? null : A || T || N;
     if (B && B.short.length)
       parts.push(
-        `${B === N ? 'Er is' : 'Ook na ' + B.label + ' is er'} meer afgifte nodig in ${shortList(B)}. Onder ${tab('inst', 'Installatie')} staat per ruimte welke radiator erbij of in de plaats kan.`
+        `${B === N ? 'Er is' : 'Ook na ' + B.label + ' is er'} meer afgifte nodig in ${shortList(B)}. Onder ${tab('inst', tt('Installatie'))} staat per ruimte welke radiator erbij of in de plaats kan.`
       );
     if (B && B.hp === 0 && B !== N)
       parts.push(`Ook na ${B.label} levert geen enkele warmtepomp in de lijst het vermogen.`);
     parts.push(
-      'Wil je toch nu al beginnen, dan kan een hybride warmtepomp: de cv-ketel springt bij op de koudste dagen. Na het isoleren en aanpassen van de afgifte kan de ketel er alsnog uit.'
+      tt(
+        'Wil je toch nu al beginnen, dan kan een hybride warmtepomp: de cv-ketel springt bij op de koudste dagen. Na het isoleren en aanpassen van de afgifte kan de ketel er alsnog uit.'
+      )
     );
   }
   if (N.ems && N.missing.length) parts.push(`Niet beoordeeld, want zonder afgifte: ${N.missing.map(room).join(', ')}.`);

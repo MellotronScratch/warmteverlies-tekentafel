@@ -19,7 +19,7 @@ function hpValid(list) {
           ...h, // keep optional fields (minInhoud, restopvoerhoogte, punten55, koelen)
           id: String(h.id || 'hp' + i),
           merk: String(h.merk || ''),
-          model: String(h.model || 'Warmtepomp'),
+          model: String(h.model || tt('Warmtepomp')),
           type: String(h.type || ''),
           aanvoer: Number.isFinite(+h.aanvoer) ? +h.aanvoer : null,
           bron: String(h.bron || ''),
@@ -58,7 +58,7 @@ async function loadHpList() {
   } catch (_) {
     hpList = [];
     hpSource = 'fout';
-    hpErr = 'De standaardlijst met warmtepompen kon niet worden geladen.';
+    hpErr = tt('De standaardlijst met warmtepompen kon niet worden geladen.');
   }
   rerenderHp();
 }
@@ -106,13 +106,13 @@ function adviceLabel(con, rule) {
   if (con.kind !== 'wand' || !(con.layers || []).length) return rule.label;
   const mat = id => (P.materials || []).find(m => m.id === id);
   return con.layers.some(l => !l.off && (mat(l.mid) || {}).type === 'spouw' && l.vent !== 'sterk')
-    ? 'Spouw vullen (spouwmuurisolatie)'
-    : 'Gevel isoleren aan de buiten- of binnenkant';
+    ? tt('Spouw vullen (spouwmuurisolatie)')
+    : tt('Gevel isoleren aan de buiten- of binnenkant');
 }
 const OWN_LABEL = {
-  raam: 'Ramen en deuren vervangen',
-  vloer: 'Vloer of kruipruimte isoleren',
-  dak: 'Dak of zoldervloer isoleren'
+  raam: tt('Ramen en deuren vervangen'),
+  vloer: tt('Vloer of kruipruimte isoleren'),
+  dak: tt('Dak of zoldervloer isoleren')
 };
 const ADVICE_MIN_A = 0.5; // m²: less of a construction at the outside is no reason to insulate it
 function computeAdvice(c) {
@@ -256,26 +256,26 @@ function adviceHtml(c) {
   const list = computeAdvice(c),
     save = adviceSaving(c, list),
     R = P.settings.advice;
-  let h = `<div class="sec"><h3>Verbeteradviezen</h3>`;
+  let h = `<div class="sec"><h3>${tt('Verbeteradviezen')}</h3>`;
   if (!list.length)
     h += `<p class="note">Geen adviezen: alle constructies aan de buitenkant, de grond of een onverwarmde ruimte zijn al beter dan de uitgangspunten hieronder.</p>`;
   else {
-    h += `<p class="note">Constructies aan de buitenkant met een slechtere U-waarde dan de drempel. Vink een maatregel aan om hem mee te nemen; de warmtepompkeuze onder <button class="crumb" data-act="gotab" data-tab="wp">Warmtepomp</button> rekent dan met het warmteverlies na de maatregelen.</p>`;
+    h += `<p class="note">Constructies aan de buitenkant met een slechtere U-waarde dan de drempel. Vink een maatregel aan om hem mee te nemen; de warmtepompkeuze onder <button class="crumb" data-act="gotab" data-tab="wp">${tt('Warmtepomp')}</button> rekent dan met het warmteverlies na de maatregelen.</p>`;
     // one compact row per measure: tick, what, U now → after, area, saving
-    h += `<div class="tablewrap"><table class="calc advtab"><thead><tr><th></th><th>Maatregel</th><th>U nu → na</th><th>m²</th><th>W</th></tr></thead><tbody>${list
+    h += `<div class="tablewrap"><table class="calc advtab"><thead><tr><th></th><th>${tt('Maatregel')}</th><th>${tt('U nu → na')}</th><th>m²</th><th>W</th></tr></thead><tbody>${list
       .map(a => {
         const on = !!P.advSel[a.con.id];
         return `<tr class="${on ? 'on' : ''}"><td><input type="checkbox" id="f-adv-${a.con.id}" data-f="advsel.${a.con.id}" ${on ? 'checked' : ''} aria-label="${esc(a.label)} meenemen"></td><td class="txt"><label for="f-adv-${a.con.id}">${esc(a.label)}</label><small><button class="crumb" data-act="gocon" data-c="${a.con.id}">${esc(a.con.name)}</button>${a.own ? ' · eigen maatregel' : ''} · ${a.rooms.size} ${a.rooms.size === 1 ? 'ruimte' : 'ruimtes'}</small></td><td>${nv(a.con.U, 2)} → ${nv(a.to, 2)}</td><td>${fmt(a.A, 1)}</td><td class="sav">−${fmtW(a.dW)}</td></tr>`;
       })
       .join('')}</tbody></table></div>`;
     const after = c.total - save;
-    h += `<div class="kcard"><div class="kh"><span>${save > 0 ? 'Na de aangevinkte maatregelen' : 'Vink maatregelen aan om het effect te zien'}</span><b>${fmt(after / 1000, 2)} kW</b></div>
+    h += `<div class="kcard"><div class="kh"><span>${save > 0 ? tt('Na de aangevinkte maatregelen') : tt('Vink maatregelen aan om het effect te zien')}</span><b>${fmt(after / 1000, 2)} kW</b></div>
       <div class="seglegend"><span style="--c:transparent">Nu ${fmt(c.total / 1000, 2)} kW</span>${save > 0 ? `<span style="--c:var(--ok)">besparing ${fmt(save / 1000, 2)} kW (−${fmt((save / c.total) * 100, 0)}%)</span>` : ''}</div></div>${save > 0 ? savingHtml(c, save) : ''}`;
   }
-  h += `<p class="note">Je eigen maatregel geef je op bij de constructie onder <button class="crumb" data-act="gotab" data-tab="con">Constructies</button>: markeer lagen als <i>nieuw bij maatregel</i> of <i>vervalt bij maatregel</i>, of vul bij een constructie met een U-waarde (zoals ramen) de <i>U na maatregel</i> in. Die gaat dan voor de uitgangspunten hieronder.</p>`;
+  h += `<p class="note">Je eigen maatregel geef je op bij de constructie onder <button class="crumb" data-act="gotab" data-tab="con">${tt('Constructies')}</button>: markeer lagen als <i>nieuw bij maatregel</i> of <i>vervalt bij maatregel</i>, of vul bij een constructie met een U-waarde (zoals ramen) de <i>U na maatregel</i> in. Die gaat dan voor de uitgangspunten hieronder.</p>`;
   h += `<button class="linkbtn" data-act="advrules" aria-expanded="${advRulesOpen}">${advRulesOpen ? '▴' : '▾'} Uitgangspunten voor de adviezen</button>`;
   if (advRulesOpen)
-    h += `<div class="tablewrap"><table class="calc"><thead><tr><th>Maatregel</th><th>Advies als U boven</th><th>Nieuwe U</th></tr></thead><tbody>
+    h += `<div class="tablewrap"><table class="calc"><thead><tr><th>${tt('Maatregel')}</th><th>${tt('Advies als U boven')}</th><th>${tt('Nieuwe U')}</th></tr></thead><tbody>
     ${Object.entries(R)
       .map(
         ([k, r]) =>
@@ -302,20 +302,20 @@ function hpSectionHtml(c) {
     L0 = save > 0 ? lossLine(c) : null;
   if (c.total <= 0) return '';
   if (!hpList)
-    return `<div class="sec"><h3>Warmtepomp kiezen</h3><p class="note">Lijst met warmtepompen laden…</p></div>`;
+    return `<div class="sec"><h3>${tt('Warmtepomp kiezen')}</h3><p class="note">Lijst met warmtepompen laden…</p></div>`;
   const rows = hpList.map(h => ({ h, j: hpJudge(h, L) })).sort((a, b) => a.j.score - b.j.score);
   if (!hpSel || !hpList.some(h => h.id === hpSel)) hpSel = rows.length ? rows[0].h.id : null;
   const cur = rows.find(r => r.h.id === hpSel);
-  let h = `<div class="sec"><h3>Warmtepomp kiezen</h3>
+  let h = `<div class="sec"><h3>${tt('Warmtepomp kiezen')}</h3>
     <p class="note">${save > 0 ? `<b>Beoordeeld op het warmteverlies na de aangevinkte maatregelen.</b> ` : ''}Bij ${nv(L.te, 0)} °C is het warmteverlies ${fmt(L.at(L.te), 2)} kW; bij +10 °C nog ${fmt(L.at(10), 2)} kW. Een geschikte warmtepomp levert bij ${nv(L.te, 0)} °C minstens dat vermogen, en kan bij +10 °C terugregelen tot onder het warmteverlies, zodat hij niet steeds aan- en afslaat (pendelen). Bij <i>kans op pendelen vanaf</i> staat vanaf welke buitentemperatuur het minimale vermogen groter is dan het warmteverlies: daarboven kan hij niet verder terug en gaat hij af en toe uit. Of dat echt kort achter elkaar aan- en uitgaan wordt, hangt af van de waterinhoud van het systeem (vloerverwarming, buffervat) en de regeling; met genoeg inhoud zijn de periodes lang en valt het mee. Hoe hoger die temperatuur, hoe minder uren met die kans. De lijst is gesorteerd op beide: hoeveel te groot bij de ontwerptemperatuur, en hoeveel het minimum bij +10 °C boven het verlies ligt.</p>`;
   if (hpErr) h += `<div class="warnbox">${esc(hpErr)}</div>`;
   const fit = hpFit(c);
   if (fit && fit.design.ems && !fit.design.ok && fit.design.short.length)
     h += `<div class="warnbox">Deze lijst kijkt alleen naar het vermogen. Met de afgifte${fit.tick ? ', ook na ' + fit.tick.label + ',' : ' van nu'} krijgt geen warmtepomp elke ruimte warm genoeg: zie <i>Geschikt voor een warmtepomp?</i> hierboven.</div>`;
   if (cur && dhwFactor(cur.h) > 1)
-    h += `<p class="note">Op koude dagen maakt de ${esc(cur.h.model)} ongeveer ${nv(dhwHoursOn(cur.h), 1)} uur per dag warm tapwater (zie <i>Warm tapwater</i> hierboven). In die tijd verwarmt hij het huis niet, dus moet hij in de overige uren meer leveren: bij ${nv(L.te, 0)} °C is minstens ${fmt(L.at(L.te) * dhwFactor(cur.h), 2)} kW nodig in plaats van ${fmt(L.at(L.te), 2)} kW. ${P.settings.dhwHours == null ? 'Elke warmtepomp in de lijst is beoordeeld met zijn eigen tijd voor tapwater: een grotere is sneller klaar.' : 'Daarop is de lijst beoordeeld.'}</p>`;
+    h += `<p class="note">Op koude dagen maakt de ${esc(cur.h.model)} ongeveer ${nv(dhwHoursOn(cur.h), 1)} uur per dag warm tapwater (zie <i>Warm tapwater</i> hierboven). In die tijd verwarmt hij het huis niet, dus moet hij in de overige uren meer leveren: bij ${nv(L.te, 0)} °C is minstens ${fmt(L.at(L.te) * dhwFactor(cur.h), 2)} kW nodig in plaats van ${fmt(L.at(L.te), 2)} kW. ${P.settings.dhwHours == null ? tt('Elke warmtepomp in de lijst is beoordeeld met zijn eigen tijd voor tapwater: een grotere is sneller klaar.') : tt('Daarop is de lijst beoordeeld.')}</p>`;
   if (cur) h += hpChartHtml(cur.h, cur.j, L, L0);
-  h += `<div class="hplist" role="list" aria-label="Warmtepompen">`;
+  h += `<div class="hplist" role="list" aria-label="${tt('Warmtepompen')}">`;
   h += rows
     .map(
       ({
@@ -329,8 +329,8 @@ function hpSectionHtml(c) {
     )
     .join('');
   h += `</div><p class="note">${rows.length} warmtepompen; scroll in de lijst voor meer.</p>`;
-  h += `<div class="row"><button class="btn small" data-act="hpexport">Lijst downloaden (.json)</button><button class="btn small" data-act="hpimport">Eigen lijst importeren</button>${hpSource === 'eigen' ? '<button class="btn small" data-act="hpreset">Standaardlijst terugzetten</button>' : ''}</div>
-    <p class="note">${hpSource === 'eigen' ? 'Je gebruikt je eigen lijst.' : 'Dit is de standaardlijst.'} Download de lijst, vul hem aan in een teksteditor en importeer hem weer. Per warmtepomp geef je het minimale en maximale vermogen bij een paar buitentemperaturen; daartussen rekent de app rechtlijnig door. Staan er alleen gegevens bij −10 en +7 °C in, dan is de waarde bij +10 °C doorgerekend.</p></div>`;
+  h += `<div class="row"><button class="btn small" data-act="hpexport">${tt('Lijst downloaden (.json)')}</button><button class="btn small" data-act="hpimport">${tt('Eigen lijst importeren')}</button>${hpSource === 'eigen' ? '<button class="btn small" data-act="hpreset">Standaardlijst terugzetten</button>' : ''}</div>
+    <p class="note">${hpSource === 'eigen' ? tt('Je gebruikt je eigen lijst.') : tt('Dit is de standaardlijst.')} Download de lijst, vul hem aan in een teksteditor en importeer hem weer. Per warmtepomp geef je het minimale en maximale vermogen bij een paar buitentemperaturen; daartussen rekent de app rechtlijnig door. Staan er alleen gegevens bij −10 en +7 °C in, dan is de waarde bij +10 °C doorgerekend.</p></div>`;
   return h;
 }
 function hpChartHtml(hp, j, L, L0) {
@@ -390,7 +390,7 @@ function hpChartHtml(hp, j, L, L0) {
   window.__hpChart = { hp, L, te, x1, ml, mr, W, H };
   return `<div class="chartleg"><span><i style="background:var(--c-loss)"></i>Warmteverlies${L0 ? ' na maatregelen' : ''}</span>${fD > 1 ? `<span><i style="background:repeating-linear-gradient(90deg,var(--c-loss) 0 6px,transparent 6px 9px)"></i>met tapwater</span>` : ''}${L0 ? `<span><i style="background:repeating-linear-gradient(90deg,var(--c-loss) 0 2px,transparent 2px 6px);opacity:.6"></i>nu</span>` : ''}<span><i style="background:var(--c-hp)"></i>${esc(hp.merk)} ${esc(hp.model)} max</span><span><i style="background:repeating-linear-gradient(90deg,var(--c-hp) 0 6px,transparent 6px 9px)"></i>min</span></div>
     <div class="chart" id="hpchart"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Warmteverlies en vermogen van ${esc(hp.merk)} ${esc(hp.model)} tegen de buitentemperatuur">${o}</svg><div class="tip" id="hp-tip" hidden></div></div>
-    <div class="tablewrap"><table class="calc"><thead><tr><th>Buiten</th><th>Warmteverlies kW</th>${fD > 1 ? '<th>Met tapwater kW</th>' : ''}<th>Max kW</th><th>Min kW</th></tr></thead><tbody>
+    <div class="tablewrap"><table class="calc"><thead><tr><th>${tt('Buiten')}</th><th>${tt('Warmteverlies kW')}</th>${fD > 1 ? '<th>Met tapwater kW</th>' : ''}<th>${tt('Max kW')}</th><th>${tt('Min kW')}</th></tr></thead><tbody>
     ${[te, -5, 0, 5, 10]
       .filter((t, i, a) => a.indexOf(t) === i)
       .map(

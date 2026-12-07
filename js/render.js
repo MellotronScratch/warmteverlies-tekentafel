@@ -122,10 +122,10 @@ function gridSvg(W, H) {
    room.stair = {shape:'recht'|'kwart'|'spil'|'half', edge: wall where the stair starts, side:'a'|'b' (the end of that wall it runs along), w: width}
    The stairwell is taken as the rectangle around the room, seen from the start wall. */
 const STAIR_SHAPES = {
-  recht: 'Rechte trap',
-  kwart: 'Kwartslag (gaat de hoek om)',
-  spil: 'Halve draai zonder bordes (twee keer de hoek om)',
-  half: 'Halve draai met bordes'
+  recht: tt('Rechte trap'),
+  kwart: tt('Kwartslag (gaat de hoek om)'),
+  spil: tt('Halve draai zonder bordes (twee keer de hoek om)'),
+  half: tt('Halve draai met bordes')
 };
 function stairOf(r) {
   const st = r.stair || {};
@@ -352,7 +352,7 @@ function heatLegendHtml() {
   const S = P.settings,
     pos = v => ((v / HEAT_MAX) * 100).toFixed(1) + '%',
     grad = HEAT_STOPS.map(([v, c]) => `rgb(${c.join(',')}) ${pos(v)}`).join(',');
-  return `<b>Warmteverlies per m² bij ${nv(S.te, 0)} °C</b><div class="hbar" style="background:linear-gradient(90deg,${grad})"></div><div class="hlab">${[0, 10, 20, 35, HEAT_MAX].map(v => `<span style="left:${pos(v)}">${v === HEAT_MAX ? v + '+' : v}</span>`).join('')}</div><div><span class="sw" style="background:${HEAT_NONE}"></span><span>geen verlies</span></div>`;
+  return `<b>Warmteverlies per m² bij ${nv(S.te, 0)} °C</b><div class="hbar" style="background:linear-gradient(90deg,${grad})"></div><div class="hlab">${[0, 10, 20, 35, HEAT_MAX].map(v => `<span style="left:${pos(v)}">${v === HEAT_MAX ? v + '+' : v}</span>`).join('')}</div><div><span class="sw" style="background:${HEAT_NONE}"></span><span>${tt('geen verlies')}</span></div>`;
 }
 const roomTop = r => {
   const R = wallRoof(r);
@@ -402,9 +402,11 @@ function set3d(on) {
   stage.classList.toggle('is3d', on);
   const b = $('z-3d');
   b.setAttribute('aria-pressed', String(on));
-  b.textContent = on ? '2D' : '2,5D';
+  b.textContent = on ? '2D' : tt('2,5D');
   $('hint').textContent = on
-    ? 'Draaien en kantelen: sleep met ingedrukt scrollwiel (of Shift + slepen) vanaf het punt waar je omheen wilt draaien. Slepen schuift, scrollen zoomt. Klik op een vloer of wand om die te bewerken. D: terug naar de plattegrond.'
+    ? tt(
+        'Draaien en kantelen: sleep met ingedrukt scrollwiel (of Shift + slepen) vanaf het punt waar je omheen wilt draaien. Slepen schuift, scrollen zoomt. Klik op een vloer of wand om die te bewerken. D: terug naar de plattegrond.'
+      )
     : HINTS[tool];
   if (on) fit3d();
   renderCanvas();
@@ -941,7 +943,7 @@ function canvasVides(lb) {
     if (sel && sel.r === r.id)
       out += `<polygon points="${pts}" fill="var(--accent-soft-2)" stroke="none" pointer-events="none"/>`;
     out += `<polygon data-k="vide" data-r="${r.id}" points="${pts}" fill="url(#videhatch)" stroke="var(--wall)" stroke-width="5" stroke-linejoin="miter" style="cursor:pointer"/>`;
-    const t1 = `${r.kind === 'trap' ? 'Trappenhuis' : 'Vide'} · ${r.name}`,
+    const t1 = `${r.kind === 'trap' ? tt('Trappenhuis') : tt('Vide')} · ${r.name}`,
       t2 = `loopt door vanaf ${base.name}`,
       xs = r.pts.map(p => p.x),
       w = Math.max(lb.txtW(t1, 10.5) * 1.15, lb.txtW(t2, 10)),
@@ -1743,13 +1745,13 @@ function pipeLegendHtml() {
     es = N.edges.filter(e => !e.vert && e.a.f === curFloor);
   const row = (st, txt) => `<div><span class="sw" style="${st}"></span><span>${txt}</span></div>`;
   let h = '';
-  if (es.some(e => N.indexEdges.has(e))) h += row('background:var(--c-index);opacity:.7', 'Indexcircuit');
+  if (es.some(e => N.indexEdges.has(e))) h += row('background:var(--c-index);opacity:.7', tt('Indexcircuit'));
   if (es.some(e => e.inTree && vState(e.v, e.pp) === 'bad'))
     h += row(`background:${PIPE_FAST};opacity:.8`, `Leiding te klein (boven ${nv(V_MAX, 1)} m/s)`);
   if (es.some(e => e.inTree && vState(e.v, e.pp) === 'warn'))
     h += row(`background:${PIPE_FAST};opacity:.4`, `Stromingsgeluid (${nv(V_OK, 1)}–${nv(V_MAX, 1)} m/s)`);
   if ((P.pipes || []).some(pp => pp.hidden && pp.floorId === curFloor))
-    h += row('background:none;height:0;border-top:3px dashed var(--c-supply)', 'Leiding weggewerkt');
+    h += row('background:none;height:0;border-top:3px dashed var(--c-supply)', tt('Leiding weggewerkt'));
   return h;
 }
 function renderLegend() {

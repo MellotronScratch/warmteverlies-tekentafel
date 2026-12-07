@@ -16,14 +16,14 @@ const PALETTE = [
   '#0F766E'
 ];
 const ADJ = {
-  buiten: 'Buiten',
-  grond: 'Grond / kruipruimte',
-  onverwarmd: 'Onverwarmde ruimte',
-  buurwoning: 'Buurwoning',
-  temp: 'Ruimte met vaste temperatuur'
+  buiten: tt('Buiten'),
+  grond: tt('Grond / kruipruimte'),
+  onverwarmd: tt('Onverwarmde ruimte'),
+  buurwoning: tt('Buurwoning'),
+  temp: tt('Ruimte met vaste temperatuur')
 };
 const DU_TYPES = new Set(['buiten', 'grond', 'onverwarmd']);
-const KINDS = { wand: 'Wand', raam: 'Raam / deur', vloer: 'Vloer', dak: 'Dak / plafond' };
+const KINDS = { wand: tt('Wand'), raam: tt('Raam / deur'), vloer: tt('Vloer'), dak: tt('Dak / plafond') };
 const RS = { wand: [0.13, 0.04], raam: [0.13, 0.04], vloer: [0.17, 0.04], dak: [0.1, 0.04] };
 const LET = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
 const MAT_ADDED = { 2: ['m-staal'], 3: ['m-supafil-spouw', 'm-supafil-frame', 'm-supafil-loft'], 4: ['m-eps-parels'] }; // presets added later: version -> ids, added once to existing projects
@@ -119,29 +119,29 @@ const DEFAULT_SETTINGS = {
 };
 // improvement advice: constructions of this kind facing outside/ground/unheated with U above 'on' get the measure, to U 'to'
 const ADVICE_DEFAULT = {
-  raam: { on: 1.6, to: 1.1, label: 'Ramen en deuren vervangen door HR++ glas' },
-  wand: { on: 0.7, to: 0.4, label: 'Gevel of spouw na-isoleren' },
-  vloer: { on: 0.7, to: 0.29, label: 'Vloer of kruipruimte isoleren' },
-  dak: { on: 0.6, to: 0.2, label: 'Dak of zoldervloer isoleren' }
+  raam: { on: 1.6, to: 1.1, label: tt('Ramen en deuren vervangen door HR++ glas') },
+  wand: { on: 0.7, to: 0.4, label: tt('Gevel of spouw na-isoleren') },
+  vloer: { on: 0.7, to: 0.29, label: tt('Vloer of kruipruimte isoleren') },
+  dak: { on: 0.6, to: 0.2, label: tt('Dak of zoldervloer isoleren') }
 };
 const VENT_SYS = {
-  A: 'A · natuurlijke toe- en afvoer',
-  C: 'C · natuurlijke toevoer, mechanische afvoer',
-  D: 'D · balansventilatie met WTW'
+  A: tt('A · natuurlijke toe- en afvoer'),
+  C: tt('C · natuurlijke toevoer, mechanische afvoer'),
+  D: tt('D · balansventilatie met WTW')
 };
 // crawl space (NEN-EN-ISO 13370, ventilated crawl space): thermal conductivity of the soil (W/mK), the ground cover
 // (λ of a loose layer on the soil; a foil has no thermal resistance) and the ventilation openings per metre perimeter (m²/m)
-const CRAWL_SOIL = { zand: ['Zand', 2.0], klei: ['Klei of leem', 1.5], veen: ['Veen', 1.0] };
+const CRAWL_SOIL = { zand: [tt('Zand'), 2.0], klei: [tt('Klei of leem'), 1.5], veen: [tt('Veen'), 1.0] };
 const CRAWL_COVER = {
-  geen: ['Geen', 0],
-  folie: ['Bodemfolie', 0],
-  schelpen: ['Laag schelpen op de bodem', 0.12],
-  eps: ['Laag EPS-parels op de bodem', 0.04]
+  geen: [tt('Geen'), 0],
+  folie: [tt('Bodemfolie'), 0],
+  schelpen: [tt('Laag schelpen op de bodem'), 0.12],
+  eps: [tt('Laag EPS-parels op de bodem'), 0.04]
 };
 const CRAWL_VENT = {
-  weinig: ['Weinig ventilatieopeningen', 0.0005],
-  normaal: ['Normaal geventileerd', 0.0015],
-  veel: ['Veel ventilatieopeningen', 0.003]
+  weinig: [tt('Weinig ventilatieopeningen'), 0.0005],
+  normaal: [tt('Normaal geventileerd'), 0.0015],
+  veel: [tt('Veel ventilatieopeningen'), 0.003]
 };
 const CRAWL_DEF = { soil: 'zand', cover: 'geen', coverD: 200, vent: 'normaal', auto: true };
 const RHOC = 0.335; // W per (m³/h)·K  (1,2 kg/m³ × 1005 J/kgK / 3600)
@@ -153,10 +153,10 @@ const esc = s =>
     c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]
   );
 const fmt = (v, d = 2) =>
-  Number.isFinite(v) ? v.toLocaleString('nl-NL', { minimumFractionDigits: d, maximumFractionDigits: d }) : '–';
-const fmtW = v => (Number.isFinite(v) ? Math.round(v).toLocaleString('nl-NL') : '–');
+  Number.isFinite(v) ? v.toLocaleString(LOC, { minimumFractionDigits: d, maximumFractionDigits: d }) : '–';
+const fmtW = v => (Number.isFinite(v) ? Math.round(v).toLocaleString(LOC) : '–');
 const nv = (v, d = 3) =>
-  Number.isFinite(v) ? v.toLocaleString('nl-NL', { maximumFractionDigits: d, useGrouping: false }) : '';
+  Number.isFinite(v) ? v.toLocaleString(LOC, { maximumFractionDigits: d, useGrouping: false }) : '';
 const num = s => {
   if (s == null) return null;
   const t = String(s).trim().replace(',', '.');
@@ -187,7 +187,7 @@ function opening(name, w, h, cid) {
 // an ordinary inner door (hollow core or thin solid wood): about 2,2 W/m²K with room air on both sides. Indicative.
 const INNER_DOOR = {
   id: 'c10',
-  name: 'Binnendeur, niet geïsoleerd',
+  name: tt('Binnendeur, niet geïsoleerd'),
   kind: 'raam',
   U: 2.2,
   color: '#9F1239',
@@ -408,13 +408,13 @@ function emptyProject(name) {
   const p = exampleProject();
   return normalizeProject({
     id: 'p' + rid(),
-    name: name || 'Nieuw project',
+    name: name || tt('Nieuw project'),
     example: false,
     updatedAt: Date.now(),
     settings: { ...DEFAULT_SETTINGS },
     materials: p.materials,
     constructions: p.constructions,
-    floors: [{ id: 'f' + rid(), name: 'Begane grond' }],
+    floors: [{ id: 'f' + rid(), name: tt('Begane grond') }],
     rooms: []
   });
 }
@@ -446,7 +446,7 @@ function normalizeProject(p) {
   scrubProject(p);
   p.images = imgs;
   p.id = String(p.id || 'p' + rid()).replace(/[^A-Za-z0-9_-]/g, '') || 'p' + rid();
-  p.name = String(p.name || 'Project');
+  p.name = String(p.name || tt('Project'));
   if (typeof p.shared !== 'string') delete p.shared; // fingerprint of the share link this copy came from (js/share.js)
   const legacy = p.settings && !p.settings.ventSys; // projects from before ventilation per room: keep their results
   // the standby loss used to be kWh per day at the tank temperature; now watts as on the label (65 °C, room 20 °C)
@@ -520,14 +520,14 @@ function normalizeProject(p) {
     m.lambda = +m.lambda || 0;
     m.R = +m.R || 0;
     m.color = m.color || '#BBBBBB';
-    m.name = String(m.name || 'Materiaal');
+    m.name = String(m.name || tt('Materiaal'));
   });
   p.constructions.forEach((c, i) => {
     c.id = c.id || rid();
     c.kind = KINDS[c.kind] ? c.kind : 'wand';
     c.U = Number(c.U) || 0;
     c.color = c.color || PALETTE[i % PALETTE.length];
-    c.name = String(c.name || 'Constructie');
+    c.name = String(c.name || tt('Constructie'));
     c.mode = c.mode === 'lagen' ? 'lagen' : 'U';
     c.inner = !!c.inner;
     if (+c.Una > 0) c.Una = +c.Una;
@@ -547,9 +547,9 @@ function normalizeProject(p) {
   });
   p.rooms = Array.isArray(p.rooms) ? p.rooms.filter(r => r && Array.isArray(r.pts) && r.pts.length >= 3) : [];
   p.floors = Array.isArray(p.floors) && p.floors.length ? p.floors.filter(f => f && f.id) : [];
-  if (!p.floors.length) p.floors = [{ id: 'f' + rid(), name: 'Begane grond' }];
+  if (!p.floors.length) p.floors = [{ id: 'f' + rid(), name: tt('Begane grond') }];
   p.floors.forEach(f => {
-    f.name = String(f.name || 'Verdieping');
+    f.name = String(f.name || tt('Verdieping'));
     f.below = f.below === 'kelder' || f.below === 'kruip' ? f.below : '';
     // underlay image: position and size in metres, opacity 0.1–1, rotation in degrees around its centre
     const b = f.bg;
@@ -634,7 +634,7 @@ function normalizeProject(p) {
         mat,
         dn,
         extra: Math.max(0, +x.extra || 0),
-        name: String(x.name || 'Leiding'),
+        name: String(x.name || tt('Leiding')),
         ...(x.hidden ? { hidden: true } : {}), // in floor, wall or boxing: flow noise not audible
         // height: along the floor (default), along the ceiling, or at its own height above the floor (m)
         ...(['plafond', 'invloer', 'inplafond'].includes(x.at)
@@ -695,7 +695,7 @@ function normalizeProject(p) {
         to: p.floors[b].id,
         mat,
         dn,
-        name: String(x.name || 'Stijgleiding ' + (i + 1)),
+        name: String(x.name || tt('Stijgleiding ') + (i + 1)),
         ...(x.hidden ? { hidden: true } : {})
       };
     })
@@ -717,7 +717,7 @@ function normalizeProject(p) {
     // counts as living space (woonoppervlak): true/false when the user chose, otherwise guessed from name and heating
     if (typeof r.go !== 'boolean') delete r.go;
     r.id = r.id || rid();
-    r.name = String(r.name || 'Ruimte');
+    r.name = String(r.name || tt('Ruimte'));
     r.temp = Number.isFinite(+r.temp) ? +r.temp : 20;
     r.height = +r.height > 0 ? +r.height : p.settings.height;
     if (r.sup == null && r.ext == null) {
@@ -810,7 +810,7 @@ function normalizeProject(p) {
       .map(it => ({
         id: it.id || rid(),
         kind: it.kind,
-        name: String(it.name || (it.kind === 'raam' ? 'Dakraam' : 'Dakkapel')),
+        name: String(it.name || (it.kind === 'raam' ? tt('Dakraam') : tt('Dakkapel'))),
         slope: it.slope | 0,
         w: +it.w > 0 ? +it.w : 1,
         h: +it.h > 0 ? +it.h : 1,
@@ -845,7 +845,7 @@ function normalizeProject(p) {
         s.adjT = Number.isFinite(+s.adjT) ? +s.adjT : 20;
         s.openings = (s.openings || []).map(o => ({
           id: o.id || rid(),
-          name: o.name || 'Raam',
+          name: o.name || tt('Raam'),
           w: +o.w || 0,
           h: +o.h || 0,
           cid: o.cid || '',
@@ -964,11 +964,11 @@ let layersOpen = false,
   underOpen = false;
 const layerOn = k => layers[k] !== false;
 const LAYERS = [
-  ['pipes', 'Leidingen en warmtepomp'],
-  ['emit', 'Radiatoren en vloerverwarming'],
-  ['air', 'Luchtstromen (ventilatie)'],
-  ['stairs', 'Trappen'],
-  ['bg', 'Onderlegger (afbeelding)']
+  ['pipes', tt('Leidingen en warmtepomp')],
+  ['emit', tt('Radiatoren en vloerverwarming')],
+  ['air', tt('Luchtstromen (ventilatie)')],
+  ['stairs', tt('Trappen')],
+  ['bg', tt('Onderlegger (afbeelding)')]
 ];
 function setLayer(k, on) {
   if (layerOn(k) === on) return;
@@ -984,10 +984,10 @@ function renderFloorbar() {
     df = defaultUnder(curFloor),
     others = P.floors.filter(f => f.id !== curFloor).reverse();
   $('floorbar').innerHTML =
-    `<div class="floors" role="group" aria-label="Verdieping">${P.floors.map(f => `<button data-floor="${f.id}" aria-pressed="${f.id === curFloor}">${esc(f.name)} <span style="opacity:.7">${P.rooms.filter(r => r.floorId === f.id).length}</span></button>`).join('')}<button data-floor="__add" title="Verdieping toevoegen" aria-label="Verdieping toevoegen">+</button></div>
-  <details class="layersmenu undmenu" ${underOpen && others.length ? 'open' : ''}><summary class="btn small undbtn" id="btn-under" aria-pressed="${!!(showUnder && uf)}" ${others.length ? '' : 'aria-disabled="true"'} title="${others.length ? 'Kies welke verdieping lichtgrijs als ondergrond staat (O zet hem aan of uit)' : 'Er is geen andere verdieping'}">Ondergrond: ${showUnder && uf ? esc(uf.name) : 'uit'}</summary><div class="lmenu"><label class="chk"><input type="radio" name="under" data-under="" ${showUnder && uf ? '' : 'checked'}> Uit</label>${others.map(f => `<label class="chk"><input type="radio" name="under" data-under="${f.id}" ${showUnder && uf && uf.id === f.id ? 'checked' : ''}> ${esc(f.name)}${df && df.id === f.id ? ' <span style="opacity:.6">(eronder)</span>' : ''}</label>`).join('')}</div></details>
-  <details class="layersmenu" ${layersOpen ? 'open' : ''}><summary class="btn small" title="Lagen in de tekening aan of uit zetten">Lagen${LAYERS.some(([k]) => !layerOn(k)) ? ' ·' + LAYERS.filter(([k]) => !layerOn(k)).length + ' uit' : ''}</summary><div class="lmenu">${LAYERS.map(([k, l]) => `<label class="chk"><input type="checkbox" data-layer="${k}" ${layerOn(k) ? 'checked' : ''}> ${l}</label>`).join('')}</div></details>
-  <button class="btn small" data-heatview aria-pressed="${heatView}" title="Kleur elk vlak naar zijn warmteverlies per m²: groen is weinig, rood is veel">Warmtebeeld</button>`;
+    `<div class="floors" role="group" aria-label="${tt('Verdieping')}">${P.floors.map(f => `<button data-floor="${f.id}" aria-pressed="${f.id === curFloor}">${esc(f.name)} <span style="opacity:.7">${P.rooms.filter(r => r.floorId === f.id).length}</span></button>`).join('')}<button data-floor="__add" title="${tt('Verdieping toevoegen')}" aria-label="${tt('Verdieping toevoegen')}">+</button></div>
+  <details class="layersmenu undmenu" ${underOpen && others.length ? 'open' : ''}><summary class="btn small undbtn" id="btn-under" aria-pressed="${!!(showUnder && uf)}" ${others.length ? '' : 'aria-disabled="true"'} title="${others.length ? tt('Kies welke verdieping lichtgrijs als ondergrond staat (O zet hem aan of uit)') : tt('Er is geen andere verdieping')}">${tt('Ondergrond: {v}', { v: showUnder && uf ? esc(uf.name) : tt('uit') })}</summary><div class="lmenu"><label class="chk"><input type="radio" name="under" data-under="" ${showUnder && uf ? '' : 'checked'}> ${tt('Uit')}</label>${others.map(f => `<label class="chk"><input type="radio" name="under" data-under="${f.id}" ${showUnder && uf && uf.id === f.id ? 'checked' : ''}> ${esc(f.name)}${df && df.id === f.id ? ` <span style="opacity:.6">(${tt('eronder')})</span>` : ''}</label>`).join('')}</div></details>
+  <details class="layersmenu" ${layersOpen ? 'open' : ''}><summary class="btn small" title="${tt('Lagen in de tekening aan of uit zetten')}">${tt('Lagen')}${LAYERS.some(([k]) => !layerOn(k)) ? ' ·' + tt('{n} uit', { n: LAYERS.filter(([k]) => !layerOn(k)).length }) : ''}</summary><div class="lmenu">${LAYERS.map(([k, l]) => `<label class="chk"><input type="checkbox" data-layer="${k}" ${layerOn(k) ? 'checked' : ''}> ${l}</label>`).join('')}</div></details>
+  <button class="btn small" data-heatview aria-pressed="${heatView}" title="${tt('Kleur elk vlak naar zijn warmteverlies per m²: groen is weinig, rood is veel')}">${tt('Warmtebeeld')}</button>`;
 }
 $('floorbar').addEventListener('change', e => {
   const c = e.target.closest('[data-layer]');
@@ -1030,7 +1030,7 @@ function addFloor() {
   const n = P.floors.length;
   const f = {
     id: 'f' + rid(),
-    name: n === 1 ? '1e verdieping' : n === 2 ? '2e verdieping' : n === 3 ? 'Zolder' : n + 'e verdieping'
+    name: n === 1 ? '1e verdieping' : n === 2 ? '2e verdieping' : n === 3 ? tt('Zolder') : n + 'e verdieping'
   };
   P.floors.push(f);
   markDirty();
@@ -1043,7 +1043,7 @@ function addBelow(kind) {
   pushUndo();
   const f = {
     id: 'f' + rid(),
-    name: kind === 'kelder' ? 'Kelder' : 'Kruipruimte',
+    name: kind === 'kelder' ? tt('Kelder') : tt('Kruipruimte'),
     below: kind === 'kelder' ? 'kelder' : 'kruip'
   };
   P.floors.unshift(f);
@@ -1055,7 +1055,7 @@ function addBelow(kind) {
 }
 // <select> to move an element to another floor
 function floorSelect(id, f, cur, label) {
-  return `<label class="f" for="${id}">${label || 'Verdieping'}<select class="in" id="${id}" data-f="${f}">${P.floors
+  return `<label class="f" for="${id}">${label || tt('Verdieping')}<select class="in" id="${id}" data-f="${f}">${P.floors
     .map(fl => `<option value="${fl.id}" ${fl.id === cur ? 'selected' : ''}>${esc(fl.name)}</option>`)
     .reverse()
     .join('')}</select></label>`;

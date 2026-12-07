@@ -10,6 +10,8 @@ Bovenaan staat het totale **warmteverlies** van het huis. Heb je onder *Resultat
 
 Met de knop rechtsboven, naast *Ongedaan*, wissel je de weergave tussen **automatisch** (volgt de instelling van je computer of telefoon), **licht** en **donker**. Je browser onthoudt de keuze, ook voor de handleiding.
 
+Met de **taalknop** helemaal rechtsboven (NL, EN, DE) kies je de taal van de app: Nederlands, Engels of Duits. Standaard volgt de app de taal van je browser; je browser onthoudt je keuze. De handleiding, de gegevens zoals materialen en warmtepompen, en de namen in je project blijven zoals ze zijn.
+
 Met **Over** onderaan de gereedschapsbalk links open je een venster met links naar deze handleiding en naar de pagina waar je een fout meldt of een idee deelt.
 
 Het paneel heeft zeven tabbladen. Is het paneel smal, dan staan ze op twee regels.
@@ -23,6 +25,8 @@ Het paneel heeft zeven tabbladen. Is het paneel smal, dan staan ze op twee regel
 - **Project**: verdiepingen, rekenwaarden en je projecten, met importeren en exporteren (JSON, CSV en heatlossjs).
 
 Lange uitleg staat in het paneel ingeklapt: de eerste zin is zichtbaar, de rest opent met **Meer uitleg**. In het rapport en in deze handleiding staat alles voluit.
+
+Bovenin de tekening staat een korte uitleg bij het gereedschap dat je gebruikt. Zit die in de weg, klik dan op het **×** ernaast. Er blijft dan alleen een klein **?** staan, waarmee je de uitleg terughaalt. Je browser onthoudt de keuze.
 
 Met **Lagen** boven de tekening zet je leidingen en warmtepomp, radiatoren en vloerverwarming, luchtstromen, trappen en de onderlegger aan of uit. Zo werk je rustiger aan de ruimtes en wanden. Kies je een gereedschap voor iets wat uit staat, zoals *Leiding*, dan komt die laag vanzelf terug.
 

@@ -1,7 +1,7 @@
 // Afgifte (radiatoren, convectoren, vloerverwarming), leidingen en systeeminhoud.
 'use strict';
 /* ---------- heat emitters and their connection pipes ---------- */
-const EM_KINDS = { rad: 'Radiator', conv: 'Convector', fan: 'Fancoil', vv: 'Vloerverwarming' };
+const EM_KINDS = { rad: tt('Radiator'), conv: tt('Convector'), fan: tt('Fancoil'), vv: tt('Vloerverwarming') };
 const EM_N = { rad: 1.3, conv: 1.4, fan: 1.0, vv: 1.0 };
 const EM_NOM = { rad: [75, 65, 20], conv: [75, 65, 20], fan: [35, 30, 20] }; // conditions the stated output refers to
 /* ---------- supply/return difference and flow ----------
@@ -156,14 +156,14 @@ function viewPipe(pp) {
     vl = vLimit(pp),
     cap = pipeCapacity(pp.mat, pp.dn, vl),
     S = P.settings;
-  return `<div class="sec"><button class="crumb" data-act="desel">← Alle ruimtes</button><input class="title" id="f-pipe-name" data-f="pipe.name" value="${esc(pp.name)}" aria-label="Naam leiding"></div>
+  return `<div class="sec"><button class="crumb" data-act="desel">${tt('← Alle ruimtes')}</button><input class="title" id="f-pipe-name" data-f="pipe.name" value="${esc(pp.name)}" aria-label="${tt('Naam leiding')}"></div>
   <div class="fields">${floorSelect('f-pipe-fl', 'pipe.floorId', pp.floorId)}</div>
-  <div class="fields"><label class="f" for="f-pipe-mat">Materiaal<select class="in" id="f-pipe-mat" data-f="pipe.mat">${Object.entries(
+  <div class="fields"><label class="f" for="f-pipe-mat">${tt('Materiaal')}<select class="in" id="f-pipe-mat" data-f="pipe.mat">${Object.entries(
     PIPES
   )
     .map(([k, v]) => `<option value="${k}" ${pp.mat === k ? 'selected' : ''}>${v.label}</option>`)
     .join('')}</select></label>
-    <label class="f" for="f-pipe-dn">Diameter<select class="in" id="f-pipe-dn" data-f="pipe.dn">${Object.keys(
+    <label class="f" for="f-pipe-dn">${tt('Diameter')}<select class="in" id="f-pipe-dn" data-f="pipe.dn">${Object.keys(
       PIPES[pp.mat].d
     )
       .map(
@@ -171,28 +171,28 @@ function viewPipe(pp) {
           `<option value="${esc(d)}" ${pp.dn === d ? 'selected' : ''}>${esc(dnLabel(pp.mat, d))} (inwendig ${nv(PIPES[pp.mat].d[d], 1)} mm)</option>`
       )
       .join('')}</select></label>
-    ${numField('f-pipe-x', 'pipe.extra', 'Extra lengte', 'm', pp.extra, 1)}</div>
-  <div class="fields"><label class="f" for="f-pipe-at">Hoogte<select class="in" id="f-pipe-at" data-f="pipe.at">${[
-    ['vloer', 'Langs de vloer'],
-    ['invloer', 'In de vloer'],
-    ['plafond', 'Langs het plafond'],
-    ['inplafond', 'In het plafond'],
-    ['hoogte', 'Op een eigen hoogte']
+    ${numField('f-pipe-x', 'pipe.extra', tt('Extra lengte'), 'm', pp.extra, 1)}</div>
+  <div class="fields"><label class="f" for="f-pipe-at">${tt('Hoogte')}<select class="in" id="f-pipe-at" data-f="pipe.at">${[
+    ['vloer', tt('Langs de vloer')],
+    ['invloer', tt('In de vloer')],
+    ['plafond', tt('Langs het plafond')],
+    ['inplafond', tt('In het plafond')],
+    ['hoogte', tt('Op een eigen hoogte')]
   ]
     .map(([k, l]) => `<option value="${k}" ${(pp.at || 'vloer') === k ? 'selected' : ''}>${l}</option>`)
     .join(
       ''
-    )}</select></label>${pp.at === 'hoogte' ? numField('f-pipe-z', 'pipe.z', 'Boven de vloer', 'm', pp.z || 0, 2) : ''}</div>
+    )}</select></label>${pp.at === 'hoogte' ? numField('f-pipe-z', 'pipe.z', tt('Boven de vloer'), 'm', pp.z || 0, 2) : ''}</div>
   ${pp.at === 'invloer' ? '<p class="note">De leiding ligt in de vloer, bijvoorbeeld in een mantelbuis in het beton gestort. Hij telt daarom als weggewerkt.</p>' : ''}
   ${pp.at && pp.at !== 'invloer' ? `<p class="note">De leiding loopt ${pipeAtText(pp)} (${fmt(pipeZ(pp), 2)} m boven de vloer${pp.at === 'inplafond' ? ', in de vloer van de verdieping erboven' : ''}). Het stuk omlaag naar een radiator, convector, vloerverwarming of de warmtepomp telt mee in de lengte, en een stijgleiding begint of eindigt op deze hoogte.</p>` : ''}
   ${pipeRiserHtml(pp)}
-  <label class="chk"><input type="checkbox" id="f-pipe-hid" data-f="pipe.hidden" ${pp.hidden ? 'checked' : ''}> Weggewerkt: in de vloer, een muur, een koof of de kruipruimte</label>
+  <label class="chk"><input type="checkbox" id="f-pipe-hid" data-f="pipe.hidden" ${pp.hidden ? 'checked' : ''}> ${tt('Weggewerkt: in de vloer, een muur, een koof of de kruipruimte')}</label>
   <p class="note">Stromingsgeluid hoor je alleen bij een leiding die in een kamer in het zicht loopt. Een weggewerkte leiding mag daarom sneller stromen: tot ${nv(V_MAX, 1)} m/s in plaats van ${nv(V_OK, 1)} m/s. Daarboven is ook een weggewerkte leiding te klein, omdat het drukverlies snel oploopt. In de tekening is een weggewerkte leiding gestreept.</p>
   ${netPipeHtml(pp)}
   <div class="det">Getekend ${fmt(len)} m + extra ${fmt(pp.extra)} m = ${fmt(tot)} m<br>Inhoud aanvoer + retour: <b>${fmt(vol, 1)} liter</b><br>Draagt bij ${nv(vl, 1)} m/s ongeveer ${fmt(cap, 1)} kW (ΔT ${fmt(sysDT(), 1)} K)</div>
-  <p class="note">Eén lijn staat voor aanvoer én retour. Vul bij <i>Extra lengte</i> stukken in die je niet tekent. Koppelingen en bochten tellen niet mee. De inhoud gaat mee in de systeeminhoud onder <button class="crumb" data-act="gotab" data-tab="wp">Warmtepomp</button>.</p>
+  <p class="note">Eén lijn staat voor aanvoer én retour. Vul bij <i>Extra lengte</i> stukken in die je niet tekent. Koppelingen en bochten tellen niet mee. De inhoud gaat mee in de systeeminhoud onder <button class="crumb" data-act="gotab" data-tab="wp">${tt('Warmtepomp')}</button>.</p>
   <p class="note">Hoekpunt verslepen: sleep het. Klik op een + om een punt toe te voegen, en dubbelklik op een punt om het weg te halen.</p>
-  <div class="row"><button class="btn danger" data-act="delpipe">Leiding verwijderen</button></div>`;
+  <div class="row"><button class="btn danger" data-act="delpipe">${tt('Leiding verwijderen')}</button></div>`;
 }
 // risers at the ends of a pipe, or buttons to add one
 function pipeRiserHtml(pp) {
@@ -226,14 +226,14 @@ function viewRiser(rs) {
     fl = id => esc(P.floors[floorIdx(id)].name),
     open = [rs.from, rs.to].filter(f => !floors.includes(f)),
     vol = info.L * 2 * pipeLpm(rs.mat, rs.dn);
-  return `<div class="sec"><button class="crumb" data-act="desel">← Alle ruimtes</button><input class="title" id="f-rs-name" data-f="riser.name" value="${esc(rs.name)}" aria-label="Naam stijgleiding"></div>
-  <div class="fields">${floorSelect('f-rs-from', 'riser.from', rs.from, 'Van')}${floorSelect('f-rs-to', 'riser.to', rs.to, 'Tot en met')}</div>
-  <div class="fields"><label class="f" for="f-rs-mat">Materiaal<select class="in" id="f-rs-mat" data-f="riser.mat">${Object.entries(
+  return `<div class="sec"><button class="crumb" data-act="desel">${tt('← Alle ruimtes')}</button><input class="title" id="f-rs-name" data-f="riser.name" value="${esc(rs.name)}" aria-label="${tt('Naam stijgleiding')}"></div>
+  <div class="fields">${floorSelect('f-rs-from', 'riser.from', rs.from, tt('Van'))}${floorSelect('f-rs-to', 'riser.to', rs.to, tt('Tot en met'))}</div>
+  <div class="fields"><label class="f" for="f-rs-mat">${tt('Materiaal')}<select class="in" id="f-rs-mat" data-f="riser.mat">${Object.entries(
     PIPES
   )
     .map(([k, v]) => `<option value="${k}" ${rs.mat === k ? 'selected' : ''}>${v.label}</option>`)
     .join('')}</select></label>
-    <label class="f" for="f-rs-dn">Diameter<select class="in" id="f-rs-dn" data-f="riser.dn">${Object.keys(
+    <label class="f" for="f-rs-dn">${tt('Diameter')}<select class="in" id="f-rs-dn" data-f="riser.dn">${Object.keys(
       PIPES[rs.mat].d
     )
       .map(
@@ -241,12 +241,12 @@ function viewRiser(rs) {
           `<option value="${esc(d)}" ${rs.dn === d ? 'selected' : ''}>${esc(dnLabel(rs.mat, d))} (inwendig ${nv(PIPES[rs.mat].d[d], 1)} mm)</option>`
       )
       .join('')}</select></label></div>
-  <label class="chk"><input type="checkbox" id="f-rs-hid" data-f="riser.hidden" ${rs.hidden ? 'checked' : ''}> Weggewerkt: in een koker, muur of kast</label>
+  <label class="chk"><input type="checkbox" id="f-rs-hid" data-f="riser.hidden" ${rs.hidden ? 'checked' : ''}> ${tt('Weggewerkt: in een koker, muur of kast')}</label>
   ${netPipeHtml(rs)}
   <div class="det">Lengte ${fmt(info.L, 2)} m (van de leiding onderaan tot de leiding bovenaan)<br>Inhoud aanvoer + retour: <b>${fmt(vol, 1)} liter</b>${floors.length ? `<br>Aangesloten op ${floors.map(fl).join(', ')}` : ''}</div>
   ${open.length ? `<p class="note" style="color:var(--warn)">⚠ Op ${open.map(fl).join(' en ')} sluit nog niets aan. Ga naar die verdieping en teken een leiding vanaf het rondje, of sleep het rondje naar het uiteinde van een radiator.</p>` : ''}
   <p class="note">Een stijgleiding verbindt de leidingen die op deze plek beginnen, eindigen of langslopen, op alle verdiepingen van <i>Van</i> tot en met <i>Tot en met</i>. Sleep het ↕-teken om hem te verplaatsen: de leidingpunten erop gaan mee.</p>
-  <div class="row"><button class="btn danger" data-act="delriser">Stijgleiding verwijderen</button></div>`;
+  <div class="row"><button class="btn danger" data-act="delriser">${tt('Stijgleiding verwijderen')}</button></div>`;
 }
 function volumeHtml() {
   if (!hpList) return '';
@@ -257,14 +257,14 @@ function volumeHtml() {
     req = hp ? (+hp.minInhoud > 0 ? +hp.minInhoud : S.minVolL * max7) : 0,
     ok = v.total >= req;
   const row = (l, x) => `<tr><td>${l}</td><td>${fmt(x, 1)} l</td></tr>`;
-  return `<div class="sec"><h3>Systeeminhoud</h3>
-    <div class="tablewrap"><table class="calc"><tbody>${row('Leidingen (getekend, aanvoer + retour)', v.pipes)}${row('Radiatoren, convectoren en fancoils', v.rad)}${row('Vloerverwarming (lussen 16×2)', v.vv)}${row('Warmtepomp', v.hp)}${v.buf > 0 ? row('Schakelvat', v.buf) : ''}<tr class="sum"><td>Totaal</td><td>${fmt(v.total, 0)} l</td></tr></tbody></table></div>
-    <div class="fields">${numField('f-s-hpvol', 'set.hpVol', 'Inhoud warmtepomp', 'l', S.hpVol, 1)}${numField('f-s-buf', 'set.bufVol', 'Schakelvat (extra inhoud)', 'l', S.bufVol, 0)}${numField('f-s-minv', 'set.minVolL', 'Vuistregel minimaal', 'l per kW', S.minVolL, 1)}</div>
+  return `<div class="sec"><h3>${tt('Systeeminhoud')}</h3>
+    <div class="tablewrap"><table class="calc"><tbody>${row(tt('Leidingen (getekend, aanvoer + retour)'), v.pipes)}${row(tt('Radiatoren, convectoren en fancoils'), v.rad)}${row(tt('Vloerverwarming (lussen 16×2)'), v.vv)}${row(tt('Warmtepomp'), v.hp)}${v.buf > 0 ? row(tt('Schakelvat'), v.buf) : ''}<tr class="sum"><td>${tt('Totaal')}</td><td>${fmt(v.total, 0)} l</td></tr></tbody></table></div>
+    <div class="fields">${numField('f-s-hpvol', 'set.hpVol', tt('Inhoud warmtepomp'), 'l', S.hpVol, 1)}${numField('f-s-buf', 'set.bufVol', tt('Schakelvat (extra inhoud)'), 'l', S.bufVol, 0)}${numField('f-s-minv', 'set.minVolL', tt('Vuistregel minimaal'), 'l per kW', S.minVolL, 1)}</div>
     ${
       hp
         ? `<div class="kcard"><div class="kh"><span>Nodig voor ${esc(hp.merk)} ${esc(hp.model)}</span><b>${fmt(req, 0)} l</b></div>
       <div class="row">${ok ? `<span class="chip ok">✓ voldoende inhoud (${fmt(v.total, 0)} l)</span>` : `<span class="chip bad">⚠ ${fmt(req - v.total, 0)} l te weinig: overweeg een schakelvat</span>`}</div>
-      <span class="note">${+hp.minInhoud > 0 ? 'Minimale inhoud volgens de opgave in de warmtepomplijst.' : `Vuistregel: ${nv(S.minVolL, 1)} l per kW maximaal vermogen bij +7 °C (${fmt(max7, 1)} kW). Kijk in de installatiehandleiding voor de echte eis.`}</span></div>`
+      <span class="note">${+hp.minInhoud > 0 ? tt('Minimale inhoud volgens de opgave in de warmtepomplijst.') : `Vuistregel: ${nv(S.minVolL, 1)} l per kW maximaal vermogen bij +7 °C (${fmt(max7, 1)} kW). Kijk in de installatiehandleiding voor de echte eis.`}</span></div>`
         : '<p class="note">Kies hierboven een warmtepomp om de inhoud te beoordelen.</p>'
     }
     <p class="note">Een warmtepomp heeft genoeg water in het systeem nodig om te kunnen ontdooien en niet te vaak aan en uit te gaan. Tel alleen kringen mee die altijd open staan. Hebben radiatoren thermostaatkranen of heeft de vloerverwarming ruimteregeling, dan is de werkelijke inhoud lager. Is de inhoud te klein, dan vergroot een <b>schakelvat</b> de systeeminhoud. Een <b>buffervat</b> tussen aanvoer en retour (hydraulische scheiding) is iets anders: dat heb je nodig als de warmtepomp meer water moet rondpompen dan het afgiftesysteem aankan, of bij meerdere pompgroepen, zoals vloerverwarming met een eigen mengpomp. Dat volgt niet uit de inhoud maar uit het debiet. Overleg het met de installateur.</p>
@@ -516,7 +516,7 @@ function designNote(short) {
   ];
   return short
     ? `<p class="note"><b>Na isoleren:</b> gerekend met het warmteverlies na de aangevinkte verbeteradviezen.</p>`
-    : `<div class="warnbox"><b>Gerekend voor na het isoleren.</b> De afgifte, de aanvoertemperatuur, de stooklijn en de leidingdebieten gaan uit van het warmteverlies ná de aangevinkte verbeteradviezen (${L.map(esc).join(', ')}). Dat klopt pas als die maatregelen zijn uitgevoerd; tot die tijd is er meer afgifte of een hogere aanvoertemperatuur nodig. Vink de adviezen uit onder <button class="crumb" data-act="gotab" data-tab="res">Resultaten</button> om met het huis van nu te rekenen.</div>`;
+    : `<div class="warnbox"><b>Gerekend voor na het isoleren.</b> De afgifte, de aanvoertemperatuur, de stooklijn en de leidingdebieten gaan uit van het warmteverlies ná de aangevinkte verbeteradviezen (${L.map(esc).join(', ')}). Dat klopt pas als die maatregelen zijn uitgevoerd; tot die tijd is er meer afgifte of een hogere aanvoertemperatuur nodig. Vink de adviezen uit onder <button class="crumb" data-act="gotab" data-tab="res">${tt('Resultaten')}</button> om met het huis van nu te rekenen.</div>`;
 }
 const zoneEmit = (z, ts, tr) => z.ems.reduce((a, x) => a + emOutput(x.em, x.room, ts, tr), 0);
 // lowest supply temperature at which the emitters of a zone cover its heat loss
@@ -573,7 +573,7 @@ function addEmitter(kind, geom) {
   const mid = kind === 'vv' ? centroid(geom.pts) : { x: (geom.a.x + geom.b.x) / 2, y: (geom.a.y + geom.b.y) / 2 };
   const room = curRooms().find(r => pointInPoly(mid, r.pts));
   if (!room) {
-    toast('Teken het afgifte-element binnen een ruimte.');
+    toast(tt('Teken het afgifte-element binnen een ruimte.'));
     renderCanvas();
     return;
   }
@@ -585,7 +585,7 @@ function addEmitter(kind, geom) {
       ? {
           id: rid(),
           kind: 'vv',
-          name: 'Vloerverwarming' + (n > 1 ? ' ' + n : ''),
+          name: tt('Vloerverwarming') + (n > 1 ? ' ' + n : ''),
           pts: geom.pts,
           spacing: 15,
           cover: 'tegels',
@@ -596,7 +596,7 @@ function addEmitter(kind, geom) {
       : {
           id: rid(),
           kind: 'rad',
-          name: 'Radiator ' + n,
+          name: tt('Radiator ') + n,
           a: geom.a,
           b: geom.b,
           p: Math.round(emLen(geom) * 100) * 10,
@@ -633,7 +633,7 @@ function twFieldsHtml() {
   const S = P.settings,
     fixed = +S.flow > 0,
     q = sysFlow();
-  return `<div class="card"><b>Afgiftesysteem</b><div class="fields">${numField('f-tw-s', 'set.twSup', 'Aanvoertemperatuur', '°C', S.twSup, 1)}${fixed ? '' : numField('f-tw-r', 'set.twRet', 'Retourtemperatuur', '°C', S.twRet, 1)}${numField('f-tw-q', 'set.flow', 'Debiet warmtepomp', 'l/h', fixed ? S.flow : 0, 0)}</div>
+  return `<div class="card"><b>Afgiftesysteem</b><div class="fields">${numField('f-tw-s', 'set.twSup', tt('Aanvoertemperatuur'), '°C', S.twSup, 1)}${fixed ? '' : numField('f-tw-r', 'set.twRet', tt('Retourtemperatuur'), '°C', S.twRet, 1)}${numField('f-tw-q', 'set.flow', tt('Debiet warmtepomp'), 'l/h', fixed ? S.flow : 0, 0)}</div>
   <div class="det">${fixed ? `Debiet ${fmtW(S.flow)} l/h → ΔT ${fmt(sysDT(), 1)} K → retour ${fmt(tRet(), 1)} °C` : `ΔT ${fmt(sysDT(), 1)} K → debiet ${q > 0 ? fmtW(q) : '–'} l/h`} bij een ontwerpvermogen van ${fmt(designLoad() / 1000, 2)} kW</div>
   ${flowWarnHtml()}
   <p class="note">Alle afgiftevermogens worden bij deze temperaturen berekend. Geldt voor het hele project. Vul je een debiet in (bijvoorbeeld wat de warmtepomp minimaal rondpompt), dan volgt de retourtemperatuur daaruit: ΔT = vermogen / (1,163 × debiet). Een hoger debiet geeft een hogere gemiddelde watertemperatuur en dus meer afgifte, maar ook meer drukverlies in de leidingen. 0 = het debiet volgt uit de retourtemperatuur.</p></div>`;
@@ -656,7 +656,7 @@ function roomEmitHtml(room, c) {
   const multi = z && z.multi,
     others = multi ? z.ems.filter(x => x.room !== room) : [];
   if (!ems.length && !others.length)
-    return `<h3>Afgifte</h3><p class="note">Nog geen afgifte in deze ruimte. Teken een radiator met <b>Radiator</b> (A) of vloerverwarming met <b>Vloerverw.</b> (H).</p>${radAdviceHtml(room, multi ? zoneNeed(z) : roomNeed(room))}${fillBtn}`;
+    return `<h3>${tt('Afgifte')}</h3><p class="note">Nog geen afgifte in deze ruimte. Teken een radiator met <b>Radiator</b> (A) of vloerverwarming met <b>Vloerverw.</b> (H).</p>${radAdviceHtml(room, multi ? zoneNeed(z) : roomNeed(room))}${fillBtn}`;
   const emit = multi ? zoneEmit(z) : roomEmit(room),
     need = multi ? zoneNeed(z) : roomNeed(room),
     ns = multi ? zoneNeededSupply(z, need) : neededSupply(room, need),
@@ -666,7 +666,7 @@ function roomEmitHtml(room, c) {
       pc = pipeCheck(em, o);
     return `<button class="linkrow" data-act="selem" data-r="${r.id}" data-e="${em.id}"><span>${esc(em.name)} <span class="note">· ${EM_KINDS[em.kind]}${boostLabel(em)}${em.up && canUp(em) ? ' · wordt vervangen' : ''}${r !== room ? ' · in ' + esc(r.name) : ''}${pipeBad(pc) ? ' · ⚠ leiding ' + pc.state : pc.state === 'los' && (P.pipes || []).length ? ' · niet aangesloten' : ''}</span></span><span>${fmt(o / 1000, 2)} kW</span></button>`;
   };
-  return `<h3>Afgifte</h3>${
+  return `<h3>${tt('Afgifte')}</h3>${
     multi
       ? `<p class="note">${ems.length ? '' : `${esc(room.name)} heeft geen eigen afgifte, maar wordt verwarmd via ${others.length ? [...new Set(others.map(x => x.room.name))].map(esc).join(' en ') : 'de ruimtes ernaast'}. `}Deze ruimte is open verbonden met ${z.rooms
           .filter(r => r !== room)
@@ -675,10 +675,10 @@ function roomEmitHtml(room, c) {
             ', '
           )}: samen één verwarmingszone. De afgifte van alle ruimtes in de zone telt samen tegen het warmteverlies van de hele zone.</p>`
       : ''
-  }<div class="kcard"><div class="kh"><span>${multi ? 'Afgifte zone' : 'Afgifte'} bij ${nv(S.twSup, 1)}/${fmt(tRet(), 1)} °C</span><b>${fmt(emit / 1000, 2)} kW</b></div>
+  }<div class="kcard"><div class="kh"><span>${multi ? tt('Afgifte zone') : tt('Afgifte')} bij ${nv(S.twSup, 1)}/${fmt(tRet(), 1)} °C</span><b>${fmt(emit / 1000, 2)} kW</b></div>
     <div class="seglegend"><span style="--c:transparent">warmteverlies ${multi ? 'zone ' : ''}${designAfter() ? 'na isoleren ' : ''}${fmt(need / 1000, 2)} kW${multi ? ` (deze ruimte ${fmt(roomNeed(room) / 1000, 2)})` : ''}${designAfter() ? ` · nu ${fmt((multi ? zoneNeedNow(z) : roomNeedNow(room)) / 1000, 2)} kW` : ''}</span></div>
     <div class="row">${ok ? `<span class="chip ok">✓ voldoende${need > 0 ? ` (${fmtW((emit / need) * 100)}%)` : ''}</span>` : `<span class="chip bad">⚠ tekort ${fmt((need - emit) / 1000, 2)} kW</span>`}</div>
-    <span class="note">${ns == null ? '' : ns === Infinity ? 'Ook bij 90 °C aanvoer niet voldoende: meer of grotere afgifte nodig.' : `Minimaal nodige aanvoertemperatuur ${multi ? 'in deze zone' : 'in deze ruimte'}: ${fmt(ns, 1)} °C (bij ΔT ${fmt(sysDT(), 1)} K).`}</span></div>
+    <span class="note">${ns == null ? '' : ns === Infinity ? tt('Ook bij 90 °C aanvoer niet voldoende: meer of grotere afgifte nodig.') : `Minimaal nodige aanvoertemperatuur ${multi ? 'in deze zone' : 'in deze ruimte'}: ${fmt(ns, 1)} °C (bij ΔT ${fmt(sysDT(), 1)} K).`}</span></div>
     ${ems.map(em => row(em, room)).join('')}${others.map(x => row(x.em, x.room)).join('')}
     ${radAdviceHtml(room, need, multi ? emit - roomEmit(room) : 0)}${fillBtn}${twFieldsHtml()}`;
 }
@@ -705,7 +705,7 @@ function fanNeedHtml(em, room) {
     where = multi ? 'de zone ' + esc(z.rooms.map(r => r.name).join(' + ')) : esc(room.name),
     share =
       F.rest < F.need - 1 ? ` (${fmtW(F.need)} W, waarvan de andere afgifte ${fmtW(F.need - F.rest)} W levert)` : '';
-  let h = `<div class="sec"><h3>Benodigd toerental</h3>`;
+  let h = `<div class="sec"><h3>${tt('Benodigd toerental')}</h3>`;
   if (F.pct === 0)
     return (
       h +
@@ -731,7 +731,7 @@ function fanNeedHtml(em, room) {
   const safe = Math.max(exact, Math.min(100, exact + 20, Math.ceil(hi / 5) * 5));
   // output at a few speeds: shows that faster gives less and less extra
   const steps = [...new Set([exact, safe, 50, 75, 100])].filter(p => p >= exact).sort((x, y) => x - y);
-  const tbl = `<div class="tablewrap"><table class="calc"><thead><tr><th>Toerental</th><th>Afgifte element</th><th>t.o.v. nodig</th></tr></thead><tbody>${steps
+  const tbl = `<div class="tablewrap"><table class="calc"><thead><tr><th>${tt('Toerental')}</th><th>${tt('Afgifte element')}</th><th>${tt('t.o.v. nodig')}</th></tr></thead><tbody>${steps
     .map(p => {
       const W = F.at(p);
       return `<tr${p === safe ? ' class="sum"' : ''}><td>${p}%${p === exact ? ' (minimaal)' : p === safe ? ' (advies)' : ''}</td><td>${fmtW(W)} W</td><td>${fmtW((W / F.rest) * 100)}%</td></tr>`;
@@ -741,7 +741,7 @@ function fanNeedHtml(em, room) {
     h +
     `<div class="kcard"><div class="kh"><span>${em.fan.count} × ${esc(fanModel(em).naam)}</span><b>${exact}%</b></div>
     <div class="seglegend"><span style="--c:transparent">minimaal ${exact}%, advies ${safe}%</span><span style="--c:transparent">${fmtW(F.rest)} W nodig</span></div></div>
-    <p class="note">Bij ${nv(P.settings.twSup, 1)}/${fmt(tRet(), 1)} °C en ${nv(P.settings.te, 0)} °C buiten heeft ${where} ${fmtW(F.rest)} W van dit element nodig${share}. Dat halen deze ventilatoren vanaf <b>${exact}%</b>. ${safe > exact ? `Zet ze op ${safe}% voor wat speling: hoeveel lucht er echt door de lamellen gaat, verschilt per radiator en per ventilator.` : ''} ${exact < 6 ? 'Veel ventilatoren stoppen onder ongeveer 5% PWM of draaien dan op hun minimum. ' : ''}</p>
+    <p class="note">Bij ${nv(P.settings.twSup, 1)}/${fmt(tRet(), 1)} °C en ${nv(P.settings.te, 0)} °C buiten heeft ${where} ${fmtW(F.rest)} W van dit element nodig${share}. Dat halen deze ventilatoren vanaf <b>${exact}%</b>. ${safe > exact ? `Zet ze op ${safe}% voor wat speling: hoeveel lucht er echt door de lamellen gaat, verschilt per radiator en per ventilator.` : ''} ${exact < 6 ? tt('Veel ventilatoren stoppen onder ongeveer 5% PWM of draaien dan op hun minimum. ') : ''}</p>
     ${tbl}
     <p class="note">Sneller draaien levert steeds minder extra op: de lucht komt dan al bijna zo warm uit de radiator als het water, en de ventilatoren maken meer geluid. Probeer een ander aantal of type hierboven: het toerental rekent meteen mee. Een regeling op de watertemperatuur (zoals een HeatMeister) mag dit toerental bijna gelijk houden over de hele stooklijn: de stooklijn verlaagt de aanvoer al in dezelfde mate als het warmteverlies.</p>
     <div class="row">${em.fan.pct !== safe ? `<button class="btn small" data-act="fanpct" data-v="${safe}">Zet toerental op ${safe}%</button>` : ''}</div></div>`
@@ -752,18 +752,18 @@ function boostHtml(em, room, out) {
   const S = P.settings,
     bk = boostKind(em),
     modes = [
-      ['pct', 'Vaste meerafgifte in procenten'],
-      ['fans', 'Eigen ventilatoren (aantal, type en toerental)'],
-      ['fab', 'Ingebouwd door de fabrikant (Hybrid, DBE)']
+      ['pct', tt('Vaste meerafgifte in procenten')],
+      ['fans', tt('Eigen ventilatoren (aantal, type en toerental)')],
+      ['fab', tt('Ingebouwd door de fabrikant (Hybrid, DBE)')]
     ],
     off = emOutput({ ...em, boost: false }, room);
-  let h = `<label class="f" for="f-em-bm">Hoe rekenen<select class="in" id="f-em-bm" data-f="em.boostMode">${modes
+  let h = `<label class="f" for="f-em-bm">${tt('Hoe rekenen')}<select class="in" id="f-em-bm" data-f="em.boostMode">${modes
     .map(([k, l]) => `<option value="${k}" ${bk === k ? 'selected' : ''}>${l}</option>`)
     .join('')}</select></label>`;
   if (bk === 'pct')
     return (
       h +
-      `<div class="fields">${numField('f-em-bp', 'em.boostPct', 'Meerafgifte door boosters', '%', em.boostPct, 0)}</div>
+      `<div class="fields">${numField('f-em-bp', 'em.boostPct', tt('Meerafgifte door boosters'), '%', em.boostPct, 0)}</div>
       <p class="note">Zonder boosters ${fmt(off / 1000, 2)} kW, met boosters ${fmt(out / 1000, 2)} kW. Fabrikanten noemen bij lage watertemperatuur 30 tot 100% meer afgifte, afhankelijk van radiatortype en aantal ventilatoren. 40% is een voorzichtige waarde; gebruik bij voorkeur de opgave van de fabrikant, of kies <i>Eigen ventilatoren</i>.</p>`
     );
   if (bk === 'fab')
@@ -785,18 +785,18 @@ function boostHtml(em, room, out) {
     r = (I.verhouding || 5.5) * Math.pow(L > 0 ? V / (L * (I.luchtPerMeter || 195)) : 1, I.exponent || 0.6),
     UA = (em.p / d0) * r,
     eps = C > 0 ? 1 - Math.exp(-UA / C) : 0;
-  h += `<label class="f" for="f-em-fm">Ventilator<select class="in" id="f-em-fm" data-f="em.fan.model">${Object.entries(
+  h += `<label class="f" for="f-em-fm">${tt('Ventilator')}<select class="in" id="f-em-fm" data-f="em.fan.model">${Object.entries(
     FANS.modellen
   )
     .map(([k, x]) => `<option value="${k}" ${f.model === k ? 'selected' : ''}>${esc(x.naam)}</option>`)
     .join('')}</select></label>
-    <div class="fields">${numField('f-em-fc', 'em.fan.count', 'Aantal', 'st.', f.count, 0)}${numField('f-em-fp', 'em.fan.pct', 'Toerental (PWM)', '%', f.pct, 0)}${f.model === 'anders' ? numField('f-em-fq', 'em.fan.m3h', 'Luchtdebiet per stuk bij 100%', 'm³/h', f.m3h, 0) : ''}</div>`;
+    <div class="fields">${numField('f-em-fc', 'em.fan.count', tt('Aantal'), 'st.', f.count, 0)}${numField('f-em-fp', 'em.fan.pct', tt('Toerental (PWM)'), '%', f.pct, 0)}${f.model === 'anders' ? numField('f-em-fq', 'em.fan.m3h', tt('Luchtdebiet per stuk bij 100%'), 'm³/h', f.m3h, 0) : ''}</div>`;
   const speeds = [20, 40, 60, 80, 100];
   h += `<div class="det">Lucht: ${f.count} × ${fmtW(m3h)} m³/h${f.model === 'anders' ? '' : ` × ${fmtW(rpm)}/${fmtW(M.rpmMax)} toeren`} × ${nv((FANS.doorlaat || 0.7) * 100, 0)}% doorlaat = <b>${fmtW(V)} m³/h</b>${L > 0 ? ` (${fmtW(V / L)} m³/h per meter)` : ''}<br>
     Lamellenblok: UA ${fmtW(em.p / d0)} W/K zonder ventilatoren × ${fmt(r, 1)} = ${fmtW(UA)} W/K; lucht ${fmtW(C)} W/K<br>
     Rendement ε = 1 − exp(−${fmtW(UA)} / ${fmtW(C)}) = ${fmtW(eps * 100)}%<br>
     <b>${fmtW(eps * 100)}% × ${fmtW(C)} W/K × ${fmt(dTm, 1)} K = ${fmtW(fanHeat(em, dTm, d0))} W</b> (zonder ventilatoren ${fmtW(off)} W)</div>
-    <div class="tablewrap"><table class="calc"><thead><tr><th>Toerental</th>${speeds.map(p => `<th>${p}%</th>`).join('')}</tr></thead><tbody><tr><td>kW</td>${speeds
+    <div class="tablewrap"><table class="calc"><thead><tr><th>${tt('Toerental')}</th>${speeds.map(p => `<th>${p}%</th>`).join('')}</tr></thead><tbody><tr><td>${tt('kW')}</td>${speeds
       .map(p => `<td>${fmt(Math.max(off, fanHeat(em, dTm, d0, p)) / 1000, 2)}</td>`)
       .join('')}</tr></tbody></table></div>
     <p class="note">Bij ${nv(S.twSup, 1)}/${fmt(tRet(), 1)} °C en ${nv(room.temp, 1)} °C in de ruimte. Vul bij <i>Vermogen</i> het vermogen <b>zonder</b> ventilatoren in. De ventilatoren blazen lucht door het lamellenblok; die lucht warmt op tot hoogstens de gemiddelde watertemperatuur (${fmt(dTm, 1)} K boven de ruimte). Hoe goed dat lukt (ε) hangt af van het lamellenblok en de hoeveelheid lucht: meer lucht geeft meer warmte, maar steeds minder per m³. De verhouding van ${nv(I.verhouding || 5.5, 1)} bij ${fmtW(I.luchtPerMeter || 195)} m³/h per meter komt uit de opgave van Jaga voor de Mini Canal Hybrid tegenover de gewone Mini Canal. Het blijft een schatting: meten aan het water (debiet × temperatuurverschil) is nauwkeuriger. Vul het toerental in dat de ventilatoren bij de ontwerptemperatuur (${nv(S.te, 0)} °C buiten) halen: een regeling op de aanvoertemperatuur laat ze dan meestal het hardst draaien.</p>`;
@@ -806,7 +806,7 @@ function boostHtml(em, room, out) {
 // the card for a replacement: what comes in its place, with or without fans, and whether that is enough
 function upHtml(em, room, out, outNow) {
   if (!em.up)
-    return `<div class="card"><b>Vervangen</b><p class="note">Vervang je deze ${em.kind === 'conv' ? 'convector' : 'radiator'}, geef dan op wat ervoor in de plaats komt. De afgifte, de stooklijn en het leidingnet rekenen daarna met de nieuwe; wat er nu hangt, blijft ernaast zichtbaar.</p><div class="row"><button class="btn small" data-act="emup">Vervanging opgeven</button></div></div>`;
+    return `<div class="card"><b>Vervangen</b><p class="note">Vervang je deze ${em.kind === 'conv' ? 'convector' : 'radiator'}, geef dan op wat ervoor in de plaats komt. De afgifte, de stooklijn en het leidingnet rekenen daarna met de nieuwe; wat er nu hangt, blijft ernaast zichtbaar.</p><div class="row"><button class="btn small" data-act="emup">${tt('Vervanging opgeven')}</button></div></div>`;
   const S = P.settings,
     u = em.up,
     byType = em.kind === 'rad' && RAD_TYPES[u.rt],
@@ -818,25 +818,25 @@ function upHtml(em, room, out, outNow) {
     where = zone ? 'de zone ' + zoneLinks(z) : esc(room.name);
   let h = `<div class="card"><b>Vervangen door</b>`;
   if (em.kind === 'rad')
-    h += `<label class="f" for="f-up-rt">Type<select class="in" id="f-up-rt" data-f="emup.rt"><option value="" ${byType ? '' : 'selected'}>Zelf invullen (vermogen uit de catalogus)</option>${Object.entries(
+    h += `<label class="f" for="f-up-rt">${tt('Type')}<select class="in" id="f-up-rt" data-f="emup.rt"><option value="" ${byType ? '' : 'selected'}>Zelf invullen (vermogen uit de catalogus)</option>${Object.entries(
       RAD_TYPES
     )
       .map(([k, v]) => `<option value="${k}" ${u.rt === k ? 'selected' : ''}>${v[1]}</option>`)
       .join('')}</select></label>`;
   if (byType)
-    h += `<div class="fields">${numField('f-up-rh', 'emup.rh', 'Hoogte', 'mm', u.rh, 0)}${numField('f-up-rl', 'emup.rl', RAD_COL[u.rt] ? 'Breedte' : 'Lengte', 'mm', u.rl, 0)}</div><div class="det">${esc(u.rt)} ${fmtW(u.rh)}×${fmtW(u.rl)} mm: ${fmtW(u.p)} W bij 75/65/20 °C</div>`;
+    h += `<div class="fields">${numField('f-up-rh', 'emup.rh', tt('Hoogte'), 'mm', u.rh, 0)}${numField('f-up-rl', 'emup.rl', RAD_COL[u.rt] ? tt('Breedte') : tt('Lengte'), 'mm', u.rl, 0)}</div><div class="det">${esc(u.rt)} ${fmtW(u.rh)}×${fmtW(u.rl)} mm: ${fmtW(u.p)} W bij 75/65/20 °C</div>`;
   else {
     const nom = EM_NOM[em.kind] || EM_NOM.rad;
-    h += `<div class="fields">${numField('f-up-p', 'emup.p', `Vermogen bij ${nom[0]}/${nom[1]}/${nom[2]} °C`, 'W', u.p, 0)}${numField('f-up-n', 'emup.n', 'Exponent n', '–', u.n, 2)}</div>`;
+    h += `<div class="fields">${numField('f-up-p', 'emup.p', `Vermogen bij ${nom[0]}/${nom[1]}/${nom[2]} °C`, 'W', u.p, 0)}${numField('f-up-n', 'emup.n', tt('Exponent n'), '–', u.n, 2)}</div>`;
   }
-  h += `<label class="chk"><input type="checkbox" id="f-up-boost" data-f="emup.boost" ${u.boost ? 'checked' : ''}> Met ventilatoren (boosters)</label>`;
+  h += `<label class="chk"><input type="checkbox" id="f-up-boost" data-f="emup.boost" ${u.boost ? 'checked' : ''}> ${tt('Met ventilatoren (boosters)')}</label>`;
   if (u.boost && !em.boost) h += boostHtml(emEff(em), room, out);
   else if (u.boost) h += `<p class="note">De ventilatoren rekenen zoals hierboven ingesteld.</p>`;
   const ok = has >= need - 1,
     okNow = hasNow >= need - 1;
   h += `<div class="det"><span>Nu: ${esc(emText(withEmNow(() => emEff(em))))}, ${fmtW(outNow)} W</span><span>Na vervanging: ${esc(emText(emEff(em)))}, <b>${fmtW(out)} W</b> (${out >= outNow ? '+' : '−'}${fmtW(Math.abs(out - outNow))} W)</span><span>${where} heeft ${fmtW(need)} W nodig: nu ${okNow ? 'genoeg' : `${fmtW(need - hasNow)} W tekort`}, na vervanging <b>${ok ? 'genoeg' : `${fmtW(need - has)} W tekort`}</b></span></div>
   <p class="note">Bij ${nv(S.twSup, 1)}/${fmt(tRet(), 1)} °C. De installatie rekent met de vervanging: de afgifte, de stooklijn, de leidingen en de systeeminhoud. Onder <i>Geschikt voor een warmtepomp?</i> zie je ook hoe het huis er nu voor staat.</p>
-  <div class="row"><button class="btn small" data-act="emupdel">Vervanging weghalen</button></div></div>`;
+  <div class="row"><button class="btn small" data-act="emupdel">${tt('Vervanging weghalen')}</button></div></div>`;
   return h;
 }
 function viewEm(room, em) {
@@ -849,27 +849,27 @@ function viewEm(room, em) {
   const kinds = (isV ? ['vv'] : ['rad', 'conv', 'fan'])
     .map(k => `<option value="${k}" ${em.kind === k ? 'selected' : ''}>${EM_KINDS[k]}</option>`)
     .join('');
-  let h = `<div class="sec"><button class="crumb" data-act="selroom" data-r="${room.id}">← ${esc(room.name)}</button><input class="title" id="f-em-name" data-f="em.name" value="${esc(em.name)}" aria-label="Naam"></div>
-  <div class="kcard"><div class="kh"><span>${up ? 'Na vervanging' : 'Afgifte'} bij ${nv(S.twSup, 1)}/${fmt(tRet(), 1)} °C</span><b>${fmt(out / 1000, 2)} kW</b></div>
+  let h = `<div class="sec"><button class="crumb" data-act="selroom" data-r="${room.id}">← ${esc(room.name)}</button><input class="title" id="f-em-name" data-f="em.name" value="${esc(em.name)}" aria-label="${tt('Naam')}"></div>
+  <div class="kcard"><div class="kh"><span>${up ? tt('Na vervanging') : tt('Afgifte')} bij ${nv(S.twSup, 1)}/${fmt(tRet(), 1)} °C</span><b>${fmt(out / 1000, 2)} kW</b></div>
     <div class="seglegend">${up ? `<span style="--c:transparent">nu ${fmt(outNow / 1000, 2)} kW</span>` : ''}<span style="--c:transparent">${fmtW(pc.lh)} l/h water</span><span style="--c:transparent">inhoud ca. ${fmt(emVolume(em), 1)} l</span><span style="--c:transparent">ruimte ${nv(room.temp, 1)} °C</span></div></div>
   ${isV ? '' : convHtml(em, room, out)}
   ${netEmHtml(em)}
   ${
     em.kind === 'rad' || em.kind === 'conv'
-      ? `<label class="f" for="f-em-trv">Thermostaatkraan<select class="in" id="f-em-trv" data-f="em.trv"><option value="" ${em.trv && TRV.kranen[em.trv] ? '' : 'selected'}>Zoals voor het hele huis (${esc((TRV.kranen[S.trv] || TRV.kranen.onbekend || {}).naam || '')})</option>${Object.entries(
+      ? `<label class="f" for="f-em-trv">${tt('Thermostaatkraan')}<select class="in" id="f-em-trv" data-f="em.trv"><option value="" ${em.trv && TRV.kranen[em.trv] ? '' : 'selected'}>Zoals voor het hele huis (${esc((TRV.kranen[S.trv] || TRV.kranen.onbekend || {}).naam || '')})</option>${Object.entries(
           TRV.kranen
         )
           .map(([k, x]) => `<option value="${k}" ${em.trv === k ? 'selected' : ''}>${esc(x.naam)}</option>`)
           .join('')}</select></label>`
       : ''
   }
-  <div class="fields"><label class="f" for="f-em-kind">Soort<select class="in" id="f-em-kind" data-f="em.kind" ${isV ? 'disabled' : ''}>${kinds}</select></label>`;
+  <div class="fields"><label class="f" for="f-em-kind">${tt('Soort')}<select class="in" id="f-em-kind" data-f="em.kind" ${isV ? 'disabled' : ''}>${kinds}</select></label>`;
   if (!isV) {
     const nom = EM_NOM[em.kind],
       byType = em.kind === 'rad' && RAD_TYPES[em.rt];
     h += `</div>`;
     if (em.kind === 'rad')
-      h += `<label class="f" for="f-em-rt">Vermogen bepalen<select class="in" id="f-em-rt" data-f="em.rt"><option value="" ${byType ? '' : 'selected'}>Zelf invullen (typeplaat of catalogus)</option>${Object.entries(
+      h += `<label class="f" for="f-em-rt">${tt('Vermogen bepalen')}<select class="in" id="f-em-rt" data-f="em.rt"><option value="" ${byType ? '' : 'selected'}>Zelf invullen (typeplaat of catalogus)</option>${Object.entries(
         RAD_TYPES
       )
         .map(([k, v]) => `<option value="${k}" ${em.rt === k ? 'selected' : ''}>${v[1]}</option>`)
@@ -877,22 +877,22 @@ function viewEm(room, em) {
     const col = byType && RAD_COL[em.rt];
     if (col) {
       const wL = Math.round(col.w * Math.pow(Math.max(100, em.rh) / 600, 0.9));
-      h += `<div class="fields">${numField('f-em-rh', 'em.rh', 'Hoogte', 'mm', em.rh, 0)}${numField('f-em-rl', 'em.rl', 'Breedte', 'mm', em.rl, 0)}</div>${Math.abs(em.rl - emLen(em) * 1000) > 5 ? `<p class="note">In de tekening is deze radiator ${fmt(emLen(em))} m lang. Vul de breedte opnieuw in of sleep een uiteinde om ze gelijk te maken.</p>` : ''}
+      h += `<div class="fields">${numField('f-em-rh', 'em.rh', tt('Hoogte'), 'mm', em.rh, 0)}${numField('f-em-rl', 'em.rl', tt('Breedte'), 'mm', em.rl, 0)}</div>${Math.abs(em.rl - emLen(em) * 1000) > 5 ? `<p class="note">In de tekening is deze radiator ${fmt(emLen(em))} m lang. Vul de breedte opnieuw in of sleep een uiteinde om ze gelijk te maken.</p>` : ''}
       <div class="det">${esc(em.rt)}: ${fmtW(col.w)} W per lid van ${fmtW(col.pitch)} mm bij 600 mm hoog${em.rh !== 600 ? `<br>× (${fmtW(em.rh)}/600)^0,9 = ${fmtW(wL)} W per lid` : ''}<br>× ${fmt(em.rl / col.pitch, 1)} leden (${fmtW(em.rl)} / ${fmtW(col.pitch)} mm)<br><b>= ${fmtW(em.p)} W bij 75/65/20 °C</b></div>
-      <div class="fields">${numField('f-em-n', 'em.n', 'Exponent n', '–', em.n, 2)}</div>
+      <div class="fields">${numField('f-em-n', 'em.n', tt('Exponent n'), '–', em.n, 2)}</div>
       <p class="note">Een lid is één kolomstuk van de radiator; uit de breedte rekent de app hoeveel leden erin zitten. Het aantal kolommen zie je aan de diepte${col.depth ? ` (deze: ongeveer ${fmtW(col.depth)} mm)` : ''}. Indicatief, ongeveer ±10 %${em.rt.startsWith('G') ? '; bij oude gietijzeren radiatoren lopen de maten en vermogens meer uiteen' : ''}. Weet je merk en model, kies dan <i>Zelf invullen</i> en neem de waarde uit de tabel van de fabrikant. Een kolomradiator bevat meer water dan een paneelradiator met hetzelfde vermogen; dat telt mee in de inhoud van de installatie.</p>`;
     } else if (byType)
-      h += `<div class="fields">${numField('f-em-rh', 'em.rh', 'Hoogte', 'mm', em.rh, 0)}${numField('f-em-rl', 'em.rl', 'Lengte', 'mm', em.rl, 0)}</div>${Math.abs(em.rl - emLen(em) * 1000) > 5 ? `<p class="note">In de tekening is deze radiator ${fmt(emLen(em))} m lang. Vul de lengte opnieuw in of sleep een uiteinde om ze gelijk te maken.</p>` : ''}
+      h += `<div class="fields">${numField('f-em-rh', 'em.rh', tt('Hoogte'), 'mm', em.rh, 0)}${numField('f-em-rl', 'em.rl', tt('Lengte'), 'mm', em.rl, 0)}</div>${Math.abs(em.rl - emLen(em) * 1000) > 5 ? `<p class="note">In de tekening is deze radiator ${fmt(emLen(em))} m lang. Vul de lengte opnieuw in of sleep een uiteinde om ze gelijk te maken.</p>` : ''}
       ${em.rh < 250 ? `<div class="warnbox">Een hoogte van ${fmtW(em.rh)} mm is ongebruikelijk laag voor een paneelradiator (meestal 300 tot 900 mm). Klopt de hoogte, of zijn hoogte en lengte verwisseld?</div>` : ''}
       ${em.rh > 1000 ? `<p class="note">Bij een hoge, smalle radiator wijkt het vermogen vaak meer af van deze vuistregel. Neem liever het vermogen uit de tabel van de fabrikant (kies <i>Zelf invullen</i>).</p>` : ''}
       <div class="det">${esc(em.rt)}: ${fmtW(RAD_TYPES[em.rt][0])} W/m bij 600 mm hoog<br>× (${fmtW(em.rh)}/600)^0,9 × ${fmt(em.rl / 1000, 2)} m<br><b>= ${fmtW(em.p)} W bij 75/65/20 °C</b></div>
-      <div class="fields">${numField('f-em-n', 'em.n', 'Exponent n', '–', em.n, 2)}</div>
+      <div class="fields">${numField('f-em-n', 'em.n', tt('Exponent n'), '–', em.n, 2)}</div>
       <p class="note">Indicatief voor stalen paneelradiatoren, ongeveer ±10 %. Weet je merk en model, kies dan <i>Zelf invullen</i> en neem de waarde uit de tabel van de fabrikant. Een andere lengte, ingevuld of door een uiteinde in de tekening te slepen, past het vermogen meteen aan.</p>`;
     else
-      h += `<div class="fields">${numField('f-em-p', 'em.p', `Vermogen bij ${nom[0]}/${nom[1]}/${nom[2]} °C`, 'W', em.p, 0) + numField('f-em-n', 'em.n', 'Exponent n', '–', em.n, 2)}</div>
-    <div class="fields">${numField('f-em-len', 'em.len', 'Lengte', 'mm', Math.round(emLen(em) * 1000), 0)}${
+      h += `<div class="fields">${numField('f-em-p', 'em.p', `Vermogen bij ${nom[0]}/${nom[1]}/${nom[2]} °C`, 'W', em.p, 0) + numField('f-em-n', 'em.n', tt('Exponent n'), '–', em.n, 2)}</div>
+    <div class="fields">${numField('f-em-len', 'em.len', tt('Lengte'), 'mm', Math.round(emLen(em) * 1000), 0)}${
       em.kind === 'conv'
-        ? `<label class="f" for="f-em-loops">Aantal lussen<select class="in" id="f-em-loops" data-f="em.loops">${[
+        ? `<label class="f" for="f-em-loops">${tt('Aantal lussen')}<select class="in" id="f-em-loops" data-f="em.loops">${[
             [1, '1 (enkel)'],
             [2, '2 (dubbel)'],
             [3, '3'],
@@ -902,23 +902,23 @@ function viewEm(room, em) {
             .join('')}</select></label>`
         : ''
     }${''}</div>
-    <p class="note">${em.kind === 'conv' ? 'Bij convectoren hangt het vermogen sterk af van de bouwhoogte, de lamellen en de inbouw (vloerput, omkasting). Neem de waarde uit de catalogus van de fabrikant bij 75/65/20 °C. ' : em.kind === 'rad' ? 'Vul het vermogen van de typeplaat of uit de documentatie in (EN 442, 75/65/20 °C), of laat het afleiden uit type, hoogte en lengte. ' : 'Vul het vermogen uit de documentatie in (fancoils worden meestal bij 35 °C opgegeven). '}De app rekent het om naar ${nv(S.twSup, 1)}/${fmt(tRet(), 1)} °C met exponent n (radiator 1,3, convector 1,4, fancoil 1,0). De lengte verander je hier of door een uiteinde in de tekening te slepen; het vermogen blijft dan wat je hebt ingevuld.</p>`;
+    <p class="note">${em.kind === 'conv' ? tt('Bij convectoren hangt het vermogen sterk af van de bouwhoogte, de lamellen en de inbouw (vloerput, omkasting). Neem de waarde uit de catalogus van de fabrikant bij 75/65/20 °C. ') : em.kind === 'rad' ? tt('Vul het vermogen van de typeplaat of uit de documentatie in (EN 442, 75/65/20 °C), of laat het afleiden uit type, hoogte en lengte. ') : tt('Vul het vermogen uit de documentatie in (fancoils worden meestal bij 35 °C opgegeven). ')}De app rekent het om naar ${nv(S.twSup, 1)}/${fmt(tRet(), 1)} °C met exponent n (radiator 1,3, convector 1,4, fancoil 1,0). De lengte verander je hier of door een uiteinde in de tekening te slepen; het vermogen blijft dan wat je hebt ingevuld.</p>`;
     h += `${
       em.kind === 'rad' || em.kind === 'conv'
-        ? `<div class="card"><label class="chk"><input type="checkbox" id="f-em-boost" data-f="em.boost" ${em.boost ? 'checked' : ''}> Voorzien van ventilatoren (boosters)</label>
+        ? `<div class="card"><label class="chk"><input type="checkbox" id="f-em-boost" data-f="em.boost" ${em.boost ? 'checked' : ''}> ${tt('Voorzien van ventilatoren (boosters)')}</label>
       ${em.boost ? withEmNow(() => boostHtml(em, room, outNow)) : ''}</div>${upHtml(em, room, out, outNow)}`
         : ''
     }`;
   } else
-    h += `<label class="f" for="f-em-sp">Hart-op-hart<select class="in" id="f-em-sp" data-f="em.spacing">${[10, 15, 20].map(v => `<option value="${v}" ${+em.spacing === v ? 'selected' : ''}>${v} cm</option>`).join('')}</select></label>
-    <label class="f" for="f-em-cov">Vloerafwerking<select class="in" id="f-em-cov" data-f="em.cover">${Object.entries(
+    h += `<label class="f" for="f-em-sp">${tt('Hart-op-hart')}<select class="in" id="f-em-sp" data-f="em.spacing">${[10, 15, 20].map(v => `<option value="${v}" ${+em.spacing === v ? 'selected' : ''}>${v} cm</option>`).join('')}</select></label>
+    <label class="f" for="f-em-cov">${tt('Vloerafwerking')}<select class="in" id="f-em-cov" data-f="em.cover">${Object.entries(
       VV_COVER
     )
       .map(([k, [l, R]]) => `<option value="${k}" ${em.cover === k ? 'selected' : ''}>${l} (R ${nv(R, 2)})</option>`)
       .join('')}</select></label></div>
     <p class="note">Oppervlak ${fmt(emArea(em), 1)} m² · ${fmtW(emArea(em) > 0 ? out / emArea(em) : 0)} W/m² · leiding ca. ${fmtW(vvLoop(em))} m${vvLoop(em) > 100 ? ' <b style="color:var(--warn)">⚠ meer dan 100 m: verdeel over twee groepen</b>' : ''}. Indicatieve afgifte volgens EN 1264 (dekvloer ca. 45 mm), begrensd op een vloertemperatuur van 29 °C.</p>
     <p class="note">Vorm aanpassen: sleep een hoekpunt, klik op een + halverwege een zijde om een hoekpunt toe te voegen, en dubbelklik op een hoekpunt om het weg te halen.</p>`;
-  h += `<div class="sec"><h3>Aansluitleiding</h3>${
+  h += `<div class="sec"><h3>${tt('Aansluitleiding')}</h3>${
     pc.pp
       ? `<button class="linkrow" data-act="selpipe" data-p="${pc.pp.id}"><span>${esc(pc.pp.name)} <span class="note">· ${esc((PIPES[pc.pp.mat] || PIPES.koper).label)} ${esc(dnLabel(pc.pp.mat, pc.pp.dn))}</span></span><span>›</span></button>
     <div class="row">${pipeChip(pc)}</div>
@@ -926,7 +926,7 @@ function viewEm(room, em) {
       : `<p class="note">Nog geen leiding aangesloten. Teken met <b>Leiding</b> (L) een leiding die eindigt bij dit element (binnen ${nv(ATTACH * 100, 0)} cm). Daarna kiest de app de aansluitleiding zelf en rekent hij debiet, snelheid en drukverlies uit. Waterdebiet nu: ${fmtW(pc.lh)} l/h.</p>`
   }</div>
   ${twFieldsHtml()}
-  <div class="row"><button class="btn danger" data-act="delem">Verwijderen</button></div>`;
+  <div class="row"><button class="btn danger" data-act="delem">${tt('Verwijderen')}</button></div>`;
   return h;
 }
 function emitOverviewHtml(c) {
@@ -943,7 +943,7 @@ function emitOverviewHtml(c) {
           ? zoneLinks(z)
           : `<button class="crumb" data-act="selroom" data-r="${z.lead.id}">${esc(z.lead.name)}</button>`;
       if (!z.ems.length)
-        return `<tr><td>${lab}</td><td>${fmt(need / 1000, 2)}</td>${ups ? '<td></td>' : ''}<td>–</td><td colspan="2" style="font-family:var(--font-body);color:var(--muted)">geen afgifte</td></tr>`;
+        return `<tr><td>${lab}</td><td>${fmt(need / 1000, 2)}</td>${ups ? '<td></td>' : ''}<td>–</td><td colspan="2" style="font-family:var(--font-body);color:var(--muted)">${tt('geen afgifte')}</td></tr>`;
       any = true;
       const e = zoneEmit(z),
         ns = zoneNeededSupply(z, need),
@@ -963,12 +963,12 @@ function emitOverviewHtml(c) {
     })
     .map(x => (typeof x === 'string' ? x : x.html(x.ns != null && x.ns === maxNs && maxNs > 0)))
     .join('');
-  return `<div class="sec"><h3>Afgifte</h3>${designNote()}${emUpNote()}${twFieldsHtml()}
+  return `<div class="sec"><h3>${tt('Afgifte')}</h3>${designNote()}${emUpNote()}${twFieldsHtml()}
     ${
       any
-        ? `<div class="kcard"><div class="kh"><span>Minimaal nodige aanvoertemperatuur</span><b>${maxNs === Infinity ? '> 90' : fmt(maxNs, 0)} °C</b></div>
+        ? `<div class="kcard"><div class="kh"><span>${tt('Minimaal nodige aanvoertemperatuur')}</span><b>${maxNs === Infinity ? '> 90' : fmt(maxNs, 0)} °C</b></div>
       <span class="note">Alle radiatoren, convectoren en vloerverwarming krijgen hetzelfde water van de warmtepomp (${nv(S.twSup, 1)} °C). De kolom <i>Nodig °C</i> laat per ruimte zien hoe warm dat water minimaal moet zijn om die ruimte warm te krijgen. De ruimte met de hoogste waarde (<i>maatgevend</i>) bepaalt de aanvoertemperatuur van de hele installatie; staat er bij een ruimte een lager getal, dan heeft die afgifte over en knijpt de thermostaatkraan daar wat dicht. Ruimtes die open met elkaar verbonden zijn (geen wand ertussen), rekenen samen als één zone. Ruimtes zonder afgifte, ook niet in hun zone, tellen niet mee.${pipes ? ` <b style="color:var(--warn)">⚠ ${pipes} aansluitleiding${pipes > 1 ? 'en zijn' : ' is'} krap of te klein.</b>` : ''}</span></div>`
         : ''
     }
-    <div class="tablewrap"><table class="calc"><thead><tr><th>Ruimte</th><th>Verlies kW</th>${ups ? '<th title="Afgifte van wat er nu hangt">Nu kW</th>' : ''}<th>Afgifte kW</th><th>Status</th><th title="Minimaal nodige aanvoertemperatuur voor deze ruimte">Nodig °C</th></tr></thead><tbody>${rows}</tbody></table></div></div>`;
+    <div class="tablewrap"><table class="calc"><thead><tr><th>${tt('Ruimte')}</th><th>${tt('Verlies kW')}</th>${ups ? '<th title="Afgifte van wat er nu hangt">Nu kW</th>' : ''}<th>${tt('Afgifte kW')}</th><th>${tt('Status')}</th><th title="${tt('Minimaal nodige aanvoertemperatuur voor deze ruimte')}">${tt('Nodig °C')}</th></tr></thead><tbody>${rows}</tbody></table></div></div>`;
 }

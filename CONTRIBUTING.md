@@ -18,6 +18,7 @@ Lokaal bewaart de app projecten in de opslag van je browser, net als online. Een
 ## Hoe het in elkaar zit
 
 - `index.html`, `css/app.css` en de scripts in `js/`. Het zijn gewone scripts zonder modules of bundler: ze delen de globale scope en worden op volgorde geladen. Code die bij het laden meteen iets uitvoert, mag alleen functies uit eerdere bestanden gebruiken.
+  - `js/i18n.js` met `lang/en.js` en `lang/de.js`: de interface in het Nederlands, Engels en Duits (zie _Vertalingen_ hieronder).
   - `js/analytics.js`: anonieme bezoekersstatistiek (GoatCounter). `js/data.js` laadt `data/*.json`; `js/core.js` bevat de toestand van de app, het voorbeeldproject en `normalizeProject` (migratie van opgeslagen projecten).
   - `js/geometry.js`, `js/calc.js`: geometrie, laagopbouw en het warmteverlies per ruimte.
   - `js/render.js`, `js/interaction.js`, `js/underlay.js`: tekening (SVG, ook 2,5D), muis- en toetsenbordbediening en de onderlegger. `renderCanvas` zet de tekening samen uit losse delen (`canvasWalls`, `canvasPipes`, `canvasEmitters`, …), in de volgorde waarin ze over elkaar liggen. De 2,5D-weergave (`render3d`) werkt net zo, met `room3d`, `walls3d`, `roofs3d` en verder. De muis: `DOWN_TOOL` (indrukken per gereedschap), `DOWN_SELECT` (indrukken op iets in de tekening, per `data-k`) en `DRAG` (slepen, per soort).
@@ -62,7 +63,18 @@ Maak een fork, breng je wijziging aan en stuur een _pull request_. Een paar afsp
 - Tabellen die gebruikers zelf willen beheren, horen in `data/*.json`, met een `toelichting` en de bron van de gegevens.
 - Oude projectbestanden moeten blijven werken (`normalizeProject`).
 - Teksten in de app en de handleiding zijn in begrijpelijk Nederlands. Beschrijf een nieuwe functie op de bijbehorende pagina in `docs/`.
+- Elke tekst in de interface gaat via `tt()` en krijgt een Engelse en Duitse vertaling (zie _Vertalingen_).
 - Controleer of het voorbeeldproject nog op 5,24 kW totaal uitkomt.
 - Code wordt opgemaakt met [Prettier](https://prettier.io) (`.prettierrc.json`).
+
+## Vertalingen
+
+De interface is er in het Nederlands, Engels en Duits; de gegevens in `data/*.json` en de handleiding blijven Nederlands. De taal volgt de browser (Nederlands of Duits, anders Engels) en is te kiezen met de knop rechtsboven; `?lang=en` in de link werkt ook.
+
+- Zet een tekst in de code in `tt()`: `tt('Hoogte')`. De Nederlandse tekst is de sleutel. Met invulplekken: `tt('Bij {t} °C buiten', { t: nv(te, 0) })`, zodat de zinsvolgorde per taal kan verschillen. Vertaal een hele zin, niet losse stukjes.
+- De vaste teksten in `index.html` (ook `title` en `aria-label`) vertaalt `translateDom` bij het laden; die hoeven geen `tt()`.
+- Gebruik `tt()` niet voor tekst die als sleutel of in een vergelijking dient (`label === 'Dak'`), en niet voor namen in een project.
+- De vertalingen staan in `lang/en.js` en `lang/de.js`. `node tools/vertalingen.mjs -v` laat zien welke teksten nog een vertaling missen.
+- Met `?lang=xx` staat elke vertaalde tekst tussen ⟦ ⟧: zo zie je meteen welke tekst nog niet via `tt()` gaat.
 
 Twijfel je of iets past, open dan eerst een [issue](https://github.com/MellotronScratch/warmteverlies-tekentafel/issues) om het te bespreken.
