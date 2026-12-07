@@ -766,6 +766,8 @@ function normalizeProject(p) {
           rh: +e.rh > 0 ? +e.rh : 600,
           rl: +e.rl > 0 ? +e.rl : 0,
           loops: [1, 2, 3, 4].includes(+e.loops) ? +e.loops : 1,
+          // planned: 'new' (comes in) or 'gone' (goes out), see emAbsent
+          ...(e.plan === 'new' || e.plan === 'gone' ? { plan: e.plan } : {}),
           // what replaces this radiator or convector (see emEff)
           ...(e.up && typeof e.up === 'object' && (kind === 'rad' || kind === 'conv')
             ? {

@@ -248,7 +248,7 @@ const PANEL_ORDER = ['T10', 'T11', 'T20', 'T21', 'T22', 'T33'];
 const FIX_MAX_LEN = 2000; // mm: a longer radiator rarely fits under a window or on a wall; then an extra one is the advice
 function emitFixes(z, need) {
   // with a replacement: the proposals start from what comes in its place
-  z = { ...z, ems: z.ems.map(x => ({ ...x, em: emEff(x.em) })) };
+  z = { ...z, ems: z.ems.filter(x => !emAbsent(x.em)).map(x => ({ ...x, em: emEff(x.em) })) };
   const short = need - zoneEmit(z);
   // the radiator proposals leave boosters out: they must work without fans, also where there are fans now.
   // sh is the shortage without any boosters; boosters are a separate alternative below.
@@ -443,6 +443,12 @@ function fitCase(c, sel, list) {
     ok: ems && !D.short.length && hp !== 0
   };
 }
+// what changes at the emitters, for the verdict: only replacements, or also new and removed emitters
+function upLabel() {
+  const U = emUps();
+  if (U.some(x => x.em.plan)) return 'de aanpassing van de afgifte';
+  return U.length === 1 ? 'de vervanging van de radiator' : 'de vervanging van de radiatoren';
+}
 function hpFit(c) {
   c = c || calcAll();
   if (c.total <= 0) return null;
@@ -455,16 +461,8 @@ function hpFit(c) {
     tick = ticked.length || ups ? fitCase(c, P.advSel, list) : null,
     full = list.length > ticked.length ? fitCase(c, all, list) : null,
     and = a => a.filter(Boolean).join(' en ');
-  if (tick)
-    tick.label = and([
-      ticked.length && 'de aangevinkte verbeteradviezen',
-      ups && (ups === 1 ? 'de vervanging van de radiator' : 'de vervanging van de radiatoren')
-    ]);
-  if (full)
-    full.label = and([
-      'alle verbeteradviezen',
-      ups && (ups === 1 ? 'de vervanging van de radiator' : 'de vervanging van de radiatoren')
-    ]);
+  if (tick) tick.label = and([ticked.length && 'de aangevinkte verbeteradviezen', ups && upLabel()]);
+  if (full) full.label = and(['alle verbeteradviezen', ups && upLabel()]);
   // the situation the installation is designed for: after the ticked measures and replacements, otherwise now
   return { now, tick, full, design: tick || now };
 }

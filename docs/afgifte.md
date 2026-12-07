@@ -77,6 +77,16 @@ Net als bij aangevinkte verbeteradviezen rekent de installatie daarna met de ver
 
 Met **Vervanging weghalen** rekent het element weer zoals het nu is.
 
+## Afgifte die erbij komt of vervalt
+
+Wil je een radiator vervangen door iets anders, bijvoorbeeld vloerverwarming, teken dat dan gewoon in en geef bij elk element onder **Situatie** aan wat er gebeurt:
+
+- **Bestaat al**: het element hangt er nu en blijft (de standaard);
+- **Komt erbij**: nieuw, zoals de vloerverwarming die je wilt leggen. Het telt mee voor de afgifte, de stooklijn en het leidingnet, maar niet voor de situatie van nu;
+- **Vervalt**: het element gaat eruit, zoals de radiator die de vloerverwarming vervangt. Het telt alleen nog mee voor de situatie van nu.
+
+Net als bij een vervanging zie je onder **Installatie → Afgifte** de kolom **Nu** naast de afgifte na de aanpassing, en vergelijkt *Geschikt voor een warmtepomp?* het huis van nu met het huis na de aanpassing. In de tekening staat een element dat vervalt half doorzichtig, met *→ vervalt* achter het vermogen; een nieuw element heeft *nieuw* in het label.
+
 In de tekening staat bij een element met een vervanging eerst het vermogen van nu (lichter), een pijl en dan het vermogen na vervanging, bijvoorbeeld *0,23 → 0,78 kW*. Een ⟳ betekent: met ventilatoren.
 
 ## Vloerverwarming

@@ -1,6 +1,26 @@
 // Duits: vertalingen van de interface. Sleutel = de Nederlandse tekst, zie js/i18n.js.
 self.I18N_DATA = self.I18N_DATA || {};
 I18N_DATA.de = {
+  'Afgifte van wat er nu hangt': 'Abgabe der heute vorhandenen Heizflächen',
+  'Nu kW': 'Jetzt kW',
+  'na aanpassing': 'nach der Änderung',
+  'Bestaat al': 'Bereits vorhanden',
+  'Komt erbij': 'Kommt hinzu',
+  Vervalt: 'Entfällt',
+  'komt erbij': 'kommt hinzu',
+  vervalt: 'entfällt',
+  'wordt vervangen': 'wird ersetzt',
+  'Met aanpassing van de afgifte:': 'Mit geänderten Heizflächen:',
+  'de installatie rekent met de afgifte na de aanpassing': 'die Anlage rechnet mit den Heizflächen nach der Änderung',
+  'Tot die klaar is, is de afgifte zoals in de kolom Nu.': 'Bis dahin ist die Wärmeabgabe wie in der Spalte Jetzt.',
+  Situatie: 'Situation',
+  nu: 'jetzt',
+  VV: 'FBH',
+  nieuw: 'neu',
+  'Dit element gaat eruit. Het telt alleen mee voor de situatie van nu (de kolom Nu onder Installatie en Geschikt voor een warmtepomp), niet meer voor de afgifte, de stooklijn en het leidingnet.':
+    'Dieser Heizkörper entfällt. Er zählt nur für die heutige Situation (Spalte Jetzt unter Anlage und Geeignet für eine Wärmepumpe), nicht mehr für die Wärmeabgabe, die Heizkurve und das Rohrnetz.',
+  'Dit element komt er nieuw bij. De afgifte, de stooklijn en het leidingnet rekenen ermee; in de kolom Nu onder Installatie telt het nog niet mee. Zet de radiator die het vervangt op Vervalt.':
+    'Diese Heizfläche kommt neu hinzu. Wärmeabgabe, Heizkurve und Rohrnetz rechnen damit; in der Spalte Jetzt unter Anlage zählt sie noch nicht. Setzen Sie den Heizkörper, den sie ersetzt, auf Entfällt.',
   '⚠ {kw} kW tekort in de zone': '⚠ {kw} kW fehlen in der Zone',
   '⚠ {kw} kW tekort': '⚠ {kw} kW fehlen',
   'Deze ruimte heeft geen radiator of vloerverwarming.': 'Dieser Raum hat keinen Heizkörper und keine Fußbodenheizung.',

@@ -102,8 +102,13 @@ function withEmNow(fn) {
     _emNow = was;
   }
 }
-// all emitters with a replacement
-const emUps = () => P.rooms.flatMap(r => (r.emitters || []).filter(e => e.up && canUp(e)).map(em => ({ em, room: r })));
+// em.plan: 'new' (comes in, for example underfloor heating instead of a radiator) or 'gone' (goes out). Like the
+// replacement: the installation counts with the situation after the change, withEmNow with the situation of now.
+const emAbsent = em => (em.plan === 'new' && _emNow) || (em.plan === 'gone' && !_emNow);
+const emChanged = em => em.plan === 'new' || em.plan === 'gone' || !!(em.up && canUp(em));
+// all emitters that change: replaced, new or going out
+const emUps = () => P.rooms.flatMap(r => (r.emitters || []).filter(emChanged).map(em => ({ em, room: r })));
+const PLAN_LABEL = () => ({ '': tt('Bestaat al'), new: tt('Komt erbij'), gone: tt('Vervalt') });
 // short text for an emitter: "T22 600×1200 met boosters", or the output at 75/65/20
 const emText = em =>
   (em.kind === 'rad' && RAD_TYPES[em.rt] ? radText(em) : `${EM_KINDS[em.kind]} ${fmtW(em.p)} W`) +
@@ -112,7 +117,9 @@ const emText = em =>
 function emUpNote() {
   const U = emUps();
   if (!U.length) return '';
-  return `<p class="note"><b>Met vervanging:</b> ${U.length === 1 ? 'één radiator of convector rekent' : U.length + ' radiatoren en convectoren rekenen'} met wat je ervoor in de plaats zet (${U.map(x => `<button class="crumb" data-act="selem" data-r="${x.room.id}" data-e="${x.em.id}">${esc(x.em.name)}</button>`).join(', ')}). Tot die vervangen ${U.length === 1 ? 'is' : 'zijn'}, geeft de afgifte minder warmte.</p>`;
+  const what = x =>
+    x.em.plan === 'new' ? tt('komt erbij') : x.em.plan === 'gone' ? tt('vervalt') : tt('wordt vervangen');
+  return `<p class="note"><b>${tt('Met aanpassing van de afgifte:')}</b> ${tt('de installatie rekent met de afgifte na de aanpassing')} (${U.map(x => `<button class="crumb" data-act="selem" data-r="${x.room.id}" data-e="${x.em.id}">${esc(x.em.name)}</button> ${what(x)}`).join(', ')}). ${tt('Tot die klaar is, is de afgifte zoals in de kolom Nu.')}</p>`;
 }
 // older projects used threaded gas pipe sizes for steel: map them to the steel tube with the nearest bore
 // (also without the inch mark: normalizeProject takes quotes out of everything except names)
@@ -148,6 +155,7 @@ const pipeAtText = pp =>
   (pp.at === 'hoogte' ? 'op ' + fmt(pp.z || 0, 2) + ' m' : '');
 // water content (litres), indicative: panel radiators per metre at 600 mm high; otherwise per kW of rated output
 function emVolume(em) {
+  if (emAbsent(em)) return 0;
   em = emEff(em);
   if (em.kind === 'vv') return vvLoop(em) * pipeLpm('pex', '16');
   if (em.kind === 'rad' && RAD_TYPES[em.rt]) return radAt(em.rt, em.rh).l * (em.rl / 1000);
@@ -319,6 +327,7 @@ const emLen = em => (em.a && em.b ? dist(em.a, em.b) : 0);
 const emMid = em => (em.kind === 'vv' ? centroid(em.pts) : { x: (em.a.x + em.b.x) / 2, y: (em.a.y + em.b.y) / 2 });
 function emOutput(em, room, ts, tr) {
   const S = P.settings;
+  if (emAbsent(em)) return 0;
   em = emEff(em);
   if (ts == null) {
     ts = S.twSup;
@@ -834,6 +843,22 @@ function boostHtml(em, room, out) {
   return h;
 }
 // the card for a replacement: what comes in its place, with or without fans, and whether that is enough
+// existing, comes in (for example underfloor heating instead of a radiator) or goes out
+function planHtml(em) {
+  const plan = em.plan || '',
+    L = PLAN_LABEL();
+  return `<label class="f" for="f-em-plan">${tt('Situatie')}<select class="in" id="f-em-plan" data-f="em.plan">${Object.entries(
+    L
+  )
+    .map(([k, l]) => `<option value="${k}" ${plan === k ? 'selected' : ''}>${l}</option>`)
+    .join('')}</select></label>${
+    plan === 'new'
+      ? `<p class="note">${tt('Dit element komt er nieuw bij. De afgifte, de stooklijn en het leidingnet rekenen ermee; in de kolom Nu onder Installatie telt het nog niet mee. Zet de radiator die het vervangt op Vervalt.')}</p>`
+      : plan === 'gone'
+        ? `<p class="note">${tt('Dit element gaat eruit. Het telt alleen mee voor de situatie van nu (de kolom Nu onder Installatie en Geschikt voor een warmtepomp), niet meer voor de afgifte, de stooklijn en het leidingnet.')}</p>`
+        : ''
+  }`;
+}
 function upHtml(em, room, out, outNow) {
   if (!em.up)
     return `<div class="card"><b>Vervangen</b><p class="note">Vervang je deze ${em.kind === 'conv' ? 'convector' : 'radiator'}, geef dan op wat ervoor in de plaats komt. De afgifte, de stooklijn en het leidingnet rekenen daarna met de nieuwe; wat er nu hangt, blijft ernaast zichtbaar.</p><div class="row"><button class="btn small" data-act="emup">${tt('Vervanging opgeven')}</button></div></div>`;
@@ -888,17 +913,21 @@ function radDetHtml(em) {
 }
 function viewEm(room, em) {
   const S = P.settings,
-    up = em.up && canUp(em),
+    up = emChanged(em),
     out = emOutput(em, room),
     outNow = up ? withEmNow(() => emOutput(em, room)) : out,
+    plan = em.plan || '',
+    topLab =
+      plan === 'new' ? tt('Komt erbij') : plan === 'gone' ? tt('Vervalt') : up ? tt('Na vervanging') : tt('Afgifte'),
     pc = pipeCheck(em, out),
     isV = em.kind === 'vv';
   const kinds = (isV ? ['vv'] : ['rad', 'conv', 'fan'])
     .map(k => `<option value="${k}" ${em.kind === k ? 'selected' : ''}>${EM_KINDS[k]}</option>`)
     .join('');
   let h = `<div class="sec"><button class="crumb" data-act="selroom" data-r="${room.id}">← ${esc(room.name)}</button><input class="title" id="f-em-name" data-f="em.name" value="${esc(em.name)}" aria-label="${tt('Naam')}"></div>
-  <div class="kcard"><div class="kh"><span>${up ? tt('Na vervanging') : tt('Afgifte')} bij ${nv(S.twSup, 1)}/${fmt(tRet(), 1)} °C</span><b>${fmt(out / 1000, 2)} kW</b></div>
-    <div class="seglegend">${up ? `<span style="--c:transparent">nu ${fmt(outNow / 1000, 2)} kW</span>` : ''}<span style="--c:transparent">${fmtW(pc.lh)} l/h water</span><span style="--c:transparent">inhoud ca. ${fmt(emVolume(em), 1)} l</span><span style="--c:transparent">ruimte ${nv(room.temp, 1)} °C</span></div></div>
+  <div class="kcard"><div class="kh"><span>${topLab} · ${nv(S.twSup, 1)}/${fmt(tRet(), 1)} °C</span><b>${fmt((plan === 'gone' ? outNow : out) / 1000, 2)} kW</b></div>
+    <div class="seglegend">${up && plan !== 'gone' ? `<span style="--c:transparent">${tt('nu')} ${fmt(outNow / 1000, 2)} kW</span>` : ''}<span style="--c:transparent">${fmtW(pc.lh)} l/h water</span><span style="--c:transparent">inhoud ca. ${fmt(emVolume(em), 1)} l</span><span style="--c:transparent">ruimte ${nv(room.temp, 1)} °C</span></div></div>
+  ${planHtml(em)}
   ${isV ? '' : convHtml(em, room, out)}
   ${netEmHtml(em)}
   ${
@@ -953,7 +982,7 @@ function viewEm(room, em) {
     h += `${
       em.kind === 'rad' || em.kind === 'conv'
         ? `<div class="card"><label class="chk"><input type="checkbox" id="f-em-boost" data-f="em.boost" ${em.boost ? 'checked' : ''}> ${tt('Voorzien van ventilatoren (boosters)')}</label>
-      ${em.boost ? withEmNow(() => boostHtml(em, room, outNow)) : ''}</div>${upHtml(em, room, out, outNow)}`
+      ${em.boost ? withEmNow(() => boostHtml(em, room, outNow)) : ''}</div>${plan ? '' : upHtml(em, room, out, outNow)}`
         : ''
     }`;
   } else
@@ -994,7 +1023,7 @@ function emitOverviewHtml(c) {
       any = true;
       const e = zoneEmit(z),
         ns = zoneNeededSupply(z, need),
-        upz = ups && z.ems.some(x => x.em.up && canUp(x.em)),
+        upz = ups && z.ems.some(x => emChanged(x.em)),
         eNow = upz ? withEmNow(() => zoneEmit(z)) : e;
       if (ns === Infinity) maxNs = Infinity;
       else if (ns != null) maxNs = Math.max(maxNs, ns);
@@ -1005,7 +1034,7 @@ function emitOverviewHtml(c) {
       return {
         ns,
         html: top =>
-          `<tr class="${ok ? '' : 'miss'}"><td>${lab}${z.multi ? '<small>open verbonden: één zone</small>' : ''}${top ? '<small>maatgevend</small>' : ''}</td><td>${fmt(need / 1000, 2)}</td>${ups ? `<td>${upz ? (eNow >= need - 1 ? fmt(eNow / 1000, 2) : `<span style="color:var(--warn)">${fmt(eNow / 1000, 2)}</span>`) : ''}</td>` : ''}<td>${fmt(e / 1000, 2)}${upz ? '<small>na vervanging</small>' : ''}</td><td>${ok ? '✓' : '⚠ ' + fmt((need - e) / 1000, 2)}</td><td>${ns == null ? '–' : ns === Infinity ? '> 90' : top ? `<b>${fmt(ns, 0)}</b>` : fmt(ns, 0)}</td></tr>`
+          `<tr class="${ok ? '' : 'miss'}"><td>${lab}${z.multi ? '<small>open verbonden: één zone</small>' : ''}${top ? '<small>maatgevend</small>' : ''}</td><td>${fmt(need / 1000, 2)}</td>${ups ? `<td>${upz ? (eNow >= need - 1 ? fmt(eNow / 1000, 2) : `<span style="color:var(--warn)">${fmt(eNow / 1000, 2)}</span>`) : ''}</td>` : ''}<td>${fmt(e / 1000, 2)}${upz ? `<small>${tt('na aanpassing')}</small>` : ''}</td><td>${ok ? '✓' : '⚠ ' + fmt((need - e) / 1000, 2)}</td><td>${ns == null ? '–' : ns === Infinity ? '> 90' : top ? `<b>${fmt(ns, 0)}</b>` : fmt(ns, 0)}</td></tr>`
       };
     })
     .map(x => (typeof x === 'string' ? x : x.html(x.ns != null && x.ns === maxNs && maxNs > 0)))
@@ -1017,5 +1046,5 @@ function emitOverviewHtml(c) {
       <span class="note">Alle radiatoren, convectoren en vloerverwarming krijgen hetzelfde water van de warmtepomp (${nv(S.twSup, 1)} °C). De kolom <i>Nodig °C</i> laat per ruimte zien hoe warm dat water minimaal moet zijn om die ruimte warm te krijgen. De ruimte met de hoogste waarde (<i>maatgevend</i>) bepaalt de aanvoertemperatuur van de hele installatie; staat er bij een ruimte een lager getal, dan heeft die afgifte over en knijpt de thermostaatkraan daar wat dicht. Ruimtes die open met elkaar verbonden zijn (geen wand ertussen), rekenen samen als één zone. Ruimtes zonder afgifte, ook niet in hun zone, tellen niet mee.${pipes ? ` <b style="color:var(--warn)">⚠ ${pipes} aansluitleiding${pipes > 1 ? 'en zijn' : ' is'} krap of te klein.</b>` : ''}</span></div>`
         : ''
     }
-    <div class="tablewrap"><table class="calc"><thead><tr><th>${tt('Ruimte')}</th><th>${tt('Verlies kW')}</th>${ups ? '<th title="Afgifte van wat er nu hangt">Nu kW</th>' : ''}<th>${tt('Afgifte kW')}</th><th>${tt('Status')}</th><th title="${tt('Minimaal nodige aanvoertemperatuur voor deze ruimte')}">${tt('Nodig °C')}</th></tr></thead><tbody>${rows}</tbody></table></div></div>`;
+    <div class="tablewrap"><table class="calc"><thead><tr><th>${tt('Ruimte')}</th><th>${tt('Verlies kW')}</th>${ups ? `<th title="${tt('Afgifte van wat er nu hangt')}">${tt('Nu kW')}</th>` : ''}<th>${tt('Afgifte kW')}</th><th>${tt('Status')}</th><th title="${tt('Minimaal nodige aanvoertemperatuur voor deze ruimte')}">${tt('Nodig °C')}</th></tr></thead><tbody>${rows}</tbody></table></div></div>`;
 }

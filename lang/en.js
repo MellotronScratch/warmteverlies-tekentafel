@@ -1,6 +1,27 @@
 // Engels: vertalingen van de interface. Sleutel = de Nederlandse tekst, zie js/i18n.js.
 self.I18N_DATA = self.I18N_DATA || {};
 I18N_DATA.en = {
+  'Afgifte van wat er nu hangt': 'Output of what is there now',
+  'Nu kW': 'Now kW',
+  'na aanpassing': 'after the change',
+  'Bestaat al': 'Already there',
+  'Komt erbij': 'To be added',
+  Vervalt: 'To be removed',
+  'komt erbij': 'to be added',
+  vervalt: 'removed',
+  'wordt vervangen': 'replaced',
+  'Met aanpassing van de afgifte:': 'With changed heat emitters:',
+  'de installatie rekent met de afgifte na de aanpassing': 'the installation counts with the emitters after the change',
+  'Tot die klaar is, is de afgifte zoals in de kolom Nu.':
+    'Until that is done, the heat output is as in the Now column.',
+  Situatie: 'Situation',
+  nu: 'now',
+  VV: 'UFH',
+  nieuw: 'new',
+  'Dit element gaat eruit. Het telt alleen mee voor de situatie van nu (de kolom Nu onder Installatie en Geschikt voor een warmtepomp), niet meer voor de afgifte, de stooklijn en het leidingnet.':
+    'This emitter is removed. It only counts for the current situation (the Now column under Installation and Suitable for a heat pump), no longer for the heat output, the heating curve and the pipe network.',
+  'Dit element komt er nieuw bij. De afgifte, de stooklijn en het leidingnet rekenen ermee; in de kolom Nu onder Installatie telt het nog niet mee. Zet de radiator die het vervangt op Vervalt.':
+    'This emitter is new. The heat output, the heating curve and the pipe network count with it; in the Now column under Installation it does not count yet. Set the radiator it replaces to To be removed.',
   '⚠ {kw} kW tekort in de zone': '⚠ {kw} kW short in the zone',
   '⚠ {kw} kW tekort': '⚠ {kw} kW short',
   'Deze ruimte heeft geen radiator of vloerverwarming.': 'This room has no radiator or underfloor heating.',

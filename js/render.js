@@ -831,6 +831,7 @@ function render3d() {
 // would overlap. One placer per drawing, shared by all parts (lbPlace(candidates, w, h, force), txtW(text, size)).
 function canvasLabels(W, H) {
   const LB = [],
+    // lines a label should stay off: the walls, and (added by the parts that draw them) radiators and pipes
     WALLS = curRooms().flatMap(r => r.pts.map((p, i) => [S(p), S(r.pts[(i + 1) % r.pts.length])])),
     segBox = ([a, b], o) => {
       // does the wall line a-b cross box o (with a few px margin for the wall thickness)?
@@ -862,12 +863,13 @@ function canvasLabels(W, H) {
     inView = b => b.x >= 2 && b.y >= 2 && b.x + b.w <= W - 2 && b.y + b.h <= H - 2,
     txtW = (t, fs) => String(t).length * fs * 0.6 + 4,
     lbOver = b => LB.some(o => b.x < o.x + o.w && o.x < b.x + b.w && b.y < o.y + o.h && o.y < b.y + b.h),
-    // first a spot clear of other labels and walls, then one clear of other labels (with its halo on the wall)
-    lbPlace = (cands, w, h, force) => {
+    // first a spot clear of other labels and walls, then one clear of other labels (with its halo on the wall);
+    // strict: only the first (a label that may also be left out, such as that of a pipe)
+    lbPlace = (cands, w, h, force, strict) => {
       const box = c => ({ x: c.x - w / 2, y: c.y - h + 3, w, h });
       for (const clear of [
         b => !lbOver(b) && inView(b) && !WALLS.some(wl => segBox(wl, b)),
-        b => !lbOver(b) && inView(b)
+        ...(strict ? [] : [b => !lbOver(b) && inView(b)])
       ])
         for (const c of cands)
           if (clear(box(c))) {
@@ -888,7 +890,7 @@ function canvasLabels(W, H) {
       return { x: c.x - w / 2, y: c.y - 27, w, h: full ? 63 : 38 };
     };
   curRooms().forEach(r => LB.push(roomBox(r)));
-  return { lbPlace, txtW };
+  return { lbPlace, txtW, avoid: (a, b) => WALLS.push([a, b]) };
 }
 
 // a point on edge e of a room: t metres along it, o metres to the inside (in screen coordinates)
@@ -1152,31 +1154,30 @@ function canvasPipes(NET, lb) {
       out += `<polyline points="${pts}" fill="none" stroke="var(--c-return)" stroke-width="7" stroke-linejoin="round" stroke-linecap="${pp.hidden ? 'butt' : 'round'}"${dash} pointer-events="none"/><polyline points="${pts}" fill="none" stroke="var(--c-supply)" stroke-width="3" stroke-linejoin="round" stroke-linecap="${pp.hidden ? 'butt' : 'round'}"${dash} pointer-events="none"/>`;
       if (tool === 'select')
         out += `<polyline class="hit" data-k="pipe" data-p="${pp.id}" points="${pts}" fill="none" stroke-width="14"/>`;
-      let bi = 1,
-        bl = 0;
-      pp.pts.forEach((p, i) => {
-        if (i && dist(pp.pts[i - 1], p) > bl) {
-          bl = dist(pp.pts[i - 1], p);
-          bi = i;
-        }
-      });
-      const a = pp.pts[bi - 1],
-        b = pp.pts[bi],
-        m = S({ x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 });
       const tr = NET ? NET.edges.filter(e => e.pp === pp && e.inTree && !e.vert) : [],
         mq = tr.length ? Math.max(...tr.map(e => e.lh)) : 0,
         mv = tr.length ? Math.max(...tr.map(e => e.v)) : 0;
-      const ptxt = `${(PIPES[pp.mat] || {}).label || ''} ${dnLabel(pp.mat, pp.dn)} · ${fmt(pipeLen(pp) + pp.extra, 1)} m${pp.at ? ' · ' + pipeAtText(pp) : ''}${tr.length ? ` · ${fmtW(mq)} l/h · ${fmt(mv, 2)} m/s` : ''}`,
-        pa = S(a),
-        pb = S(b);
+      const ptxt = `${(PIPES[pp.mat] || {}).label || ''} ${dnLabel(pp.mat, pp.dn)} · ${fmt(pipeLen(pp) + pp.extra, 1)} m${pp.at ? ' · ' + pipeAtText(pp) : ''}${tr.length ? ` · ${fmtW(mq)} l/h · ${fmt(mv, 2)} m/s` : ''}`;
+      pp.pts.slice(1).forEach((p, i) => lb.avoid(S(pp.pts[i]), S(p)));
       pipeLabels.push(() => {
-        const cands = [];
-        [0.5, 0.3, 0.7].forEach(t => {
-          const x = pa.x + (pb.x - pa.x) * t,
-            y = pa.y + (pb.y - pa.y) * t;
-          cands.push({ x, y: y - 9 }, { x, y: y + 18 }, { x, y: y - 22 }, { x, y: y + 31 });
-        });
-        const at = lb.lbPlace(cands, lb.txtW(ptxt, 10), 13, isSel);
+        // along every part of the pipe, the longest first: above and below a lying part, beside a standing one.
+        // Without a free spot clear of walls and other labels the label is left out, unless the pipe is selected.
+        const w = lb.txtW(ptxt, 10),
+          cands = [];
+        pp.pts
+          .slice(1)
+          .map((p, i) => [S(pp.pts[i]), S(p)])
+          .sort(([a1, b1], [a2, b2]) => Math.hypot(b2.x - a2.x, b2.y - a2.y) - Math.hypot(b1.x - a1.x, b1.y - a1.y))
+          .forEach(([qa, qb]) => {
+            const lying = Math.abs(qb.x - qa.x) >= Math.abs(qb.y - qa.y);
+            [0.5, 0.3, 0.7].forEach(t => {
+              const x = qa.x + (qb.x - qa.x) * t,
+                y = qa.y + (qb.y - qa.y) * t;
+              if (lying) cands.push({ x, y: y - 9 }, { x, y: y + 18 }, { x, y: y - 22 }, { x, y: y + 31 });
+              else cands.push({ x: x + w / 2 + 8, y: y + 4 }, { x: x - w / 2 - 8, y: y + 4 });
+            });
+          });
+        const at = lb.lbPlace(cands, w, 13, isSel, !isSel);
         return at
           ? `<text x="${at.x}" y="${at.y}" text-anchor="middle" class="dim" font-size="10" pointer-events="none" ${vState(mv, pp) !== 'ok' ? 'style="fill:var(--warn)"' : ''}>${esc(ptxt)}</text>`
           : '';
@@ -1251,8 +1252,12 @@ function canvasEmitters(lb) {
   curRooms().forEach(r =>
     (layerOn('emit') ? r.emitters || [] : []).forEach(em => {
       const isSel = sel && sel.t === 'em' && sel.e === em.id;
-      const o = emOutput(em, r),
-        pc = pipeCheck(em, o, netN);
+      // an emitter that goes out is drawn faded, with what it gives now; one that comes in says so in its label
+      if (em.plan === 'gone') out += '<g opacity=".4">';
+      const o = em.plan === 'gone' ? withEmNow(() => emOutput(em, r)) : emOutput(em, r),
+        pc = pipeCheck(em, o, netN),
+        tag = em.plan === 'new' ? tt('nieuw') + ' ' : '',
+        tail = em.plan === 'gone' ? ' → ' + tt('vervalt') : '';
       if (em.kind === 'vv') {
         const pts = em.pts
           .map(S)
@@ -1269,7 +1274,7 @@ function canvasEmitters(lb) {
           });
         }
         const q = S(em.pts[0]);
-        out += `<text x="${q.x + 6}" y="${q.y + 14}" class="dim" font-size="10" style="fill:var(--c-hp)" pointer-events="none">${pipeBad(pc) ? '⚠ ' : ''}VV ${fmt(o / 1000, 2)} kW</text>`;
+        out += `<text x="${q.x + 6}" y="${q.y + 14}" class="dim" font-size="10" style="fill:var(--c-hp)" pointer-events="none">${pipeBad(pc) ? '⚠ ' : ''}${esc(tag)}${tt('VV')} ${fmt(o / 1000, 2)} kW${esc(tail)}</text>`;
       } else {
         const a = S(em.a),
           b = S(em.b);
@@ -1279,6 +1284,7 @@ function canvasEmitters(lb) {
         if (em.kind !== 'rad')
           out += `<line x1="${a.x}" y1="${a.y}" x2="${b.x}" y2="${b.y}" stroke="var(--paper)" stroke-width="1.5" stroke-dasharray="${em.kind === 'fan' ? '1 4' : '5 3'}" pointer-events="none"/>`;
         out += `<line class="hit" data-k="em" data-r="${r.id}" data-e="${em.id}" x1="${a.x}" y1="${a.y}" x2="${b.x}" y2="${b.y}" stroke-width="18"/>`;
+        lb.avoid(a, b);
         if (isSel && tool === 'select')
           [
             ['a', a],
@@ -1302,7 +1308,7 @@ function canvasEmitters(lb) {
           pre = pipeBad(pc) ? '⚠ ' : '',
           etxt = up
             ? `${pre}${fmt(now / 1000, 2)}${em.boost ? ' ⟳' : ''} → ${fmt(o / 1000, 2)} kW${em.up.boost ? ' ⟳' : ''}`
-            : `${pre}${fmt(o / 1000, 2)} kW${em.boost ? ' ⟳' : ''}`,
+            : `${pre}${tag}${fmt(o / 1000, 2)} kW${em.boost ? ' ⟳' : ''}${tail}`,
           at = lb.lbPlace(
             [16, 30, -16, 44].map(k => ({ x: m.x + (dx / dd) * k, y: m.y + (dy / dd) * k + 3 })),
             lb.txtW(etxt, 10),
@@ -1313,6 +1319,7 @@ function canvasEmitters(lb) {
           ? `<text x="${at.x}" y="${at.y}" text-anchor="middle" class="dim emup" font-size="10" style="fill:var(--c-hp)" pointer-events="none"><title>${esc(tt('Nu {a} kW, na vervanging {b} kW', { a: fmt(now / 1000, 2), b: fmt(o / 1000, 2) }))}</title><tspan class="was">${esc(pre + fmt(now / 1000, 2) + (em.boost ? ' ⟳' : ''))}</tspan> → <tspan class="new">${esc(fmt(o / 1000, 2))} kW${em.up.boost ? ' ⟳' : ''}</tspan></text>`
           : `<text x="${at.x}" y="${at.y}" text-anchor="middle" class="dim" font-size="10" style="fill:var(--c-hp)" pointer-events="none">${esc(etxt)}</text>`;
       }
+      if (em.plan === 'gone') out += '</g>';
     })
   );
   return out;

@@ -208,6 +208,33 @@ select {
   border: none;
   color: var(--muted);
   padding: 0;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+/* on a wide screen the header stays on one line: the save status and the subtitle get shorter instead */
+@media (min-width: 1250px) {
+  .top {
+    flex-wrap: nowrap;
+  }
+  .top .pill {
+    flex: 0 1 auto;
+  }
+}
+@media (max-width: 1500px) {
+  #btn-theme span {
+    display: none;
+  }
+  .brand small {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 240px;
+  }
+}
+@media (min-width: 1250px) and (max-width: 1350px) {
+  .brand small {
+    display: none;
+  }
 }
 .pill.ok {
   color: var(--ok);

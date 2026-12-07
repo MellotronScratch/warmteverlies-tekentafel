@@ -1087,6 +1087,11 @@ const FIELDS = {
           f.m3h = n;
         } else return false;
       }
+    } else if (k === 'plan') {
+      if (v && v !== 'new' && v !== 'gone') return false;
+      if (v) em.plan = v;
+      else delete em.plan;
+      if (v) delete em.up; // a new or removed emitter is not replaced as well
     } else if (k === 'trv') {
       if (v && !TRV.kranen[v]) return false;
       em.trv = v;
