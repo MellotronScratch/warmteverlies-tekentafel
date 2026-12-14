@@ -1780,6 +1780,14 @@ function renderScale() {
     m = t;
   }
   $('scalebar').innerHTML = `<span>${nv(m, 1)} m</span><i style="width:${(m * view.s).toFixed(0)}px"></i>`;
+  renderNorth();
+}
+// north arrow, turned by the north setting; a click opens the setting
+function renderNorth() {
+  const a = P.settings.north || 0,
+    b = $('north');
+  b.title = b.ariaLabel = tt('Noorden: {x}° — klik om in te stellen', { x: nv(a, 0) });
+  b.innerHTML = `<svg viewBox="-17 -17 34 34" aria-hidden="true"><g transform="rotate(${+a})"><path d="M0 -11L5 6L0 3L-5 6Z" fill="currentColor"/><text y="-11.5" text-anchor="middle" font-size="7.5" font-weight="700" fill="currentColor" dy="-1">N</text></g></svg>`;
 }
 const PIPE_FAST = 'var(--c-fast)';
 // pipe colours in the legend, only for what is on this floor

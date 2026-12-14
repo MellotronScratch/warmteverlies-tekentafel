@@ -31,6 +31,19 @@ Onder **Resultaten** staan verbeteradviezen: constructies aan de buitenkant, aan
 - **Besparing per jaar**: onder de aangevinkte maatregelen staat wat ze per jaar schelen in warmtevraag, in m³ gas en euro's met een cv-ketel en, als je een warmtepomp hebt gekozen, in kWh stroom en euro's met de warmtepomp. Dat is het verschil tussen het jaarverbruik zonder en met de maatregelen, met dezelfde prijzen, hetzelfde weerstation en dezelfde stookgrens als onder *Verbruik*. Warm tapwater telt niet mee, want dat verandert niet door isoleren.
 - Constructies met minder dan 0,5 m² aan de buitenkant krijgen geen advies. Zulke stukjes ontstaan vaak doordat een ruimte in de tekening een centimeter buiten de gevel of buiten de verdieping eronder uitsteekt; isoleren is daar geen zinnige maatregel.
 
+## Koellast
+
+Vink je onder **Project → Ligging en koelen** *Ik wil ook koelen* aan, dan rekent de app per ruimte uit hoeveel koelvermogen er nodig is. Je ziet de koellast bij elke ruimte en in een tabel onder **Resultaten**. De app rekent elk uur van 8 tot 21 uur (zomertijd) door op een heldere, warme zomerdag (21 juli, midden van Nederland). Per ruimte telt het warmste uur. Voor het hele huis telt het uur waarop alle ruimtes samen het meest vragen; dat is meestal minder dan de som, omdat oost- en westgevels op verschillende uren de meeste zon krijgen.
+
+De koellast bestaat uit vier delen:
+
+- **Zon door ramen en dakramen**: de zonnestraling op het raam × 75 % glas × de g-waarde × de zonwering (binnen 0,65, buiten 0,25). De straling volgt uit de stand van de zon en de richting van het raam; daarvoor gebruikt de app de [noordpijl](tekenen.md#noordpijl). Een westraam krijgt op het warmste moment ongeveer 700 W per m², een zuidraam rond 13 uur ongeveer 600 W per m², een raam op het noorden weinig.
+- **Wanden en dak naar buiten**: U × A × (buiten − binnen), met buiten standaard 30 °C om 15 uur en 20 °C om 3 uur, binnen 25 °C. Een dak dat in de zon ligt, wordt veel warmer dan de lucht: daar rekent de app met de zon-luchttemperatuur (buitenlucht plus de opgenomen zon, ongeveer 20 °C extra op het heetst van de dag).
+- **Lucht**: de buitenlucht die door ventilatie en kieren binnenkomt. In de zomer staat de warmteterugwinning op bypass, dus de toevoer komt binnen op buitentemperatuur.
+- **Interne warmte**: mensen, apparaten en verlichting, standaard 6 W per m² vloer. Een zittend mens geeft ongeveer 70 W af; in een kamer waar vaak veel mensen zitten of een computer draait, mag je dit hoger zetten. Je hoeft geen mensen of apparaten per ruimte in te vullen.
+
+Vergelijk de koellast met het **voelbare** koelvermogen van de afgifte. De rest van het totale koelvermogen gaat op aan het drogen van de lucht (de latente last); die telt de app niet mee. Bij een fancoil uit de lijst neemt de app het voelbare koelvermogen bij de gekozen ventilatorstand; bij een fancoil die je zelf invult, vul je het voelbare koelvermogen bij 7/12 °C in. De app rekent niet met de warmte die muren en vloeren opslaan en pas later afgeven. De werkelijke piek is daardoor meestal wat lager: de app rekent aan de veilige kant.
+
 ## Gegevens waar de app mee rekent
 
 Naast wat je zelf invult, rekent de app met een aantal vaste tabellen:

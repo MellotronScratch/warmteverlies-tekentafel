@@ -44,6 +44,10 @@ De doorsnede bovenaan de kaart toont het temperatuurverloop door de wand bij de 
 
 <img src="img/constructie.png" width="360" alt="Een constructie met opbouw in lagen en temperatuurverloop">
 
+### g-waarde van glas
+
+Heb je onder **Project → Ligging en koelen** *Ik wil ook koelen* aangevinkt, dan heeft een constructie van de soort *Raam / deur* ook een veld **g-waarde glas**. De g-waarde zegt welk deel van de zon door het glas binnenkomt: enkel glas ongeveer 0,85, dubbel glas 0,75, HR++ 0,6, triple glas 0,5 en zonwerend glas 0,3 tot 0,4. Laat je het leeg, dan schat de app de g-waarde uit de U-waarde; een constructie met *deur* in de naam (zonder *glas*) krijgt 0. Bij elk raam kies je daarnaast de **Zonwering**: geen, binnen (lamellen, rolgordijn) of buiten (screen, rolluik, uitvalscherm). De app rekent met 75 % glas en 25 % kozijn. Zie [Koellast](rekenmethode.md#koellast).
+
 ### Eigen maatregel
 
 Wil je weten wat een isolatiemaatregel oplevert, geef die dan op bij de constructie zelf. De app rekent dan met twee U-waarden: **nu** en **na de maatregel**.

@@ -64,7 +64,40 @@ function setEmLen(em, mm) {
     uy = L > 1e-6 ? (em.b.y - em.a.y) / L : 0;
   em.b = { x: r3(em.a.x + (ux * mm) / 1000), y: r3(em.a.y + (uy * mm) / 1000) };
 }
+/* ---------- fancoils uit de lijst (data/fancoils.json) ----------
+   em.fc = id in FANCOILS, em.fcStand = ventilatorstand. Het vermogen bij de stand wordt omgerekend naar 35/30/20 °C
+   (EM_NOM.fan) met n = 1,0, zodat de rest van de berekening gewoon met em.p werkt. */
+const FC_STANDS = {
+  uit: tt('ventilator uit'),
+  laagst: tt('laagste stand'),
+  min: tt('lage stand'),
+  midden: tt('middelste stand'),
+  max: tt('hoogste stand')
+};
+const fcOf = em => (em.kind === 'fan' && FANCOILS[em.fc]) || null;
+// the chosen speed, or the middle one (else the highest the maker gives)
+function fcStand(em, F) {
+  const kW = F.verwarmen.kW;
+  if (kW[em.fcStand] > 0) return em.fcStand;
+  return kW.midden > 0
+    ? 'midden'
+    : Object.keys(FC_STANDS)
+        .filter(s => kW[s] > 0)
+        .pop();
+}
+// W at 35/30/20 °C from the stated output at the maker's conditions (n = 1,0)
+function fcP(F, stand) {
+  const V = F.verwarmen,
+    d = lmtd(V.aanvoer, V.retour, V.lucht);
+  return d > 0 ? Math.round((V.kW[stand] * 1000 * lmtd(...EM_NOM.fan)) / d) : 0;
+}
 function syncRad(em) {
+  const F = fcOf(em);
+  if (F && F.verwarmen && F.verwarmen.kW) {
+    em.fcStand = fcStand(em, F);
+    em.p = fcP(F, em.fcStand);
+    em.n = EM_N.fan;
+  }
   if (em.kind !== 'rad') return;
   if (RAD_TYPES[em.rt]) {
     em.p = radP(em.rt, em.rh, em.rl);
@@ -160,6 +193,8 @@ function emVolume(em) {
   if (em.kind === 'vv') return vvLoop(em) * pipeLpm('pex', '16');
   if (em.kind === 'rad' && RAD_TYPES[em.rt]) return radAt(em.rt, em.rh).l * (em.rl / 1000);
   if (em.kind === 'conv') return Math.max(0, emLen(em) - 0.15) * 2 * (em.loops || 1) * pipeLpm('koper', '15'); // loop(s) of 15 mm copper through the fins
+  const F = fcOf(em);
+  if (F && +F.inhoud > 0) return +F.inhoud;
   return (Math.max(0, em.p) / 1000) * (em.kind === 'rad' ? 3.4 : 0.5);
 }
 function systemVolume() {
@@ -765,6 +800,54 @@ function roomEmitHtml(room, c) {
     ${ems.map(em => row(em, room)).join('')}${others.map(x => row(x.em, x.room)).join('')}
     ${radAdviceHtml(room, need, multi ? emit - roomEmit(room) : 0)}${fillBtn}${twFieldsHtml()}`;
 }
+const pCoolField = em =>
+  numField('f-em-pc', 'em.pCool', tt('Koelvermogen voelbaar'), 'W bij 7/12 °C', em.pCool || NaN, 0);
+// choose a fancoil from the list, grouped by brand
+function fcSelectHtml(em) {
+  const brands = {};
+  Object.entries(FANCOILS).forEach(([id, F]) => (brands[F.merk] = brands[F.merk] || []).push([id, F]));
+  return `<label class="f" for="f-em-fc">${tt('Fancoil uit de lijst')}<select class="in" id="f-em-fc" data-f="em.fc"><option value="" ${fcOf(em) ? '' : 'selected'}>${tt('Zelf invullen (productblad)')}</option>${Object.entries(
+    brands
+  )
+    .map(
+      ([b, list]) =>
+        `<optgroup label="${esc(b)}">${list.map(([id, F]) => `<option value="${esc(id)}" ${em.fc === id ? 'selected' : ''}>${esc(F.merk + ' ' + F.model)}</option>`).join('')}</optgroup>`
+    )
+    .join('')}</select></label>`;
+}
+// the chosen fancoil: speed, how its output is converted, cooling and the other data from the sheet
+function fcDetHtml(em, F) {
+  const V = F.verwarmen,
+    st = fcStand(em, F),
+    K = F.koelen,
+    m = F.maten,
+    per = (o, s, d, u) => (o && o[s] != null ? `${fmt(o[s], d)} ${u}` : ''),
+    lines = [
+      `${fmt(V.kW[st], 2)} kW bij ${nv(V.aanvoer, 0)}/${nv(V.retour, 0)}/${nv(V.lucht, 0)} °C × (${fmt(lmtd(...EM_NOM.fan), 1)} K / ${fmt(lmtd(V.aanvoer, V.retour, V.lucht), 1)} K) = <b>${fmtW(em.p)} W bij ${EM_NOM.fan.join('/')} °C</b>`
+    ];
+  if (K && K.totaal && K.totaal[st] != null)
+    lines.push(
+      `Koelen bij ${nv(K.aanvoer, 0)}/${nv(K.retour, 0)} °C water en ${nv(K.lucht, 0)} °C lucht: ${fmt(K.totaal[st], 2)} kW totaal${K.voelbaar ? `, ${fmt(fcSens(K, st), 2)} kW voelbaar${K.voelbaar[st] == null ? ' (geschat uit de hoogste stand)' : ''}` : ''}`
+    );
+  else if (K && K.totaal) lines.push('Koelvermogen alleen opgegeven bij een andere stand.');
+  const extra = [
+    per(F.debiet, st, 0, 'l/h'),
+    per(F.drukverlies, st, 1, 'kPa'),
+    per(F.geluid, st, 0, 'dB(A)'),
+    +F.inhoud > 0 ? `inhoud ${fmt(F.inhoud, 2)} l` : '',
+    m ? `${fmtW(m.b)} × ${fmtW(m.h)} × ${fmtW(m.d)} mm (b × h × d)` : ''
+  ].filter(Boolean);
+  if (extra.length) lines.push(extra.join(' · '));
+  return `<label class="f" for="f-em-fcst">${tt('Ventilatorstand')}<select class="in" id="f-em-fcst" data-f="em.fcStand">${Object.keys(
+    FC_STANDS
+  )
+    .filter(s => V.kW[s] > 0)
+    .map(s => `<option value="${s}" ${s === st ? 'selected' : ''}>${FC_STANDS[s]} (${fmt(V.kW[s], 2)} kW)</option>`)
+    .join('')}</select></label>
+    <div class="det">${lines.join('<br>')}</div>
+    <div class="fields">${numField('f-em-len', 'em.len', tt('Lengte'), 'mm', Math.round(emLen(em) * 1000), 0)}${P.settings.coolOn && !(K && K.voelbaar) ? pCoolField(em) : ''}</div>
+    <p class="note">Waarden uit het productblad: ${esc(F.bron || '')} Reken bij voorkeur met de middelste stand: op de hoogste stand maakt een fancoil meer geluid. Kies <i>Zelf invullen</i> om het vermogen zelf aan te passen.</p>`;
+}
 // how the stated output (75/65/20, fancoil 35/30/20) is converted to the design temperatures
 function convHtml(em, room, out) {
   const S = P.settings,
@@ -988,6 +1071,8 @@ function viewEm(room, em) {
     const nom = EM_NOM[em.kind],
       byType = em.kind === 'rad' && RAD_TYPES[em.rt];
     h += `</div>`;
+    const F = fcOf(em);
+    if (em.kind === 'fan' && Object.keys(FANCOILS).length) h += fcSelectHtml(em);
     if (em.kind === 'rad')
       h += `<label class="f" for="f-em-rt">${tt('Vermogen bepalen')}<select class="in" id="f-em-rt" data-f="em.rt"><option value="" ${byType ? '' : 'selected'}>Zelf invullen (typeplaat of catalogus)</option>${Object.entries(
         RAD_TYPES
@@ -1001,7 +1086,8 @@ function viewEm(room, em) {
       <div class="det">${esc(em.rt)}: ${fmtW(col.w)} W per lid van ${fmtW(col.pitch)} mm bij 600 mm hoog${em.rh !== 600 ? `<br>× (${fmtW(em.rh)}/600)^0,9 = ${fmtW(wL)} W per lid` : ''}<br>× ${fmt(em.rl / col.pitch, 1)} leden (${fmtW(em.rl)} / ${fmtW(col.pitch)} mm)<br><b>= ${fmtW(em.p)} W bij 75/65/20 °C</b></div>
       <div class="fields">${numField('f-em-n', 'em.n', tt('Exponent n'), '–', em.n, 2)}</div>
       <p class="note">Een lid is één kolomstuk van de radiator; uit de breedte rekent de app hoeveel leden erin zitten. Het aantal kolommen zie je aan de diepte${col.depth ? ` (deze: ongeveer ${fmtW(col.depth)} mm)` : ''}. Indicatief, ongeveer ±10 %${em.rt.startsWith('G') ? '; bij oude gietijzeren radiatoren lopen de maten en vermogens meer uiteen' : ''}. Weet je merk en model, kies dan <i>Zelf invullen</i> en neem de waarde uit de tabel van de fabrikant. Een kolomradiator bevat meer water dan een paneelradiator met hetzelfde vermogen; dat telt mee in de inhoud van de installatie.</p>`;
-    } else if (byType)
+    } else if (F) h += fcDetHtml(em, F);
+    else if (byType)
       h += `<div class="fields">${numField('f-em-rh', 'em.rh', tt('Hoogte'), 'mm', em.rh, 0)}${numField('f-em-rl', 'em.rl', tt('Lengte'), 'mm', em.rl, 0)}</div>${Math.abs(em.rl - emLen(em) * 1000) > 5 ? `<p class="note">In de tekening is deze radiator ${fmt(emLen(em))} m lang. Vul de lengte opnieuw in of sleep een uiteinde om ze gelijk te maken.</p>` : ''}
       ${em.rh < 250 ? `<div class="warnbox">Een hoogte van ${fmtW(em.rh)} mm is ongebruikelijk laag voor een paneelradiator (meestal 300 tot 900 mm). Klopt de hoogte, of zijn hoogte en lengte verwisseld?</div>` : ''}
       ${em.rh > 1000 ? `<p class="note">Bij een hoge, smalle radiator wijkt het vermogen vaak meer af van deze vuistregel. Neem liever het vermogen uit de tabel van de fabrikant (kies <i>Zelf invullen</i>).</p>` : ''}
@@ -1021,7 +1107,7 @@ function viewEm(room, em) {
             .map(([v, l]) => `<option value="${v}" ${(em.loops || 1) === v ? 'selected' : ''}>${l}</option>`)
             .join('')}</select></label>`
         : ''
-    }${''}</div>
+    }${em.kind === 'fan' && P.settings.coolOn ? pCoolField(em) : ''}</div>
     <p class="note">${em.kind === 'conv' ? tt('Bij convectoren hangt het vermogen sterk af van de bouwhoogte, de lamellen en de inbouw (vloerput, omkasting). Neem de waarde uit de catalogus van de fabrikant bij 75/65/20 °C. ') : em.kind === 'rad' ? tt('Vul het vermogen van de typeplaat of uit de documentatie in (EN 442, 75/65/20 °C), of laat het afleiden uit type, hoogte en lengte. ') : tt('Vul het vermogen uit de documentatie in (fancoils worden meestal bij 35 °C opgegeven). ')}De app rekent het om naar ${nv(S.twSup, 1)}/${fmt(tRet(), 1)} °C met exponent n (radiator 1,3, convector 1,4, fancoil 1,0). De lengte verander je hier of door een uiteinde in de tekening te slepen; het vermogen blijft dan wat je hebt ingevuld.</p>`;
     h += `${
       em.kind === 'rad' || em.kind === 'conv'

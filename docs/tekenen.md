@@ -79,6 +79,10 @@ Zit er een ventilatierooster in het raam, vink dan **Ventilatierooster** aan. He
 
 Vul bij breedte en hoogte de **buitenmaat van het kozijn** in (het gat in de muur), niet de dagmaat. Gebruik daarbij de **Uw** van het hele raam, dus glas en kozijn samen, en niet de Ug van alleen het glas.
 
+## Noordpijl
+
+Linksonder in de tekening staat een noordpijl. Standaard wijst het noorden recht naar boven. Ligt de woning anders, klik dan op de pijl (of ga naar **Project → Ligging en koelen**) en vul bij **Noorden** in hoeveel graden het noorden met de klok mee gedraaid is ten opzichte van boven in de tekening. Dat lees je af van een kaart, het kadaster of de bouwtekening. Wijst het noorden op de tekening naar rechtsboven, dan is dat bijvoorbeeld 45°. De app gebruikt de richting voor de zon op de ramen bij de [koellast](rekenmethode.md#koellast).
+
 ## 2,5D-weergave
 
 Met de knop **2,5D** rechtsonder, of de toets `D`, zie je de woning schuin van boven. De verdiepingen tot en met de gekozen verdieping staan op elkaar. Wanden hebben de kleur van hun constructie, en ramen en deuren zijn oranje. Om te draaien en te kantelen sleep je met ingedrukt scrollwiel, of met Shift + slepen. De weergave draait dan om het punt waar je begon met slepen. Gewoon slepen schuift, en scrollen zoomt rond de muis. Klik een vloer of wand aan om hem in het paneel te bewerken. Tekenen doe je in de plattegrond: kies je een tekengereedschap, dan schakelt de app daar vanzelf naar terug.

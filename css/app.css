@@ -514,6 +514,24 @@ select:focus-visible,
   border-radius: 2px;
   padding: 2px 6px;
 }
+.north {
+  pointer-events: auto;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: var(--r);
+  background: var(--surface);
+  color: var(--ink);
+  cursor: pointer;
+}
+.stage .north svg {
+  position: static;
+  display: block;
+  width: 100%;
+  height: 100%;
+  cursor: pointer;
+}
 .scalebar {
   font-size: 10.5px;
   color: var(--muted);
@@ -1228,6 +1246,7 @@ svg .pilltxt {
   display: none;
 }
 .stage.is3d .scalebar,
+.stage.is3d .north,
 .stage.is3d .coords {
   visibility: hidden;
 }

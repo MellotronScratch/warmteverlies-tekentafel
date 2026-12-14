@@ -87,6 +87,10 @@ const DEFAULT_SETTINGS = {
   bufVol: 0,
   minVolL: 15,
   coolOn: false, // show the system volume for cooling (off: no cooling advice, so nobody buys a big vessel by accident)
+  north: 0, // degrees: where north points, clockwise from 'up' in the drawing
+  tSummer: 30, // °C outside at 15:00 on the design summer day (cooling load)
+  tCool: 25, // °C inside when cooling
+  qInt: 6, // W/m² internal heat (people, appliances, lighting) for the cooling load
   coolRun: 6, // min: shortest compressor run when cooling (system volume for cooling)
   coolSwing: 3, // K: how far the water may warm up / cool down around the cooling setpoint
   tMax: 55,
@@ -536,6 +540,9 @@ function normalizeProject(p) {
     c.inner = !!c.inner;
     if (+c.Una > 0) c.Una = +c.Una;
     else delete c.Una;
+    // g-value of the glass (cooling load); absent = estimated from the U-value
+    if (c.g !== '' && c.g != null && Number.isFinite(+c.g) && +c.g >= 0 && +c.g <= 1) c.g = +c.g;
+    else delete c.g;
     c.layers = Array.isArray(c.layers)
       ? c.layers.map(l => ({
           id: l.id || rid(),
@@ -767,6 +774,10 @@ function normalizeProject(p) {
           },
           pipe: { mat, dn },
           rt: RAD_TYPES[e.rt] ? e.rt : '',
+          // fancoil from the list (data/fancoils.json) and the fan speed it is designed for
+          fc: kind === 'fan' && FANCOILS[e.fc] ? e.fc : '',
+          fcStand: FC_STANDS[e.fcStand] ? e.fcStand : '',
+          ...(kind === 'fan' && +e.pCool > 0 ? { pCool: +e.pCool } : {}), // own fancoil: sensible cooling (W)
           rh: +e.rh > 0 ? +e.rh : 600,
           rl: +e.rl > 0 ? +e.rl : 0,
           loops: [1, 2, 3, 4].includes(+e.loops) ? +e.loops : 1,
@@ -818,6 +829,7 @@ function normalizeProject(p) {
         kind: it.kind,
         name: String(it.name || (it.kind === 'raam' ? tt('Dakraam') : tt('Dakkapel'))),
         slope: it.slope | 0,
+        ...(it.shade === 'binnen' || it.shade === 'buiten' ? { shade: it.shade } : {}),
         w: +it.w > 0 ? +it.w : 1,
         h: +it.h > 0 ? +it.h : 1,
         hf: +it.hf > 0 ? +it.hf : 1.5,
@@ -857,6 +869,7 @@ function normalizeProject(p) {
           cid: o.cid || '',
           ...(o.lk ? { lk: String(o.lk) } : {}),
           ...(o.vr ? { vr: true } : {}),
+          ...(o.shade === 'binnen' || o.shade === 'buiten' ? { shade: o.shade } : {}),
           ...(typeof o.at === 'number' && isFinite(o.at) ? { at: o.at } : {}),
           ...(typeof o.sill === 'number' && isFinite(o.sill) && o.sill >= 0 ? { sill: o.sill } : {})
         }));

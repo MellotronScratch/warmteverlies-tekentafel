@@ -1,0 +1,1468 @@
+{
+  "toelichting": "Fancoils (ventilatorconvectoren) voor de Warmtepomp Tekentafel. Per fancoil: merk, model, soort (wand, vloer of plafond) en de bron. 'verwarmen' geeft het verwarmingsvermogen in kW per ventilatorstand bij de opgegeven aanvoer, retour en luchttemperatuur (°C); de app rekent dat om naar de eigen watertemperaturen met exponent n = 1,0. 'koelen' geeft het totale en het voelbare koelvermogen in kW per stand bij de opgegeven water- en luchttemperatuur; de app toont dat ter informatie. Standen heten 'uit' (ventilator uit, alleen stralingswarmte), 'laagst', 'min', 'midden' en 'max'; geef alleen de standen die de fabrikant noemt. Optioneel: 'debiet' (l/h bij verwarmen per stand), 'drukverlies' (kPa bij verwarmen per stand), 'inhoud' (waterinhoud van de warmtewisselaar in liter; zonder dit rekent de app 0,5 liter per kW), 'geluid' (geluidsdruk in dB(A) per stand, zoals de fabrikant die opgeeft) en 'maten' (breedte b, hoogte h en diepte d in mm). Voeg een fancoil toe door een blok te kopiëren en de waarden uit het productblad over te nemen.",
+  "fancoils": {
+    "innova-sw-400": {
+      "merk": "Innova",
+      "model": "Filomuro SW 400",
+      "soort": "wand",
+      "bron": "Innova, catalogus Filomuro (2021), Schede tecniche p. 25 (EN 1397; koelen water 7/12 °C, lucht 27 °C droog / 19 °C nat; verwarmen water 45/40 °C, lucht 20 °C; hoogste stand). Ook geldig voor de inbouwversie SWI 400 (908 mm breed). Geluidsdruk op 1 m (ISO 7779).",
+      "verwarmen": {
+        "aanvoer": 45,
+        "retour": 40,
+        "lucht": 20,
+        "kW": {
+          "max": 1.5
+        }
+      },
+      "koelen": {
+        "aanvoer": 7,
+        "retour": 12,
+        "lucht": 27,
+        "totaal": {
+          "max": 1.24
+        },
+        "voelbaar": {
+          "max": 0.98
+        }
+      },
+      "debiet": {
+        "max": 260
+      },
+      "drukverlies": {
+        "max": 16.3
+      },
+      "inhoud": 0.5,
+      "geluid": {
+        "min": 25,
+        "midden": 33,
+        "max": 40
+      },
+      "maten": {
+        "b": 927,
+        "h": 335,
+        "d": 128
+      }
+    },
+    "innova-sw-600": {
+      "merk": "Innova",
+      "model": "Filomuro SW 600",
+      "soort": "wand",
+      "bron": "Innova, catalogus Filomuro (2021), Schede tecniche p. 25 (EN 1397; koelen water 7/12 °C, lucht 27 °C droog / 19 °C nat; verwarmen water 45/40 °C, lucht 20 °C; hoogste stand). Ook geldig voor de inbouwversie SWI 600 (1108 mm breed). Geluidsdruk op 1 m (ISO 7779).",
+      "verwarmen": {
+        "aanvoer": 45,
+        "retour": 40,
+        "lucht": 20,
+        "kW": {
+          "max": 2.01
+        }
+      },
+      "koelen": {
+        "aanvoer": 7,
+        "retour": 12,
+        "lucht": 27,
+        "totaal": {
+          "max": 1.61
+        },
+        "voelbaar": {
+          "max": 1.27
+        }
+      },
+      "debiet": {
+        "max": 349
+      },
+      "drukverlies": {
+        "max": 7.2
+      },
+      "inhoud": 0.61,
+      "geluid": {
+        "min": 25,
+        "midden": 34,
+        "max": 41
+      },
+      "maten": {
+        "b": 1127,
+        "h": 335,
+        "d": 128
+      }
+    },
+    "innova-sw-800": {
+      "merk": "Innova",
+      "model": "Filomuro SW 800",
+      "soort": "wand",
+      "bron": "Innova, catalogus Filomuro (2021), Schede tecniche p. 25 (EN 1397; koelen water 7/12 °C, lucht 27 °C droog / 19 °C nat; verwarmen water 45/40 °C, lucht 20 °C; hoogste stand). Ook geldig voor de inbouwversie SWI 800 (1308 mm breed). Geluidsdruk op 1 m (ISO 7779).",
+      "verwarmen": {
+        "aanvoer": 45,
+        "retour": 40,
+        "lucht": 20,
+        "kW": {
+          "max": 2.41
+        }
+      },
+      "koelen": {
+        "aanvoer": 7,
+        "retour": 12,
+        "lucht": 27,
+        "totaal": {
+          "max": 1.94
+        },
+        "voelbaar": {
+          "max": 1.52
+        }
+      },
+      "debiet": {
+        "max": 451
+      },
+      "drukverlies": {
+        "max": 8.1
+      },
+      "inhoud": 0.77,
+      "geluid": {
+        "min": 26,
+        "midden": 34,
+        "max": 42
+      },
+      "maten": {
+        "b": 1327,
+        "h": 335,
+        "d": 128
+      }
+    },
+    "innova-sw-xl-800": {
+      "merk": "Innova",
+      "model": "Filomuro SW XL 800",
+      "soort": "wand",
+      "bron": "Innova, catalogus Filomuro (2021), Schede tecniche p. 25 (EN 1397; koelen water 7/12 °C, lucht 27 °C droog / 19 °C nat; verwarmen water 45/40 °C, lucht 20 °C; hoogste stand). Geluidsdruk op 1 m (ISO 7779).",
+      "verwarmen": {
+        "aanvoer": 45,
+        "retour": 40,
+        "lucht": 20,
+        "kW": {
+          "max": 3.45
+        }
+      },
+      "koelen": {
+        "aanvoer": 7,
+        "retour": 12,
+        "lucht": 27,
+        "totaal": {
+          "max": 3.12
+        },
+        "voelbaar": {
+          "max": 2.51
+        }
+      },
+      "debiet": {
+        "max": 593
+      },
+      "drukverlies": {
+        "max": 12.5
+      },
+      "inhoud": 1.54,
+      "geluid": {
+        "min": 27,
+        "midden": 37,
+        "max": 51
+      },
+      "maten": {
+        "b": 1327,
+        "h": 335,
+        "d": 215
+      }
+    },
+    "panasonic-p-fmm10": {
+      "merk": "Panasonic",
+      "model": "Aquarea Air Smart P-FMM10 (wand)",
+      "soort": "wand",
+      "bron": "Panasonic, Aquarea-catalogus 2025, Aquarea Air Smart fan coil wall-mounted p. 95 (Eurovent; koelen lucht 27 °C droog / 19 °C nat, water 7/12 °C; verwarmen lucht 20 °C, water 45/40 °C). Geluidsdruk informatief, bij 9 dB(A) demping van de ruimte. Waterinhoud niet opgegeven.",
+      "verwarmen": {
+        "aanvoer": 45,
+        "retour": 40,
+        "lucht": 20,
+        "kW": {
+          "min": 0.54,
+          "midden": 0.98,
+          "max": 1.45
+        }
+      },
+      "koelen": {
+        "aanvoer": 7,
+        "retour": 12,
+        "lucht": 27,
+        "totaal": {
+          "min": 0.49,
+          "midden": 0.88,
+          "max": 1.24
+        },
+        "voelbaar": {
+          "min": 0.37,
+          "midden": 0.7,
+          "max": 0.98
+        }
+      },
+      "debiet": {
+        "min": 97,
+        "midden": 176.3,
+        "max": 264.5
+      },
+      "drukverlies": {
+        "min": 5.1,
+        "midden": 12,
+        "max": 16.3
+      },
+      "geluid": {
+        "min": 25,
+        "midden": 33,
+        "max": 40
+      },
+      "maten": {
+        "b": 815,
+        "h": 335,
+        "d": 128
+      }
+    },
+    "panasonic-p-fmm15": {
+      "merk": "Panasonic",
+      "model": "Aquarea Air Smart P-FMM15 (wand)",
+      "soort": "wand",
+      "bron": "Panasonic, Aquarea-catalogus 2025, Aquarea Air Smart fan coil wall-mounted p. 95 (Eurovent; koelen lucht 27 °C droog / 19 °C nat, water 7/12 °C; verwarmen lucht 20 °C, water 45/40 °C). Geluidsdruk informatief, bij 9 dB(A) demping van de ruimte. Waterinhoud niet opgegeven.",
+      "verwarmen": {
+        "aanvoer": 45,
+        "retour": 40,
+        "lucht": 20,
+        "kW": {
+          "min": 0.76,
+          "midden": 1.3,
+          "max": 1.93
+        }
+      },
+      "koelen": {
+        "aanvoer": 7,
+        "retour": 12,
+        "lucht": 27,
+        "totaal": {
+          "min": 0.62,
+          "midden": 1.08,
+          "max": 1.61
+        },
+        "voelbaar": {
+          "min": 0.52,
+          "midden": 0.86,
+          "max": 1.27
+        }
+      },
+      "debiet": {
+        "min": 139.3,
+        "midden": 239.8,
+        "max": 354.4
+      },
+      "drukverlies": {
+        "min": 4.8,
+        "midden": 6.3,
+        "max": 7.2
+      },
+      "geluid": {
+        "min": 25,
+        "midden": 34,
+        "max": 41
+      },
+      "maten": {
+        "b": 1015,
+        "h": 335,
+        "d": 128
+      }
+    },
+    "panasonic-p-fmm20": {
+      "merk": "Panasonic",
+      "model": "Aquarea Air Smart P-FMM20 (wand)",
+      "soort": "wand",
+      "bron": "Panasonic, Aquarea-catalogus 2025, Aquarea Air Smart fan coil wall-mounted p. 95 (Eurovent; koelen lucht 27 °C droog / 19 °C nat, water 7/12 °C; verwarmen lucht 20 °C, water 45/40 °C). Geluidsdruk informatief, bij 9 dB(A) demping van de ruimte. Waterinhoud niet opgegeven.",
+      "verwarmen": {
+        "aanvoer": 45,
+        "retour": 40,
+        "lucht": 20,
+        "kW": {
+          "min": 0.78,
+          "midden": 1.49,
+          "max": 2.28
+        }
+      },
+      "koelen": {
+        "aanvoer": 7,
+        "retour": 12,
+        "lucht": 27,
+        "totaal": {
+          "min": 0.7,
+          "midden": 1.21,
+          "max": 1.94
+        },
+        "voelbaar": {
+          "min": 0.57,
+          "midden": 1.02,
+          "max": 1.52
+        }
+      },
+      "debiet": {
+        "min": 141.1,
+        "midden": 273.3,
+        "max": 414.4
+      },
+      "drukverlies": {
+        "min": 6,
+        "midden": 6.4,
+        "max": 8.1
+      },
+      "geluid": {
+        "min": 26,
+        "midden": 34,
+        "max": 42
+      },
+      "maten": {
+        "b": 1215,
+        "h": 335,
+        "d": 128
+      }
+    },
+    "panasonic-p-fmm40": {
+      "merk": "Panasonic",
+      "model": "Aquarea Air Smart P-FMM40 (wand)",
+      "soort": "wand",
+      "bron": "Panasonic, Aquarea-catalogus 2025, Aquarea Air Smart fan coil wall-mounted p. 95 (Eurovent; koelen lucht 27 °C droog / 19 °C nat, water 7/12 °C; verwarmen lucht 20 °C, water 45/40 °C). Geluidsdruk informatief, bij 9 dB(A) demping van de ruimte. Waterinhoud niet opgegeven.",
+      "verwarmen": {
+        "aanvoer": 45,
+        "retour": 40,
+        "lucht": 20,
+        "kW": {
+          "min": 1.63,
+          "midden": 3.04,
+          "max": 4.44
+        }
+      },
+      "koelen": {
+        "aanvoer": 7,
+        "retour": 12,
+        "lucht": 27,
+        "totaal": {
+          "min": 1.32,
+          "midden": 2.66,
+          "max": 3.94
+        },
+        "voelbaar": {
+          "min": 1.08,
+          "midden": 2.05,
+          "max": 2.92
+        }
+      },
+      "debiet": {
+        "min": 296.4,
+        "midden": 547,
+        "max": 800.9
+      },
+      "drukverlies": {
+        "min": 2.3,
+        "midden": 6.9,
+        "max": 14.1
+      },
+      "geluid": {
+        "min": 27,
+        "midden": 37,
+        "max": 51
+      },
+      "maten": {
+        "b": 1215,
+        "h": 335,
+        "d": 215
+      }
+    },
+    "panasonic-p-fal10": {
+      "merk": "Panasonic",
+      "model": "Aquarea Air Smart P-FAL10 (vloer)",
+      "soort": "vloer",
+      "bron": "Panasonic, Aquarea-catalogus 2025, Aquarea Air Smart fan coil floor standing p. 94 (Eurovent; koelen lucht 27 °C droog / 19 °C nat, water 7/12 °C; verwarmen lucht 20 °C, water 45/40 °C). Geluidsdruk informatief, bij 9 dB(A) demping van de ruimte. Waterinhoud niet opgegeven.",
+      "verwarmen": {
+        "aanvoer": 45,
+        "retour": 40,
+        "lucht": 20,
+        "kW": {
+          "min": 0.37,
+          "midden": 0.69,
+          "max": 1
+        }
+      },
+      "koelen": {
+        "aanvoer": 7,
+        "retour": 12,
+        "lucht": 27,
+        "totaal": {
+          "min": 0.43,
+          "midden": 0.73,
+          "max": 0.91
+        },
+        "voelbaar": {
+          "min": 0.29,
+          "midden": 0.51,
+          "max": 0.71
+        }
+      },
+      "debiet": {
+        "min": 65.11,
+        "midden": 120.91,
+        "max": 179.87
+      },
+      "drukverlies": {
+        "min": 2.6,
+        "midden": 6.8,
+        "max": 9.1
+      },
+      "geluid": {
+        "min": 24,
+        "midden": 33,
+        "max": 41
+      },
+      "maten": {
+        "b": 680,
+        "h": 580,
+        "d": 119
+      }
+    },
+    "panasonic-p-fal20": {
+      "merk": "Panasonic",
+      "model": "Aquarea Air Smart P-FAL20 (vloer)",
+      "soort": "vloer",
+      "bron": "Panasonic, Aquarea-catalogus 2025, Aquarea Air Smart fan coil floor standing p. 94 (Eurovent; koelen lucht 27 °C droog / 19 °C nat, water 7/12 °C; verwarmen lucht 20 °C, water 45/40 °C). Geluidsdruk informatief, bij 9 dB(A) demping van de ruimte. Waterinhoud niet opgegeven.",
+      "verwarmen": {
+        "aanvoer": 45,
+        "retour": 40,
+        "lucht": 20,
+        "kW": {
+          "min": 0.82,
+          "midden": 1.5,
+          "max": 2.19
+        }
+      },
+      "koelen": {
+        "aanvoer": 7,
+        "retour": 12,
+        "lucht": 27,
+        "totaal": {
+          "min": 0.75,
+          "midden": 1.36,
+          "max": 2.12
+        },
+        "voelbaar": {
+          "min": 0.59,
+          "midden": 1.04,
+          "max": 1.54
+        }
+      },
+      "debiet": {
+        "min": 144.6,
+        "midden": 269.8,
+        "max": 389.71
+      },
+      "drukverlies": {
+        "min": 1.5,
+        "midden": 4.3,
+        "max": 8.2
+      },
+      "geluid": {
+        "min": 25,
+        "midden": 34,
+        "max": 42
+      },
+      "maten": {
+        "b": 880,
+        "h": 580,
+        "d": 119
+      }
+    },
+    "panasonic-p-fal30": {
+      "merk": "Panasonic",
+      "model": "Aquarea Air Smart P-FAL30 (vloer)",
+      "soort": "vloer",
+      "bron": "Panasonic, Aquarea-catalogus 2025, Aquarea Air Smart fan coil floor standing p. 94 (Eurovent; koelen lucht 27 °C droog / 19 °C nat, water 7/12 °C; verwarmen lucht 20 °C, water 45/40 °C). Geluidsdruk informatief, bij 9 dB(A) demping van de ruimte. Waterinhoud niet opgegeven.",
+      "verwarmen": {
+        "aanvoer": 45,
+        "retour": 40,
+        "lucht": 20,
+        "kW": {
+          "min": 1.19,
+          "midden": 2.15,
+          "max": 2.99
+        }
+      },
+      "koelen": {
+        "aanvoer": 7,
+        "retour": 12,
+        "lucht": 27,
+        "totaal": {
+          "min": 1.15,
+          "midden": 2.08,
+          "max": 2.81
+        },
+        "voelbaar": {
+          "min": 0.83,
+          "midden": 1.51,
+          "max": 2.11
+        }
+      },
+      "debiet": {
+        "min": 211.61,
+        "midden": 380.89,
+        "max": 532.55
+      },
+      "drukverlies": {
+        "min": 2.7,
+        "midden": 9.3,
+        "max": 19.1
+      },
+      "geluid": {
+        "min": 26,
+        "midden": 34,
+        "max": 44
+      },
+      "maten": {
+        "b": 1080,
+        "h": 580,
+        "d": 119
+      }
+    },
+    "panasonic-p-fal35": {
+      "merk": "Panasonic",
+      "model": "Aquarea Air Smart P-FAL35 (vloer)",
+      "soort": "vloer",
+      "bron": "Panasonic, Aquarea-catalogus 2025, Aquarea Air Smart fan coil floor standing p. 94 (Eurovent; koelen lucht 27 °C droog / 19 °C nat, water 7/12 °C; verwarmen lucht 20 °C, water 45/40 °C). Geluidsdruk informatief, bij 9 dB(A) demping van de ruimte. Waterinhoud niet opgegeven.",
+      "verwarmen": {
+        "aanvoer": 45,
+        "retour": 40,
+        "lucht": 20,
+        "kW": {
+          "min": 1.45,
+          "midden": 2.56,
+          "max": 3.73
+        }
+      },
+      "koelen": {
+        "aanvoer": 7,
+        "retour": 12,
+        "lucht": 27,
+        "totaal": {
+          "min": 1.32,
+          "midden": 2.39,
+          "max": 3.3
+        },
+        "voelbaar": {
+          "min": 1.02,
+          "midden": 1.84,
+          "max": 2.65
+        }
+      },
+      "debiet": {
+        "min": 259.22,
+        "midden": 456.72,
+        "max": 671.86
+      },
+      "drukverlies": {
+        "min": 3,
+        "midden": 8.9,
+        "max": 21.2
+      },
+      "geluid": {
+        "min": 26,
+        "midden": 35,
+        "max": 46
+      },
+      "maten": {
+        "b": 1280,
+        "h": 580,
+        "d": 119
+      }
+    },
+    "panasonic-p-fal40": {
+      "merk": "Panasonic",
+      "model": "Aquarea Air Smart P-FAL40 (vloer)",
+      "soort": "vloer",
+      "bron": "Panasonic, Aquarea-catalogus 2025, Aquarea Air Smart fan coil floor standing p. 94 (Eurovent; koelen lucht 27 °C droog / 19 °C nat, water 7/12 °C; verwarmen lucht 20 °C, water 45/40 °C). Geluidsdruk informatief, bij 9 dB(A) demping van de ruimte. Debiet, drukverlies en waterinhoud niet opgegeven.",
+      "verwarmen": {
+        "aanvoer": 45,
+        "retour": 40,
+        "lucht": 20,
+        "kW": {
+          "min": 1.47,
+          "midden": 2.78,
+          "max": 4.23
+        }
+      },
+      "koelen": {
+        "aanvoer": 7,
+        "retour": 12,
+        "lucht": 27,
+        "totaal": {
+          "min": 1.36,
+          "midden": 2.57,
+          "max": 3.71
+        },
+        "voelbaar": {
+          "min": 1.05,
+          "midden": 1.98,
+          "max": 2.9
+        }
+      },
+      "geluid": {
+        "min": 28,
+        "midden": 38,
+        "max": 47
+      },
+      "maten": {
+        "b": 1480,
+        "h": 580,
+        "d": 119
+      }
+    },
+    "panasonic-paw-aair-200": {
+      "merk": "Panasonic",
+      "model": "Aquarea Air PAW-AAIR-200 (vloer, oudere serie)",
+      "soort": "vloer",
+      "bron": "Panasonic, productblad Aquarea Air (2014): verwarmen water 35/30 °C, lucht 19 °C. Stand 'uit' = ventilator uit, alleen stralingswarmte van het voorpaneel. Koelvermogen en waterinhoud niet opgegeven.",
+      "verwarmen": {
+        "aanvoer": 35,
+        "retour": 30,
+        "lucht": 19,
+        "kW": {
+          "uit": 0.138,
+          "laagst": 0.16,
+          "min": 0.217,
+          "midden": 0.47,
+          "max": 0.57
+        }
+      },
+      "debiet": {
+        "uit": 23.7,
+        "laagst": 27.5,
+        "min": 37.3,
+        "midden": 80.8,
+        "max": 98
+      },
+      "drukverlies": {
+        "uit": 0.1,
+        "laagst": 0.2,
+        "min": 0.4,
+        "midden": 2,
+        "max": 2.9
+      },
+      "geluid": {
+        "uit": 17.6,
+        "laagst": 18.8,
+        "min": 24.7,
+        "midden": 33.2,
+        "max": 39.4
+      },
+      "maten": {
+        "b": 735,
+        "h": 576,
+        "d": 129
+      }
+    },
+    "panasonic-paw-aair-700": {
+      "merk": "Panasonic",
+      "model": "Aquarea Air PAW-AAIR-700 (vloer, oudere serie)",
+      "soort": "vloer",
+      "bron": "Panasonic, productblad Aquarea Air (2014): verwarmen water 35/30 °C, lucht 19 °C. Stand 'uit' = ventilator uit, alleen stralingswarmte van het voorpaneel. Koelvermogen en waterinhoud niet opgegeven.",
+      "verwarmen": {
+        "aanvoer": 35,
+        "retour": 30,
+        "lucht": 19,
+        "kW": {
+          "uit": 0.223,
+          "laagst": 0.36,
+          "min": 0.708,
+          "midden": 1.032,
+          "max": 1.188
+        }
+      },
+      "debiet": {
+        "uit": 38.4,
+        "laagst": 61.9,
+        "min": 121.8,
+        "midden": 177.5,
+        "max": 204.3
+      },
+      "drukverlies": {
+        "uit": 0.1,
+        "laagst": 0.1,
+        "min": 0.3,
+        "midden": 0.8,
+        "max": 1
+      },
+      "geluid": {
+        "uit": 18.4,
+        "laagst": 19.6,
+        "min": 25.8,
+        "midden": 34.1,
+        "max": 40.2
+      },
+      "maten": {
+        "b": 935,
+        "h": 579,
+        "d": 129
+      }
+    },
+    "panasonic-paw-aair-900": {
+      "merk": "Panasonic",
+      "model": "Aquarea Air PAW-AAIR-900 (vloer, oudere serie)",
+      "soort": "vloer",
+      "bron": "Panasonic, productblad Aquarea Air (2014): verwarmen water 35/30 °C, lucht 19 °C. Stand 'uit' = ventilator uit, alleen stralingswarmte van het voorpaneel. Koelvermogen en waterinhoud niet opgegeven.",
+      "verwarmen": {
+        "aanvoer": 35,
+        "retour": 30,
+        "lucht": 19,
+        "kW": {
+          "uit": 0.273,
+          "laagst": 0.475,
+          "min": 0.886,
+          "midden": 1.42,
+          "max": 1.703
+        }
+      },
+      "debiet": {
+        "uit": 47,
+        "laagst": 81.7,
+        "min": 152.4,
+        "midden": 244.2,
+        "max": 292.9
+      },
+      "drukverlies": {
+        "uit": 0.1,
+        "laagst": 0.2,
+        "min": 0.5,
+        "midden": 1.6,
+        "max": 2.2
+      },
+      "geluid": {
+        "uit": 18.4,
+        "laagst": 22.3,
+        "min": 26.2,
+        "midden": 34.4,
+        "max": 42.2
+      },
+      "maten": {
+        "b": 1135,
+        "h": 579,
+        "d": 129
+      }
+    },
+    "innova-airleaf-sl-200": {
+      "merk": "Innova",
+      "model": "AirLeaf SL 200",
+      "soort": "vloer",
+      "bron": "Innova, catalogus AirLeaf 2026 (EN), Technical data 2-pipe versions p. 38 (EN 1397; koelen water 7/12 °C, lucht 27 °C droog / 19 °C nat; verwarmen water 45/40 °C, lucht 20 °C; hoogste stand). Geluidsdruk op 1 m (ISO 7779). Dezelfde vermogens gelden voor de inbouwversie SLI 200 (p. 40, 525 mm breed).",
+      "verwarmen": {
+        "aanvoer": 45,
+        "retour": 40,
+        "lucht": 20,
+        "kW": {
+          "max": 1.02
+        }
+      },
+      "koelen": {
+        "aanvoer": 7,
+        "retour": 12,
+        "lucht": 27,
+        "totaal": {
+          "max": 0.91
+        },
+        "voelbaar": {
+          "max": 0.71
+        }
+      },
+      "debiet": {
+        "max": 180
+      },
+      "drukverlies": {
+        "max": 9.1
+      },
+      "inhoud": 0.47,
+      "geluid": {
+        "min": 24,
+        "midden": 33,
+        "max": 41
+      },
+      "maten": {
+        "b": 735,
+        "h": 579,
+        "d": 129
+      }
+    },
+    "innova-airleaf-sl-400": {
+      "merk": "Innova",
+      "model": "AirLeaf SL 400",
+      "soort": "vloer",
+      "bron": "Innova, catalogus AirLeaf 2026 (EN), Technical data 2-pipe versions p. 38 (EN 1397; koelen water 7/12 °C, lucht 27 °C droog / 19 °C nat; verwarmen water 45/40 °C, lucht 20 °C; hoogste stand). Geluidsdruk op 1 m (ISO 7779). Dezelfde vermogens gelden voor de inbouwversie SLI 400 (p. 40, 725 mm breed).",
+      "verwarmen": {
+        "aanvoer": 45,
+        "retour": 40,
+        "lucht": 20,
+        "kW": {
+          "max": 2.21
+        }
+      },
+      "koelen": {
+        "aanvoer": 7,
+        "retour": 12,
+        "lucht": 27,
+        "totaal": {
+          "max": 2.12
+        },
+        "voelbaar": {
+          "max": 1.54
+        }
+      },
+      "debiet": {
+        "max": 390
+      },
+      "drukverlies": {
+        "max": 9.2
+      },
+      "inhoud": 0.8,
+      "geluid": {
+        "min": 25,
+        "midden": 34,
+        "max": 42
+      },
+      "maten": {
+        "b": 935,
+        "h": 579,
+        "d": 129
+      }
+    },
+    "innova-airleaf-sl-600": {
+      "merk": "Innova",
+      "model": "AirLeaf SL 600",
+      "soort": "vloer",
+      "bron": "Innova, catalogus AirLeaf 2026 (EN), Technical data 2-pipe versions p. 38 (EN 1397; koelen water 7/12 °C, lucht 27 °C droog / 19 °C nat; verwarmen water 45/40 °C, lucht 20 °C; hoogste stand). Geluidsdruk op 1 m (ISO 7779). Dezelfde vermogens gelden voor de inbouwversie SLI 600 (p. 40, 925 mm breed).",
+      "verwarmen": {
+        "aanvoer": 45,
+        "retour": 40,
+        "lucht": 20,
+        "kW": {
+          "max": 3.02
+        }
+      },
+      "koelen": {
+        "aanvoer": 7,
+        "retour": 12,
+        "lucht": 27,
+        "totaal": {
+          "max": 2.81
+        },
+        "voelbaar": {
+          "max": 2.11
+        }
+      },
+      "debiet": {
+        "max": 532
+      },
+      "drukverlies": {
+        "max": 19.1
+      },
+      "inhoud": 1.13,
+      "geluid": {
+        "min": 26,
+        "midden": 34,
+        "max": 44
+      },
+      "maten": {
+        "b": 1135,
+        "h": 579,
+        "d": 129
+      }
+    },
+    "innova-airleaf-sl-800": {
+      "merk": "Innova",
+      "model": "AirLeaf SL 800",
+      "soort": "vloer",
+      "bron": "Innova, catalogus AirLeaf 2026 (EN), Technical data 2-pipe versions p. 38 (EN 1397; koelen water 7/12 °C, lucht 27 °C droog / 19 °C nat; verwarmen water 45/40 °C, lucht 20 °C; hoogste stand). Geluidsdruk op 1 m (ISO 7779). Dezelfde vermogens gelden voor de inbouwversie SLI 800 (p. 40, 1125 mm breed).",
+      "verwarmen": {
+        "aanvoer": 45,
+        "retour": 40,
+        "lucht": 20,
+        "kW": {
+          "max": 3.81
+        }
+      },
+      "koelen": {
+        "aanvoer": 7,
+        "retour": 12,
+        "lucht": 27,
+        "totaal": {
+          "max": 3.3
+        },
+        "voelbaar": {
+          "max": 2.65
+        }
+      },
+      "debiet": {
+        "max": 672
+      },
+      "drukverlies": {
+        "max": 21.2
+      },
+      "inhoud": 1.46,
+      "geluid": {
+        "min": 26,
+        "midden": 35,
+        "max": 46
+      },
+      "maten": {
+        "b": 1335,
+        "h": 579,
+        "d": 129
+      }
+    },
+    "innova-airleaf-sl-1000": {
+      "merk": "Innova",
+      "model": "AirLeaf SL 1000",
+      "soort": "vloer",
+      "bron": "Innova, catalogus AirLeaf 2026 (EN), Technical data 2-pipe versions p. 38 (EN 1397; koelen water 7/12 °C, lucht 27 °C droog / 19 °C nat; verwarmen water 45/40 °C, lucht 20 °C; hoogste stand). Geluidsdruk op 1 m (ISO 7779). Dezelfde vermogens gelden voor de inbouwversie SLI 1000 (p. 40, 1325 mm breed).",
+      "verwarmen": {
+        "aanvoer": 45,
+        "retour": 40,
+        "lucht": 20,
+        "kW": {
+          "max": 4.32
+        }
+      },
+      "koelen": {
+        "aanvoer": 7,
+        "retour": 12,
+        "lucht": 27,
+        "totaal": {
+          "max": 3.71
+        },
+        "voelbaar": {
+          "max": 2.9
+        }
+      },
+      "debiet": {
+        "max": 762
+      },
+      "drukverlies": {
+        "max": 23.3
+      },
+      "inhoud": 1.8,
+      "geluid": {
+        "min": 28,
+        "midden": 38,
+        "max": 47
+      },
+      "maten": {
+        "b": 1535,
+        "h": 579,
+        "d": 129
+      }
+    },
+    "innova-airleaf-sls-200": {
+      "merk": "Innova",
+      "model": "AirLeaf SLS 200",
+      "soort": "vloer",
+      "bron": "Innova, catalogus AirLeaf 2026 (EN), Technical data 2-pipe versions p. 38 (EN 1397; koelen water 7/12 °C, lucht 27 °C droog / 19 °C nat; verwarmen water 45/40 °C, lucht 20 °C; hoogste stand). Geluidsdruk op 1 m (ISO 7779). Dezelfde vermogens gelden voor de inbouwversie SLSI 200 (p. 40, 525 mm breed).",
+      "verwarmen": {
+        "aanvoer": 45,
+        "retour": 40,
+        "lucht": 20,
+        "kW": {
+          "max": 0.61
+        }
+      },
+      "koelen": {
+        "aanvoer": 7,
+        "retour": 12,
+        "lucht": 27,
+        "totaal": {
+          "max": 0.51
+        },
+        "voelbaar": {
+          "max": 0.43
+        }
+      },
+      "debiet": {
+        "max": 105
+      },
+      "drukverlies": {
+        "max": 5.2
+      },
+      "inhoud": 0.28,
+      "geluid": {
+        "min": 24,
+        "midden": 33,
+        "max": 39
+      },
+      "maten": {
+        "b": 735,
+        "h": 379,
+        "d": 129
+      }
+    },
+    "innova-airleaf-sls-400": {
+      "merk": "Innova",
+      "model": "AirLeaf SLS 400",
+      "soort": "vloer",
+      "bron": "Innova, catalogus AirLeaf 2026 (EN), Technical data 2-pipe versions p. 38 (EN 1397; koelen water 7/12 °C, lucht 27 °C droog / 19 °C nat; verwarmen water 45/40 °C, lucht 20 °C; hoogste stand). Geluidsdruk op 1 m (ISO 7779). Dezelfde vermogens gelden voor de inbouwversie SLSI 400 (p. 40, 725 mm breed).",
+      "verwarmen": {
+        "aanvoer": 45,
+        "retour": 40,
+        "lucht": 20,
+        "kW": {
+          "max": 1.51
+        }
+      },
+      "koelen": {
+        "aanvoer": 7,
+        "retour": 12,
+        "lucht": 27,
+        "totaal": {
+          "max": 1.21
+        },
+        "voelbaar": {
+          "max": 1.01
+        }
+      },
+      "debiet": {
+        "max": 260
+      },
+      "drukverlies": {
+        "max": 16.1
+      },
+      "inhoud": 0.5,
+      "geluid": {
+        "min": 25,
+        "midden": 33,
+        "max": 40
+      },
+      "maten": {
+        "b": 935,
+        "h": 379,
+        "d": 129
+      }
+    },
+    "innova-airleaf-sls-600": {
+      "merk": "Innova",
+      "model": "AirLeaf SLS 600",
+      "soort": "vloer",
+      "bron": "Innova, catalogus AirLeaf 2026 (EN), Technical data 2-pipe versions p. 38 (EN 1397; koelen water 7/12 °C, lucht 27 °C droog / 19 °C nat; verwarmen water 45/40 °C, lucht 20 °C; hoogste stand). Geluidsdruk op 1 m (ISO 7779). Dezelfde vermogens gelden voor de inbouwversie SLSI 600 (p. 40, 925 mm breed).",
+      "verwarmen": {
+        "aanvoer": 45,
+        "retour": 40,
+        "lucht": 20,
+        "kW": {
+          "max": 2.03
+        }
+      },
+      "koelen": {
+        "aanvoer": 7,
+        "retour": 12,
+        "lucht": 27,
+        "totaal": {
+          "max": 1.62
+        },
+        "voelbaar": {
+          "max": 1.43
+        }
+      },
+      "debiet": {
+        "max": 349
+      },
+      "drukverlies": {
+        "max": 7.3
+      },
+      "inhoud": 0.61,
+      "geluid": {
+        "min": 25,
+        "midden": 34,
+        "max": 41
+      },
+      "maten": {
+        "b": 1135,
+        "h": 379,
+        "d": 129
+      }
+    },
+    "innova-airleaf-sls-800": {
+      "merk": "Innova",
+      "model": "AirLeaf SLS 800",
+      "soort": "vloer",
+      "bron": "Innova, catalogus AirLeaf 2026 (EN), Technical data 2-pipe versions p. 38 (EN 1397; koelen water 7/12 °C, lucht 27 °C droog / 19 °C nat; verwarmen water 45/40 °C, lucht 20 °C; hoogste stand). Geluidsdruk op 1 m (ISO 7779). Dezelfde vermogens gelden voor de inbouwversie SLSI 800 (p. 40, 1125 mm breed).",
+      "verwarmen": {
+        "aanvoer": 45,
+        "retour": 40,
+        "lucht": 20,
+        "kW": {
+          "max": 2.62
+        }
+      },
+      "koelen": {
+        "aanvoer": 7,
+        "retour": 12,
+        "lucht": 27,
+        "totaal": {
+          "max": 2.12
+        },
+        "voelbaar": {
+          "max": 1.89
+        }
+      },
+      "debiet": {
+        "max": 451
+      },
+      "drukverlies": {
+        "max": 8.1
+      },
+      "inhoud": 0.77,
+      "geluid": {
+        "min": 26,
+        "midden": 34,
+        "max": 42
+      },
+      "maten": {
+        "b": 1335,
+        "h": 379,
+        "d": 129
+      }
+    },
+    "innova-airleaf-sls-1000": {
+      "merk": "Innova",
+      "model": "AirLeaf SLS 1000",
+      "soort": "vloer",
+      "bron": "Innova, catalogus AirLeaf 2026 (EN), Technical data 2-pipe versions p. 38 (EN 1397; koelen water 7/12 °C, lucht 27 °C droog / 19 °C nat; verwarmen water 45/40 °C, lucht 20 °C; hoogste stand). Geluidsdruk op 1 m (ISO 7779). Dezelfde vermogens gelden voor de inbouwversie SLSI 1000 (p. 40, 1325 mm breed).",
+      "verwarmen": {
+        "aanvoer": 45,
+        "retour": 40,
+        "lucht": 20,
+        "kW": {
+          "max": 3.11
+        }
+      },
+      "koelen": {
+        "aanvoer": 7,
+        "retour": 12,
+        "lucht": 27,
+        "totaal": {
+          "max": 2.6
+        },
+        "voelbaar": {
+          "max": 2.19
+        }
+      },
+      "debiet": {
+        "max": 535
+      },
+      "drukverlies": {
+        "max": 10.2
+      },
+      "inhoud": 0.9,
+      "geluid": {
+        "min": 27,
+        "midden": 36,
+        "max": 43
+      },
+      "maten": {
+        "b": 1535,
+        "h": 379,
+        "d": 129
+      }
+    },
+    "vaillant-va2-015-cn": {
+      "merk": "Vaillant",
+      "model": "aroVAIR pro VA 2-015 CN (console)",
+      "soort": "vloer",
+      "bron": "Vaillant, installatie- en onderhoudshandleiding aroVAIR pro VA 2-015 CN … VA 2-070 CN (0020298212_04, 2025), bijlage C Technische gegevens p. 181–182 (EN 1397; koelen water 7/12 °C, lucht 27 °C droog / 19 °C nat; verwarmen water 45 °C in, ΔT 5 K, lucht 20 °C). Voelbaar koelvermogen alleen bij hoog toerental opgegeven. Geluidsdruk volgens EN 16583. Waterinhoud niet opgegeven.",
+      "verwarmen": {
+        "aanvoer": 45,
+        "retour": 40,
+        "lucht": 20,
+        "kW": {
+          "min": 0.92,
+          "midden": 1.07,
+          "max": 1.57
+        }
+      },
+      "koelen": {
+        "aanvoer": 7,
+        "retour": 12,
+        "lucht": 27,
+        "totaal": {
+          "min": 0.92,
+          "midden": 1.06,
+          "max": 1.5
+        },
+        "voelbaar": {
+          "max": 1.14
+        }
+      },
+      "debiet": {
+        "min": 180,
+        "midden": 210,
+        "max": 310
+      },
+      "drukverlies": {
+        "min": 5.84,
+        "midden": 7.63,
+        "max": 15.1
+      },
+      "geluid": {
+        "min": 21,
+        "midden": 24,
+        "max": 34
+      },
+      "maten": {
+        "b": 790,
+        "h": 495,
+        "d": 200
+      }
+    },
+    "vaillant-va2-035-cn": {
+      "merk": "Vaillant",
+      "model": "aroVAIR pro VA 2-035 CN (console)",
+      "soort": "vloer",
+      "bron": "Vaillant, installatie- en onderhoudshandleiding aroVAIR pro VA 2-015 CN … VA 2-070 CN (0020298212_04, 2025), bijlage C Technische gegevens p. 181–182 (EN 1397; koelen water 7/12 °C, lucht 27 °C droog / 19 °C nat; verwarmen water 45 °C in, ΔT 5 K, lucht 20 °C). Voelbaar koelvermogen alleen bij hoog toerental opgegeven. Geluidsdruk volgens EN 16583. Waterinhoud niet opgegeven.",
+      "verwarmen": {
+        "aanvoer": 45,
+        "retour": 40,
+        "lucht": 20,
+        "kW": {
+          "min": 2.19,
+          "midden": 2.87,
+          "max": 3.5
+        }
+      },
+      "koelen": {
+        "aanvoer": 7,
+        "retour": 12,
+        "lucht": 27,
+        "totaal": {
+          "min": 2.22,
+          "midden": 2.89,
+          "max": 3.5
+        },
+        "voelbaar": {
+          "max": 2.65
+        }
+      },
+      "debiet": {
+        "min": 430,
+        "midden": 560,
+        "max": 680
+      },
+      "drukverlies": {
+        "min": 14.82,
+        "midden": 24.41,
+        "max": 35.1
+      },
+      "geluid": {
+        "min": 25,
+        "midden": 32,
+        "max": 38
+      },
+      "maten": {
+        "b": 1240,
+        "h": 495,
+        "d": 200
+      }
+    },
+    "vaillant-va2-045-cn": {
+      "merk": "Vaillant",
+      "model": "aroVAIR pro VA 2-045 CN (console)",
+      "soort": "vloer",
+      "bron": "Vaillant, installatie- en onderhoudshandleiding aroVAIR pro VA 2-015 CN … VA 2-070 CN (0020298212_04, 2025), bijlage C Technische gegevens p. 181–182 (EN 1397; koelen water 7/12 °C, lucht 27 °C droog / 19 °C nat; verwarmen water 45 °C in, ΔT 5 K, lucht 20 °C). Voelbaar koelvermogen alleen bij hoog toerental opgegeven. Geluidsdruk volgens EN 16583. Waterinhoud niet opgegeven.",
+      "verwarmen": {
+        "aanvoer": 45,
+        "retour": 40,
+        "lucht": 20,
+        "kW": {
+          "min": 2.6,
+          "midden": 3.43,
+          "max": 4.3
+        }
+      },
+      "koelen": {
+        "aanvoer": 7,
+        "retour": 12,
+        "lucht": 27,
+        "totaal": {
+          "min": 2.71,
+          "midden": 3.48,
+          "max": 4.3
+        },
+        "voelbaar": {
+          "max": 3.25
+        }
+      },
+      "debiet": {
+        "min": 680,
+        "midden": 810,
+        "max": 850
+      },
+      "drukverlies": {
+        "min": 22.32,
+        "midden": 36.87,
+        "max": 54.3
+      },
+      "geluid": {
+        "min": 30,
+        "midden": 38,
+        "max": 46
+      },
+      "maten": {
+        "b": 1240,
+        "h": 495,
+        "d": 200
+      }
+    },
+    "vaillant-va2-070-cn": {
+      "merk": "Vaillant",
+      "model": "aroVAIR pro VA 2-070 CN (console)",
+      "soort": "vloer",
+      "bron": "Vaillant, installatie- en onderhoudshandleiding aroVAIR pro VA 2-015 CN … VA 2-070 CN (0020298212_04, 2025), bijlage C Technische gegevens p. 181–182 (EN 1397; koelen water 7/12 °C, lucht 27 °C droog / 19 °C nat; verwarmen water 45 °C in, ΔT 5 K, lucht 20 °C). Voelbaar koelvermogen alleen bij hoog toerental opgegeven. Geluidsdruk volgens EN 16583. Waterinhoud niet opgegeven.",
+      "verwarmen": {
+        "aanvoer": 45,
+        "retour": 40,
+        "lucht": 20,
+        "kW": {
+          "min": 4.71,
+          "midden": 6.46,
+          "max": 8.05
+        }
+      },
+      "koelen": {
+        "aanvoer": 7,
+        "retour": 12,
+        "lucht": 27,
+        "totaal": {
+          "min": 4.57,
+          "midden": 6.12,
+          "max": 7.35
+        },
+        "voelbaar": {
+          "max": 5.87
+        }
+      },
+      "debiet": {
+        "min": 840,
+        "midden": 1140,
+        "max": 1400
+      },
+      "drukverlies": {
+        "min": 18.16,
+        "midden": 31.9,
+        "max": 46.9
+      },
+      "geluid": {
+        "min": 33,
+        "midden": 44,
+        "max": 52
+      },
+      "maten": {
+        "b": 1360,
+        "h": 591,
+        "d": 200
+      }
+    },
+    "vaillant-va1-015-csn": {
+      "merk": "Vaillant",
+      "model": "aroVAIR plus VA 1-015 CSN (console)",
+      "soort": "vloer",
+      "bron": "Vaillant, productpagina aroVAIR plus VA 1/015-025 CSN (vaillant.com, 2026; EN 1397; koelen water 7/12 °C, lucht 27 °C droog / 19 °C nat; verwarmen water 45 °C in, ΔT 5 K, lucht 20 °C). Bij welke stand het voelbare koelvermogen hoort, staat er niet bij; de app neemt de hoogste. Geluidsdruk volgens EN 16583. Waterinhoud niet opgegeven.",
+      "verwarmen": {
+        "aanvoer": 45,
+        "retour": 40,
+        "lucht": 20,
+        "kW": {
+          "min": 1.05,
+          "midden": 1.34,
+          "max": 1.69
+        }
+      },
+      "koelen": {
+        "aanvoer": 7,
+        "retour": 12,
+        "lucht": 27,
+        "totaal": {
+          "min": 0.9,
+          "midden": 1.24,
+          "max": 1.76
+        },
+        "voelbaar": {
+          "max": 1.26
+        }
+      },
+      "debiet": {
+        "min": 180,
+        "midden": 231,
+        "max": 291
+      },
+      "drukverlies": {
+        "min": 3.1,
+        "midden": 4.8,
+        "max": 7.3
+      },
+      "geluid": {
+        "min": 24,
+        "midden": 33,
+        "max": 43
+      },
+      "maten": {
+        "b": 840,
+        "h": 580,
+        "d": 126
+      }
+    },
+    "vaillant-va1-025-csn": {
+      "merk": "Vaillant",
+      "model": "aroVAIR plus VA 1-025 CSN (console)",
+      "soort": "vloer",
+      "bron": "Vaillant, productpagina aroVAIR plus VA 1/015-025 CSN (vaillant.com, 2026; EN 1397; koelen water 7/12 °C, lucht 27 °C droog / 19 °C nat; verwarmen water 45 °C in, ΔT 5 K, lucht 20 °C). Bij welke stand het voelbare koelvermogen hoort, staat er niet bij; de app neemt de hoogste. Geluidsdruk volgens EN 16583. Waterinhoud niet opgegeven.",
+      "verwarmen": {
+        "aanvoer": 45,
+        "retour": 40,
+        "lucht": 20,
+        "kW": {
+          "min": 1.34,
+          "midden": 1.96,
+          "max": 2.44
+        }
+      },
+      "koelen": {
+        "aanvoer": 7,
+        "retour": 12,
+        "lucht": 27,
+        "totaal": {
+          "min": 1.16,
+          "midden": 2.05,
+          "max": 2.81
+        },
+        "voelbaar": {
+          "max": 1.97
+        }
+      },
+      "debiet": {
+        "min": 230,
+        "midden": 337,
+        "max": 419
+      },
+      "drukverlies": {
+        "min": 5.0,
+        "midden": 10.0,
+        "max": 14.7
+      },
+      "geluid": {
+        "min": 25,
+        "midden": 34,
+        "max": 44
+      },
+      "maten": {
+        "b": 1040,
+        "h": 580,
+        "d": 126
+      }
+    }
+  }
+}

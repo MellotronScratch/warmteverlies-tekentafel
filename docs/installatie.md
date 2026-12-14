@@ -56,7 +56,7 @@ Bij verwarmen gaat het om twee dingen. De warmtepomp moet kunnen ontdooien: dan 
 
 #### Systeeminhoud bij koelen
 
-Kan de gekozen warmtepomp koelen (er staan koelgegevens in de lijst), dan kun je **Ik wil ook koelen** aanvinken. Standaard staat dat uit: de eis bij koelen is vaak groter, en wie niet koelt heeft dat grotere schakelvat niet nodig. Aangevinkt staan er twee regels extra: **koelen, droog** en **koelen, condenserend**. Bij koelen hoeft de warmtepomp niet te ontdooien, maar het water mag maar een paar graden schommelen. De app rekent daarom met één kortste looptijd van de compressor op het kleinste koelvermogen. Die koude moet het water kunnen opnemen binnen de toegestane schommeling:
+Kan de gekozen warmtepomp koelen (er staan koelgegevens in de lijst), dan kun je **Ik wil ook koelen** aanvinken (hier of onder **Project → Ligging en koelen**). Standaard staat dat uit: de eis bij koelen is vaak groter, en wie niet koelt heeft dat grotere schakelvat niet nodig. Aangevinkt staan er twee regels extra: **koelen, droog** en **koelen, condenserend**. Bij koelen hoeft de warmtepomp niet te ontdooien, maar het water mag maar een paar graden schommelen. De app rekent daarom met één kortste looptijd van de compressor op het kleinste koelvermogen. Die koude moet het water kunnen opnemen binnen de toegestane schommeling:
 
 > minimale inhoud (liter) = kleinste koelvermogen (W) × kortste looptijd (uur) ÷ (1,16 Wh per liter per K × schommeling (K))
 

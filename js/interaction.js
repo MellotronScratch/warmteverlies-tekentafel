@@ -1806,6 +1806,16 @@ const zoom3 = f => {
   v3.s = ns;
   renderCanvas();
 };
+$('north').onclick = () => {
+  tab = 'set';
+  sel = null;
+  renderAll();
+  const f = $('f-s-north');
+  if (f) {
+    f.scrollIntoView({ block: 'center' });
+    f.focus();
+  }
+};
 $('z-in').onclick = () => (view3d ? zoom3(1.25) : zoomAt(1.25, stage.clientWidth / 2, stage.clientHeight / 2));
 $('z-out').onclick = () => (view3d ? zoom3(0.8) : zoomAt(0.8, stage.clientWidth / 2, stage.clientHeight / 2));
 $('tool-fit').onclick = () => (view3d ? (fit3d(), renderCanvas()) : fit());

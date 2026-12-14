@@ -16,6 +16,7 @@ let FITTINGS = {}; // data/appendages.json: {vuilfilter: {naam, kv}, ...}
 let FANS = { doorlaat: 0.7, ijking: {}, modellen: {} }; // data/ventilatoren.json: pc-ventilatoren als booster
 let CLIMATE = { bron: '', standaard: '', stations: {}, postcodes: [] }; // data/klimaat.json: per KNMI-station uren per jaar per buitentemperatuur (°C), en per postcode het dichtstbijzijnde station
 let GRID = { jaar: null, gas: {} }; // data/netbeheer.json: vaste kosten gasaansluiting per netbeheerder
+let FANCOILS = {}; // data/fancoils.json: {id: {merk, model, soort, verwarmen: {aanvoer, retour, lucht, kW: {stand: kW}}, koelen, inhoud, ...}}
 let OPENING_U = { ramen: [], deuren: [] }; // data/ramen-en-deuren.json: richtwaarden {naam, U, uitleg} per soort
 let PRICES = { stroom: 0.25, gas: 1.35, maandNaam: '' }; // data/energieprijzen.json: CBS-gemiddelde, elke maand bijgewerkt
 
@@ -25,7 +26,7 @@ async function loadData() {
       if (!r.ok) throw new Error(f + ' (' + r.status + ')');
       return r.json();
     });
-  const [hp, mat, pipes, rad, vv, trv, fit, fans, klimaat, netbeheer, prijzen, ramen] = await Promise.all([
+  const [hp, mat, pipes, rad, vv, trv, fit, fans, klimaat, netbeheer, prijzen, ramen, fc] = await Promise.all([
     get('warmtepompen.json'),
     get('materialen.json'),
     get('leidingen.json'),
@@ -37,7 +38,8 @@ async function loadData() {
     get('klimaat.json'),
     get('netbeheer.json'),
     get('energieprijzen.json').catch(() => null), // optional: without it the app uses the built-in prices
-    get('ramen-en-deuren.json').catch(() => null) // optional: without it there is no list of typical values
+    get('ramen-en-deuren.json').catch(() => null), // optional: without it there is no list of typical values
+    get('fancoils.json').catch(() => null) // optional: without it fancoils are only filled in by hand
   ]);
   HP_DEFAULT = hp;
   MAT_PRESETS = mat.materialen.map(m => [m.id, m.naam, m.soort, +m.waarde || 0, m.kleur]);
@@ -87,6 +89,7 @@ async function loadData() {
           postcodes: []
         };
   const okU = a => (Array.isArray(a) ? a.filter(x => x && x.naam && +x.U > 0) : []);
+  if (fc && fc.fancoils) FANCOILS = fc.fancoils;
   if (ramen) OPENING_U = { ramen: okU(ramen.ramen), deuren: okU(ramen.deuren) };
   GRID = { jaar: netbeheer.jaar, gas: netbeheer.gas || {} };
   if (prijzen && +prijzen.stroom > 0 && +prijzen.gas > 0)

@@ -54,6 +54,14 @@ document.addEventListener(
   },
   true
 );
+// sun shading of a window (cooling load)
+function shadeSelect(id, f, v) {
+  return `<label class="f" for="${id}">${tt('Zonwering')}<select class="in" id="${id}" data-f="${f}">${Object.entries(
+    SHADES
+  )
+    .map(([k, x]) => `<option value="${k}" ${(v || '') === k ? 'selected' : ''}>${x[1]}</option>`)
+    .join('')}</select></label>`;
+}
 function numField(id, f, label, unit, val, d) {
   return `<label class="f" for="${id}">${label} <span class="u">${unit}</span><input class="in num" id="${id}" data-f="${f}" inputmode="decimal" value="${nv(val, d == null ? 3 : d)}"></label>`;
 }
@@ -211,12 +219,14 @@ function roofItemsHtml(room) {
     if (it.kind === 'raam')
       return `<div class="card">${head}<div class="fields">${numField('f-ri-' + it.id + '-w', 'ri.' + it.id + '.w', tt('Breedte'), 'm', it.w, 2)}${numField('f-ri-' + it.id + '-h', 'ri.' + it.id + '.h', tt('Lengte langs de helling'), 'm', it.h, 2)}${slopeSel(it)}</div>
         <label class="f" for="f-ri-${it.id}-c">Constructie<select class="in" id="f-ri-${it.id}-c" data-f="ri.${it.id}.cid">${conOptions(it.cid, 'raam')}</select></label>
+        ${P.settings.coolOn ? shadeSelect('f-ri-' + it.id + '-sh', 'ri.' + it.id + '.shade', it.shade) : ''}
         ${posFields(it)}
         <div class="det">${fmt(it.w * it.h, 2)} m² dakraam · ${fmtW(sum)} W. Dit oppervlak gaat van het dakvlak af.</div></div>`;
     const D = dormerDepth(room, it);
     return `<div class="card">${head}<div class="fields">${numField('f-ri-' + it.id + '-w', 'ri.' + it.id + '.w', tt('Breedte'), 'm', it.w, 2)}${numField('f-ri-' + it.id + '-hf', 'ri.' + it.id + '.hf', tt('Hoogte voorkant'), 'm', it.hf, 2)}${slopeSel(it)}</div>
       <div class="fields"><label class="f" for="f-ri-${it.id}-cw">Wanden (voorkant en zijwangen)<select class="in" id="f-ri-${it.id}-cw" data-f="ri.${it.id}.cidW">${conOptions(it.cidW, 'wand')}</select></label><label class="f" for="f-ri-${it.id}-cr">Plat dak<select class="in" id="f-ri-${it.id}-cr" data-f="ri.${it.id}.cidR">${conOptions(it.cidR, 'dak')}</select></label></div>
       <div class="fields">${numField('f-ri-' + it.id + '-ww', 'ri.' + it.id + '.winw', tt('Raam breedte'), 'm', it.winw, 2)}${numField('f-ri-' + it.id + '-wh', 'ri.' + it.id + '.winh', tt('Raam hoogte'), 'm', it.winh, 2)}<label class="f" for="f-ri-${it.id}-wc">Raam<select class="in" id="f-ri-${it.id}-wc" data-f="ri.${it.id}.wincid">${conOptions(it.wincid, 'raam')}</select></label></div>
+      ${P.settings.coolOn ? shadeSelect('f-ri-' + it.id + '-sh', 'ri.' + it.id + '.shade', it.shade) : ''}
       ${posFields(it)}
       <div class="det">Diepte ${fmt(D, 2)} m (volgt uit de hoogte en de dakhelling)<br>Voorkant ${fmt(it.w * it.hf, 1)} m² (waarvan raam ${fmt(Math.min(it.winw * it.winh, it.w * it.hf), 1)} m²) · zijwangen ${fmt(D * it.hf, 1)} m² · plat dak ${fmt(it.w * D, 1)} m²<br>Gaat van het dakvlak af: ${fmt((it.w * D) / R.cosA, 1)} m² · samen ${fmtW(sum)} W</div></div>`;
   };
@@ -403,6 +413,7 @@ function viewRoom(room) {
   <p class="note">Ventilatiesysteem ${esc(VENT_SYS[P.settings.ventSys])}${P.settings.ventSys === 'D' ? `, WTW-rendement ${nv(P.settings.eta * 100, 0)}%` : ''}. <button class="crumb" data-act="gotab" data-tab="vent">${tt('Ventilatie en WTW instellen')}</button></p>
   <div class="sec" id="calc-out">${roomCalcHtml(room)}</div>
   <div class="sec">${roomEmitHtml(room)}</div>
+  ${coolRoomHtml(room)}
   <div class="sec"><h3>${tt('Wanden')}</h3><p class="note">Klik een wand om de constructie, ramen en deuren en wat erachter ligt in te stellen.</p>`;
   room.pts.forEach((_, i) => {
     const w = room.walls[i];
@@ -556,6 +567,7 @@ function viewSeg(room, i, j) {
       return `<div class="fields">${numField('f-op-' + o.id + '-at', 'op.' + o.id + '.at', tt('Begint op'), 'm vanaf hoek ' + (i + 1), it ? it.t0 : NaN, 2)}${numField('f-op-' + o.id + '-sill', 'op.' + o.id + '.sill', tt('Onderkant'), 'm boven vloer', sl, 2)}</div>${sl + o.h > top + 0.01 ? `<p class="note" style="color:var(--warn)">⚠ De bovenkant (${fmt(sl + o.h)} m) komt boven de wand uit (${fmt(top)} m hoog op deze plek).</p>` : ''}`;
     })()}
     <select class="in" id="f-op-${o.id}-c" data-f="op.${o.id}.cid" aria-label="${tt('Constructie opening')}">${conOptions(o.cid, 'raam')}</select>
+    ${P.settings.coolOn ? shadeSelect('f-op-' + o.id + '-sh', 'op.' + o.id + '.shade', o.shade) : ''}
     <label class="chk"><input type="checkbox" id="f-op-${o.id}-vr" data-f="op.${o.id}.vr" ${o.vr ? 'checked' : ''}> Ventilatierooster${P.settings.ventSys === 'D' ? ' <span class="note">(telt alleen bij systeem A en C)</span>' : ''}</label></div>`;
   });
   h += `<div class="row"><button class="btn small" data-act="addop">${tt('+ Raam of deur')}</button><span class="note">Het oppervlak gaat van de wand af. Sleep een raam of deur in de tekening om het te verplaatsen.</span></div></div>`;
@@ -744,6 +756,7 @@ function conCard(c, uses) {
       .join('')}</select></label>
     <label class="f" for="f-con-${c.id}-mode">Invoer<select class="in" id="f-con-${c.id}-mode" data-f="con.${c.id}.mode"><option value="lagen" ${c.mode === 'lagen' ? 'selected' : ''}>Opbouw in lagen</option><option value="U" ${c.mode === 'U' ? 'selected' : ''}>U-waarde invullen</option></select></label></div>
     <label class="chk"><input type="checkbox" id="f-con-${c.id}-inner" data-f="con.${c.id}.inner" ${c.inner ? 'checked' : ''}> ${tt('Aan beide kanten binnen (binnenwand of verdiepingsvloer, Rse = Rsi)')}</label>
+    ${c.kind === 'raam' && P.settings.coolOn ? `<div class="fields"><label class="f" for="f-con-${c.id}-g">${tt('g-waarde glas')} <span class="u">0 tot 1, leeg = geschat</span><input class="in num" id="f-con-${c.id}-g" data-f="con.${c.id}.g" inputmode="decimal" value="${Number.isFinite(c.g) ? nv(c.g, 2) : ''}" placeholder="${nv(gGuess(c), 2)}"></label></div><p class="note">De g-waarde zegt welk deel van de zon door het glas binnenkomt: enkel glas ongeveer 0,85, dubbel 0,75, HR++ 0,6, triple 0,5, zonwerend glas 0,3 tot 0,4. Een dichte deur: 0. Leeg laten schat de app uit de U-waarde (nu ${nv(gGuess(c), 2)}). De app rekent met 75 % glas en 25 % kozijn.</p>` : ''}
     ${c.mode === 'U' ? `${c.kind === 'raam' ? openingPresetHtml(c) : ''}<div class="fields">${numField('f-con-' + c.id + '-u', 'con.' + c.id + '.U', tt('U-waarde'), 'W/m²K', c.U, 3)}${numField('f-con-' + c.id + '-rc', 'con.' + c.id + '.Rc', 'Rc', 'm²K/W', Rc, 2)}${numField('f-con-' + c.id + '-una', 'con.' + c.id + '.Una', tt('U na maatregel'), tt('W/m²K, mag leeg'), c.Una, 3)}</div><p class="note">Bij <i>U na maatregel</i> vul je de U-waarde in na bijvoorbeeld vervangen of isoleren${c.kind === 'raam' ? ', zoals HR++ glas in een nieuw kozijn (ongeveer 1,1 tot 1,4) of triple glas (ongeveer 0,7 tot 0,9)' : ''}. De besparing staat dan bij de verbeteradviezen.</p><p class="note">Bijvoorbeeld de U-waarde uit <a href="https://www.ubakus.de/u-wert-rechner/" target="_blank" rel="noopener">ubakus.de</a> of van de leverancier.</p>` : layersEditor(c)}
     <div class="row"><span class="note grow">${uses[c.id] ? `Gebruikt op ${uses[c.id].length} plek${uses[c.id].length > 1 ? 'ken' : ''}` : tt('Nog niet gebruikt')}</span><button class="btn small" data-act="dupcon" data-c="${c.id}">Kopie maken</button><button class="btn small danger" data-act="delcon" data-c="${c.id}" ${uses[c.id] ? 'disabled title="Nog in gebruik: kies op de plekken hieronder eerst een andere constructie"' : ''}>Verwijderen</button></div>
     ${

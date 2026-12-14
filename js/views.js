@@ -110,6 +110,7 @@ function viewRes() {
   ${sanityHtml(c)}
   ${checksHtml(c)}
   ${roomTableHtml(c)}
+  ${coolResHtml()}
   ${livingHtml()}
   ${adviceHtml(c)}
   <div class="sec"><p class="note">Het totaal per ruimte is wat de afgifte daar moet leveren; de som is een bovengrens voor de warmtepomp. Hoe de app rekent, staat in de <a href="handleiding/rekenmethode/" target="_blank" rel="noopener">handleiding</a>. Exporteren (ook als CSV) doe je onder <button class="crumb" data-act="gotab" data-tab="set">${tt('Project')}</button>.</p></div>`;
@@ -284,6 +285,10 @@ function viewSet() {
     ${numField('f-s-tu', 'set.tUnheated', tt('Onverwarmde ruimte'), '°C', S.tUnheated, 1)}${numField('f-s-tn', 'set.tNeighbour', tt('Buurwoning'), '°C', S.tNeighbour, 1)}
     ${numField('f-s-du', 'set.dU', tt('Koudebrugtoeslag ΔU'), 'W/m²K', S.dU, 3)}${numField('f-s-h', 'set.height', tt('Standaard hoogte'), 'm', S.height, 2)}</div>
     <p class="note">ΔU geldt voor delen die aan buiten, grond of een onverwarmde ruimte grenzen. Ventilatiesysteem, WTW en infiltratie stel je in onder <button class="crumb" data-act="gotab" data-tab="vent">${tt('Ventilatie')}</button>.</p></div>
+  <div class="sec"><h3>${tt('Ligging en koelen')}</h3><div class="fields">${numField('f-s-north', 'set.north', tt('Noorden'), '° met de klok mee vanaf boven', S.north, 0)}</div>
+    <p class="note">De noordpijl staat linksonder in de tekening. Staat het noorden niet recht naar boven, vul dan in hoeveel graden het met de klok mee gedraaid is (bijvoorbeeld van een kaart of het kadaster). De app gebruikt dit voor de zon op de ramen bij de koellast.</p>
+    <label class="chk"><input type="checkbox" id="f-s-cool2" data-f="set.coolOn" ${S.coolOn ? 'checked' : ''}> ${tt('Ik wil ook koelen: laat de koellast en de inhoud bij koelen zien')}</label>
+    ${S.coolOn ? `<div class="fields">${numField('f-s-tsum', 'set.tSummer', tt('Buiten op een warme dag'), '°C om 15 uur', S.tSummer, 1)}${numField('f-s-tcool', 'set.tCool', tt('Binnen bij koelen'), '°C', S.tCool, 1)}${numField('f-s-qint', 'set.qInt', tt('Interne warmte'), 'W per m² vloer', S.qInt, 1)}</div><p class="note">Interne warmte is wat mensen, apparaten en verlichting afgeven. Twee mensen in een slaapkamer van 12 m² geven samen ongeveer 140 W af, dat is 12 W per m². De standaard van 6 W per m² is een gemiddelde over de dag; in een kamer waar veel mensen zitten of een computer draait, mag het hoger. De g-waarde van het glas vul je in bij de constructie van het raam, de zonwering bij het raam zelf.</p>` : ''}</div>
   <div class="sec"><h3>${tt('Vloeren en plafonds')}</h3><p class="note">Met <i>Automatisch</i> leidt de app uit de tekening af welke ruimtes onder een vloer en boven een plafond liggen.</p>
     <div class="row"><button class="btn small" data-act="autoall">${tt('Alle vloeren en plafonds op automatisch')}</button></div></div>
   <div class="sec"><h3>${tt('Tekenen')}</h3><div class="fields">${numField('f-s-snap', 'set.snap', tt('Snapraster'), 'm', S.snap, 3)}${numField('f-s-mw', 'set.maxWall', tt('Max. wanddikte aangrenzing'), 'm', S.maxWall, 2)}</div>
@@ -580,7 +585,11 @@ const FIELDS = {
     const k = parts[2];
     if (k === 'name' || k === 'cid' || k === 'cidW' || k === 'cidR' || k === 'wincid') it[k] = v;
     else if (k === 'slope') it.slope = parseInt(v, 10) || 0;
-    else {
+    else if (k === 'shade') {
+      if (v && !SHADES[v]) return false;
+      if (v) it.shade = v;
+      else delete it.shade;
+    } else {
       const n = num(v);
       if (n == null || n < 0 || n > 100) return false;
       if ((k === 'w' || k === 'h' || k === 'hf') && (n <= 0 || n > 30)) return false;
@@ -740,7 +749,12 @@ const FIELDS = {
     if (!o) return false;
     const k = parts[2];
     if (k === 'name' || k === 'cid') o[k] = v;
-    else if (k === 'vr') {
+    else if (k === 'shade') {
+      if (v && !SHADES[v]) return false;
+      if (v) o.shade = v;
+      else delete o.shade;
+      return true;
+    } else if (k === 'vr') {
       if (el.checked) o.vr = true;
       else delete o.vr;
       return true;
@@ -835,6 +849,12 @@ const FIELDS = {
       // a new construction, or one still named after a typical value, takes the name of the choice
       if (/^Nieuwe /.test(c.name) || [...OPENING_U.deuren, ...OPENING_U.ramen].some(y => y.naam === c.name))
         c.name = x.naam;
+    } else if (k === 'g') {
+      const n = num(v);
+      if (n == null) delete c.g;
+      else if (n >= 0 && n <= 1) c.g = n;
+      else return false;
+      return true;
     } else if (k === 'Una') {
       const n = num(v);
       if (n == null) delete c.Una;
@@ -976,6 +996,10 @@ const FIELDS = {
       tMax: [30, 80],
       flow: [0, 5000],
       coolRun: [1, 30],
+      north: [-360, 360],
+      tSummer: [20, 40],
+      tCool: [18, 30],
+      qInt: [0, 50],
       coolSwing: [0.5, 10],
       stook: [5, 22],
       pEl: [0, 5],
@@ -992,11 +1016,11 @@ const FIELDS = {
     };
     if (RANGE[k] && (n < RANGE[k][0] || n > RANGE[k][1])) {
       toast(
-        `Die waarde valt buiten ${RANGE[k][0]} tot ${RANGE[k][1]} ${{ flow: 'l/h', coolRun: 'min', coolSwing: 'K', pEl: '€/kWh', pGas: '€/m³', gasFix: '€', etaGas: '', dhwPers: 'personen', dhwKwh: 'kWh', dhwHours: 'uur', dhwVol: 'liter', dhwLossW: 'W', etaTap: '' }[k] ?? '°C'} en is niet overgenomen.`
+        `Die waarde valt buiten ${RANGE[k][0]} tot ${RANGE[k][1]} ${{ flow: 'l/h', coolRun: 'min', coolSwing: 'K', north: '°', qInt: 'W/m²', pEl: '€/kWh', pGas: '€/m³', gasFix: '€', etaGas: '', dhwPers: 'personen', dhwKwh: 'kWh', dhwHours: 'uur', dhwVol: 'liter', dhwLossW: 'W', etaTap: '' }[k] ?? '°C'} en is niet overgenomen.`
       );
       return false;
     }
-    P.settings[k] = n;
+    P.settings[k] = k === 'north' ? ((n % 360) + 360) % 360 : n;
     // an own amount: the network operator choice no longer applies
     if (k === 'gasFix' && GRID.gas[P.settings.gasNet] && Math.abs(n - GRID.gas[P.settings.gasNet].perJaar) > 0.005)
       P.settings.gasNet = '';
@@ -1103,6 +1127,9 @@ const FIELDS = {
       em.trv = v;
     } else if (k === 'kind') {
       if (!EM_KINDS[v] || v === 'vv') return false;
+      // a name that is still the default of the old kind follows the new kind ("Radiator keuken" → "Fancoil keuken")
+      const old = EM_KINDS[em.kind];
+      if (old && em.name.startsWith(old)) em.name = EM_KINDS[v] + em.name.slice(old.length);
       em.kind = v;
       em.n = EM_N[v];
       if (em.up) {
@@ -1117,6 +1144,14 @@ const FIELDS = {
       if (v && !RAD_TYPES[v]) return false;
       em.rt = v;
       if (v) em.rl = Math.max(100, Math.round(emLen(em) * 1000));
+      syncRad(em);
+    } else if (k === 'fc') {
+      if (v && !FANCOILS[v]) return false;
+      em.fc = v;
+      syncRad(em);
+    } else if (k === 'fcStand') {
+      if (!FC_STANDS[v]) return false;
+      em.fcStand = v;
       syncRad(em);
     } else if (k === 'loops') {
       const n = parseInt(v, 10);
