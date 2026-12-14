@@ -1463,6 +1463,945 @@
         "h": 580,
         "d": 126
       }
+    },
+    "daikin-fwxv10": {
+      "merk": "Daikin",
+      "model": "Altherma HPC FWXV10ATV3 (vloer)",
+      "soort": "vloer",
+      "bron": "Daikin, productcatalogus Daikin Altherma HPC (ECPEN20-793), technische gegevens FWXV/M-ATV3 p. 5: verwarmen bij water 35/30 °C (bij 45/40 °C: 0,95/1,63/2,18 kW min/midden/max), koelen bij water 7/12 °C. Debiet en drukverlies bij 35/30 °C. De luchttemperatuur staat er niet bij; aangenomen 20 °C bij verwarmen en 27 °C bij koelen (de gebruikelijke Eurovent-condities). Geluidsdruk bij min en max (de stille stand 20 dB(A)). Geldt ook voor de inbouwversie FWXM.",
+      "verwarmen": {
+        "aanvoer": 35,
+        "retour": 30,
+        "lucht": 20,
+        "kW": {
+          "min": 0.41,
+          "midden": 0.82,
+          "max": 1.14
+        }
+      },
+      "koelen": {
+        "aanvoer": 7,
+        "retour": 12,
+        "lucht": 27,
+        "totaal": {
+          "min": 0.66,
+          "midden": 1.36,
+          "max": 1.77
+        },
+        "voelbaar": {
+          "min": 0.39,
+          "midden": 0.98,
+          "max": 1.33
+        }
+      },
+      "debiet": {
+        "min": 69.9,
+        "midden": 141.4,
+        "max": 195.2
+      },
+      "drukverlies": {
+        "min": 0.3,
+        "midden": 1.3,
+        "max": 2.4
+      },
+      "inhoud": 0.8,
+      "geluid": {
+        "min": 25,
+        "max": 42
+      },
+      "maten": {
+        "b": 999,
+        "h": 601,
+        "d": 135
+      }
+    },
+    "daikin-fwxv15": {
+      "merk": "Daikin",
+      "model": "Altherma HPC FWXV15ATV3 (vloer)",
+      "soort": "vloer",
+      "bron": "Daikin, productcatalogus Daikin Altherma HPC (ECPEN20-793), technische gegevens FWXV/M-ATV3 p. 5: verwarmen bij water 35/30 °C (bij 45/40 °C: 1,26/2,33/3,11 kW min/midden/max), koelen bij water 7/12 °C. Debiet en drukverlies bij 35/30 °C. De luchttemperatuur staat er niet bij; aangenomen 20 °C bij verwarmen en 27 °C bij koelen (de gebruikelijke Eurovent-condities). Geluidsdruk bij min en max (de stille stand 22 dB(A)). Geldt ook voor de inbouwversie FWXM.",
+      "verwarmen": {
+        "aanvoer": 35,
+        "retour": 30,
+        "lucht": 20,
+        "kW": {
+          "min": 0.45,
+          "midden": 1.29,
+          "max": 1.73
+        }
+      },
+      "koelen": {
+        "aanvoer": 7,
+        "retour": 12,
+        "lucht": 27,
+        "totaal": {
+          "min": 1.3,
+          "midden": 2.16,
+          "max": 2.89
+        },
+        "voelbaar": {
+          "min": 0.99,
+          "midden": 1.53,
+          "max": 2.1
+        }
+      },
+      "debiet": {
+        "min": 73.6,
+        "midden": 221.1,
+        "max": 297.2
+      },
+      "drukverlies": {
+        "min": 2.0,
+        "midden": 7.5,
+        "max": 12.3
+      },
+      "inhoud": 1.13,
+      "geluid": {
+        "min": 26,
+        "max": 44
+      },
+      "maten": {
+        "b": 1199,
+        "h": 601,
+        "d": 135
+      }
+    },
+    "daikin-fwxv20": {
+      "merk": "Daikin",
+      "model": "Altherma HPC FWXV20ATV3 (vloer)",
+      "soort": "vloer",
+      "bron": "Daikin, productcatalogus Daikin Altherma HPC (ECPEN20-793), technische gegevens FWXV/M-ATV3 p. 5: verwarmen bij water 35/30 °C (bij 45/40 °C: 1,90/3,05/3,88 kW min/midden/max), koelen bij water 7/12 °C. Debiet en drukverlies bij 35/30 °C. De luchttemperatuur staat er niet bij; aangenomen 20 °C bij verwarmen en 27 °C bij koelen (de gebruikelijke Eurovent-condities). Geluidsdruk bij min en max (de stille stand 23 dB(A)). Geldt ook voor de inbouwversie FWXM.",
+      "verwarmen": {
+        "aanvoer": 35,
+        "retour": 30,
+        "lucht": 20,
+        "kW": {
+          "min": 0.93,
+          "midden": 1.66,
+          "max": 2.15
+        }
+      },
+      "koelen": {
+        "aanvoer": 7,
+        "retour": 12,
+        "lucht": 27,
+        "totaal": {
+          "min": 1.82,
+          "midden": 2.52,
+          "max": 3.2
+        },
+        "voelbaar": {
+          "min": 1.22,
+          "midden": 1.55,
+          "max": 1.78
+        }
+      },
+      "debiet": {
+        "min": 160.2,
+        "midden": 285.3,
+        "max": 369.9
+      },
+      "drukverlies": {
+        "min": 1.2,
+        "midden": 4.0,
+        "max": 8.0
+      },
+      "inhoud": 1.46,
+      "geluid": {
+        "min": 26,
+        "max": 45
+      },
+      "maten": {
+        "b": 1399,
+        "h": 601,
+        "d": 135
+      }
+    },
+    "sabiana-fly-ecm-0": {
+      "merk": "Sabiana",
+      "model": "Carisma Fly-ECM CVP-ECM 0 (wand)",
+      "soort": "wand",
+      "bron": "Sabiana, technische documentatie Carisma Fly / Fly-ECM (0125, EN), Eurovent-certificering p. 20 (koelen water 7/12 °C, lucht 27 °C droog / 19 °C nat; verwarmen water 45/40 °C, lucht 20 °C) en maten en waterinhoud p. 27. Standen min/midden/max = inverterstand 1/5/10. Geluidsdruk 9 dB(A) onder het geluidsvermogen. Ook als plafondmodel te monteren.",
+      "verwarmen": {
+        "aanvoer": 45,
+        "retour": 40,
+        "lucht": 20,
+        "kW": {
+          "min": 0.72,
+          "midden": 1.78,
+          "max": 2.35
+        }
+      },
+      "koelen": {
+        "aanvoer": 7,
+        "retour": 12,
+        "lucht": 27,
+        "totaal": {
+          "min": 0.61,
+          "midden": 1.57,
+          "max": 1.98
+        },
+        "voelbaar": {
+          "min": 0.47,
+          "midden": 1.19,
+          "max": 1.56
+        }
+      },
+      "drukverlies": {
+        "min": 1.6,
+        "midden": 7.5,
+        "max": 12.4
+      },
+      "inhoud": 0.9,
+      "geluid": {
+        "min": 17,
+        "midden": 37,
+        "max": 43
+      },
+      "maten": {
+        "b": 880,
+        "h": 322,
+        "d": 212
+      }
+    },
+    "sabiana-fly-ecm-1": {
+      "merk": "Sabiana",
+      "model": "Carisma Fly-ECM CVP-ECM 1 (wand)",
+      "soort": "wand",
+      "bron": "Sabiana, technische documentatie Carisma Fly / Fly-ECM (0125, EN), Eurovent-certificering p. 20 (koelen water 7/12 °C, lucht 27 °C droog / 19 °C nat; verwarmen water 45/40 °C, lucht 20 °C) en maten en waterinhoud p. 27. Standen min/midden/max = inverterstand 1/5/10. Geluidsdruk 9 dB(A) onder het geluidsvermogen. Ook als plafondmodel te monteren.",
+      "verwarmen": {
+        "aanvoer": 45,
+        "retour": 40,
+        "lucht": 20,
+        "kW": {
+          "min": 1.26,
+          "midden": 1.78,
+          "max": 2.35
+        }
+      },
+      "koelen": {
+        "aanvoer": 7,
+        "retour": 12,
+        "lucht": 27,
+        "totaal": {
+          "min": 1.16,
+          "midden": 1.57,
+          "max": 1.98
+        },
+        "voelbaar": {
+          "min": 0.85,
+          "midden": 1.19,
+          "max": 1.56
+        }
+      },
+      "drukverlies": {
+        "min": 4.0,
+        "midden": 7.5,
+        "max": 12.4
+      },
+      "inhoud": 0.9,
+      "geluid": {
+        "min": 26,
+        "midden": 37,
+        "max": 43
+      },
+      "maten": {
+        "b": 880,
+        "h": 322,
+        "d": 212
+      }
+    },
+    "sabiana-fly-ecm-2": {
+      "merk": "Sabiana",
+      "model": "Carisma Fly-ECM CVP-ECM 2 (wand)",
+      "soort": "wand",
+      "bron": "Sabiana, technische documentatie Carisma Fly / Fly-ECM (0125, EN), Eurovent-certificering p. 20 (koelen water 7/12 °C, lucht 27 °C droog / 19 °C nat; verwarmen water 45/40 °C, lucht 20 °C) en maten en waterinhoud p. 27. Standen min/midden/max = inverterstand 1/5/10. Geluidsdruk 9 dB(A) onder het geluidsvermogen. Ook als plafondmodel te monteren.",
+      "verwarmen": {
+        "aanvoer": 45,
+        "retour": 40,
+        "lucht": 20,
+        "kW": {
+          "min": 1.63,
+          "midden": 2.18,
+          "max": 2.74
+        }
+      },
+      "koelen": {
+        "aanvoer": 7,
+        "retour": 12,
+        "lucht": 27,
+        "totaal": {
+          "min": 1.46,
+          "midden": 1.86,
+          "max": 2.24
+        },
+        "voelbaar": {
+          "min": 1.09,
+          "midden": 1.45,
+          "max": 1.81
+        }
+      },
+      "drukverlies": {
+        "min": 6.4,
+        "midden": 10.8,
+        "max": 16.3
+      },
+      "inhoud": 0.9,
+      "geluid": {
+        "min": 31,
+        "midden": 38,
+        "max": 46
+      },
+      "maten": {
+        "b": 880,
+        "h": 322,
+        "d": 212
+      }
+    },
+    "sabiana-fly-ecm-3": {
+      "merk": "Sabiana",
+      "model": "Carisma Fly-ECM CVP-ECM 3 (wand)",
+      "soort": "wand",
+      "bron": "Sabiana, technische documentatie Carisma Fly / Fly-ECM (0125, EN), Eurovent-certificering p. 20 (koelen water 7/12 °C, lucht 27 °C droog / 19 °C nat; verwarmen water 45/40 °C, lucht 20 °C) en maten en waterinhoud p. 27. Standen min/midden/max = inverterstand 1/5/10. Geluidsdruk 9 dB(A) onder het geluidsvermogen. Ook als plafondmodel te monteren.",
+      "verwarmen": {
+        "aanvoer": 45,
+        "retour": 40,
+        "lucht": 20,
+        "kW": {
+          "min": 1.83,
+          "midden": 2.63,
+          "max": 3.57
+        }
+      },
+      "koelen": {
+        "aanvoer": 7,
+        "retour": 12,
+        "lucht": 27,
+        "totaal": {
+          "min": 1.82,
+          "midden": 2.52,
+          "max": 3.27
+        },
+        "voelbaar": {
+          "min": 1.3,
+          "midden": 1.85,
+          "max": 2.48
+        }
+      },
+      "drukverlies": {
+        "min": 8.7,
+        "midden": 16.6,
+        "max": 28.8
+      },
+      "inhoud": 1.3,
+      "geluid": {
+        "min": 28,
+        "midden": 36,
+        "max": 44
+      },
+      "maten": {
+        "b": 1185,
+        "h": 322,
+        "d": 212
+      }
+    },
+    "sabiana-fly-ecm-4": {
+      "merk": "Sabiana",
+      "model": "Carisma Fly-ECM CVP-ECM 4 (wand)",
+      "soort": "wand",
+      "bron": "Sabiana, technische documentatie Carisma Fly / Fly-ECM (0125, EN), Eurovent-certificering p. 20 (koelen water 7/12 °C, lucht 27 °C droog / 19 °C nat; verwarmen water 45/40 °C, lucht 20 °C) en maten en waterinhoud p. 27. Standen min/midden/max = inverterstand 1/5/10. Geluidsdruk 9 dB(A) onder het geluidsvermogen. Ook als plafondmodel te monteren.",
+      "verwarmen": {
+        "aanvoer": 45,
+        "retour": 40,
+        "lucht": 20,
+        "kW": {
+          "min": 2.4,
+          "midden": 3.26,
+          "max": 4.2
+        }
+      },
+      "koelen": {
+        "aanvoer": 7,
+        "retour": 12,
+        "lucht": 27,
+        "totaal": {
+          "min": 2.33,
+          "midden": 3.03,
+          "max": 3.72
+        },
+        "voelbaar": {
+          "min": 1.69,
+          "midden": 2.27,
+          "max": 2.89
+        }
+      },
+      "drukverlies": {
+        "min": 14.1,
+        "midden": 24.4,
+        "max": 38.6
+      },
+      "inhoud": 1.3,
+      "geluid": {
+        "min": 34,
+        "midden": 40,
+        "max": 48
+      },
+      "maten": {
+        "b": 1185,
+        "h": 322,
+        "d": 212
+      }
+    },
+    "jaga-briza10-075": {
+      "merk": "Jaga",
+      "model": "Briza 10 wandmodel 75 cm",
+      "soort": "wand",
+      "bron": "Jaga, brochure Briza wandmodel (NL 2026), tabel Briza wandmodel 10 2-pijp: verwarmen bij water 35/30 °C en kamer 20 °C, koelen bij water 7/12 °C en kamer 27 °C (EN 16430). Stuurspanning 2/4/6/10 V = laagste/lage/midden/hoogste stand (8 V staat er ook in). Geluidsdruk op 2 m. Waterinhoud en maten uit het overzicht met omkasting; geen debiet of drukverlies opgegeven, wel Kv 1,5.",
+      "verwarmen": {
+        "aanvoer": 35,
+        "retour": 30,
+        "lucht": 20,
+        "kW": {
+          "laagst": 0.048,
+          "min": 0.186,
+          "midden": 0.304,
+          "max": 0.478
+        }
+      },
+      "koelen": {
+        "aanvoer": 7,
+        "retour": 12,
+        "lucht": 27,
+        "totaal": {
+          "laagst": 0.068,
+          "min": 0.368,
+          "midden": 0.603,
+          "max": 0.884
+        },
+        "voelbaar": {
+          "laagst": 0.048,
+          "min": 0.263,
+          "midden": 0.437,
+          "max": 0.656
+        }
+      },
+      "inhoud": 0.4,
+      "geluid": {
+        "min": 23.5,
+        "midden": 28.5,
+        "max": 40.5
+      },
+      "maten": {
+        "b": 750,
+        "h": 560,
+        "d": 110
+      }
+    },
+    "jaga-briza10-110": {
+      "merk": "Jaga",
+      "model": "Briza 10 wandmodel 110 cm",
+      "soort": "wand",
+      "bron": "Jaga, brochure Briza wandmodel (NL 2026), tabel Briza wandmodel 10 2-pijp: verwarmen bij water 35/30 °C en kamer 20 °C, koelen bij water 7/12 °C en kamer 27 °C (EN 16430). Stuurspanning 2/4/6/10 V = laagste/lage/midden/hoogste stand (8 V staat er ook in). Geluidsdruk op 2 m. Waterinhoud en maten uit het overzicht met omkasting; geen debiet of drukverlies opgegeven, wel Kv 1,2.",
+      "verwarmen": {
+        "aanvoer": 35,
+        "retour": 30,
+        "lucht": 20,
+        "kW": {
+          "laagst": 0.096,
+          "min": 0.372,
+          "midden": 0.607,
+          "max": 0.955
+        }
+      },
+      "koelen": {
+        "aanvoer": 7,
+        "retour": 12,
+        "lucht": 27,
+        "totaal": {
+          "laagst": 0.136,
+          "min": 0.736,
+          "midden": 1.206,
+          "max": 1.768
+        },
+        "voelbaar": {
+          "laagst": 0.096,
+          "min": 0.527,
+          "midden": 0.874,
+          "max": 1.311
+        }
+      },
+      "inhoud": 0.7,
+      "geluid": {
+        "laagst": 22.0,
+        "min": 30.0,
+        "midden": 35.5,
+        "max": 46.0
+      },
+      "maten": {
+        "b": 1100,
+        "h": 560,
+        "d": 110
+      }
+    },
+    "jaga-briza10-155": {
+      "merk": "Jaga",
+      "model": "Briza 10 wandmodel 155 cm",
+      "soort": "wand",
+      "bron": "Jaga, brochure Briza wandmodel (NL 2026), tabel Briza wandmodel 10 2-pijp: verwarmen bij water 35/30 °C en kamer 20 °C, koelen bij water 7/12 °C en kamer 27 °C (EN 16430). Stuurspanning 2/4/6/10 V = laagste/lage/midden/hoogste stand (8 V staat er ook in). Geluidsdruk op 2 m. Waterinhoud en maten uit het overzicht met omkasting; geen debiet of drukverlies opgegeven, wel Kv 1,1.",
+      "verwarmen": {
+        "aanvoer": 35,
+        "retour": 30,
+        "lucht": 20,
+        "kW": {
+          "laagst": 0.151,
+          "min": 0.584,
+          "midden": 0.953,
+          "max": 1.499
+        }
+      },
+      "koelen": {
+        "aanvoer": 7,
+        "retour": 12,
+        "lucht": 27,
+        "totaal": {
+          "laagst": 0.213,
+          "min": 1.155,
+          "midden": 1.892,
+          "max": 2.775
+        },
+        "voelbaar": {
+          "laagst": 0.151,
+          "min": 0.827,
+          "midden": 1.371,
+          "max": 2.058
+        }
+      },
+      "inhoud": 1.1,
+      "geluid": {
+        "laagst": 22.5,
+        "min": 30.0,
+        "midden": 36.5,
+        "max": 48.0
+      },
+      "maten": {
+        "b": 1550,
+        "h": 560,
+        "d": 110
+      }
+    },
+    "jaga-briza10-190": {
+      "merk": "Jaga",
+      "model": "Briza 10 wandmodel 190 cm",
+      "soort": "wand",
+      "bron": "Jaga, brochure Briza wandmodel (NL 2026), tabel Briza wandmodel 10 2-pijp: verwarmen bij water 35/30 °C en kamer 20 °C, koelen bij water 7/12 °C en kamer 27 °C (EN 16430). Stuurspanning 2/4/6/10 V = laagste/lage/midden/hoogste stand (8 V staat er ook in). Geluidsdruk op 2 m. Waterinhoud en maten uit het overzicht met omkasting; geen debiet of drukverlies opgegeven, wel Kv 1,0.",
+      "verwarmen": {
+        "aanvoer": 35,
+        "retour": 30,
+        "lucht": 20,
+        "kW": {
+          "laagst": 0.199,
+          "min": 0.77,
+          "midden": 1.257,
+          "max": 1.977
+        }
+      },
+      "koelen": {
+        "aanvoer": 7,
+        "retour": 12,
+        "lucht": 27,
+        "totaal": {
+          "laagst": 0.281,
+          "min": 1.523,
+          "midden": 2.495,
+          "max": 3.659
+        },
+        "voelbaar": {
+          "laagst": 0.199,
+          "min": 1.09,
+          "midden": 1.808,
+          "max": 2.714
+        }
+      },
+      "inhoud": 1.5,
+      "geluid": {
+        "laagst": 24.0,
+        "min": 31.0,
+        "midden": 37.5,
+        "max": 49.0
+      },
+      "maten": {
+        "b": 1900,
+        "h": 560,
+        "d": 110
+      }
+    },
+    "jaga-briza12-41-075": {
+      "merk": "Jaga",
+      "model": "Briza 12 wandmodel 75 cm, 41 cm hoog",
+      "soort": "wand",
+      "bron": "Jaga, brochure Briza wandmodel (NL 2026), tabel Briza wandmodel 12 2-pijp: verwarmen bij water 35/30 °C en kamer 20 °C, koelen bij water 7/12 °C en kamer 27 °C (EN 16430). Stuurspanning 2/4/6/10 V = laagste/lage/midden/hoogste stand (8 V staat er ook in). Geluidsdruk op 2 m. Waterinhoud en maten uit het overzicht met omkasting; geen debiet of drukverlies opgegeven, wel Kv 2,2.",
+      "verwarmen": {
+        "aanvoer": 35,
+        "retour": 30,
+        "lucht": 20,
+        "kW": {
+          "laagst": 0.223,
+          "min": 0.256,
+          "midden": 0.296,
+          "max": 0.413
+        }
+      },
+      "koelen": {
+        "aanvoer": 7,
+        "retour": 12,
+        "lucht": 27,
+        "totaal": {
+          "laagst": 0.284,
+          "min": 0.328,
+          "midden": 0.382,
+          "max": 0.503
+        },
+        "voelbaar": {
+          "laagst": 0.201,
+          "min": 0.235,
+          "midden": 0.276,
+          "max": 0.373
+        }
+      },
+      "inhoud": 0.3,
+      "geluid": {
+        "laagst": 18.5,
+        "min": 29.4,
+        "midden": 31.3,
+        "max": 42.5
+      },
+      "maten": {
+        "b": 750,
+        "h": 410,
+        "d": 140
+      }
+    },
+    "jaga-briza12-41-095": {
+      "merk": "Jaga",
+      "model": "Briza 12 wandmodel 95 cm, 41 cm hoog",
+      "soort": "wand",
+      "bron": "Jaga, brochure Briza wandmodel (NL 2026), tabel Briza wandmodel 12 2-pijp: verwarmen bij water 35/30 °C en kamer 20 °C, koelen bij water 7/12 °C en kamer 27 °C (EN 16430). Stuurspanning 2/4/6/10 V = laagste/lage/midden/hoogste stand (8 V staat er ook in). Geluidsdruk op 2 m. Waterinhoud en maten uit het overzicht met omkasting; geen debiet of drukverlies opgegeven, wel Kv 2,0.",
+      "verwarmen": {
+        "aanvoer": 35,
+        "retour": 30,
+        "lucht": 20,
+        "kW": {
+          "laagst": 0.382,
+          "min": 0.421,
+          "midden": 0.445,
+          "max": 0.68
+        }
+      },
+      "koelen": {
+        "aanvoer": 7,
+        "retour": 12,
+        "lucht": 27,
+        "totaal": {
+          "laagst": 0.472,
+          "min": 0.529,
+          "midden": 0.607,
+          "max": 0.828
+        },
+        "voelbaar": {
+          "laagst": 0.334,
+          "min": 0.379,
+          "midden": 0.44,
+          "max": 0.614
+        }
+      },
+      "inhoud": 0.5,
+      "geluid": {
+        "laagst": 24.0,
+        "min": 30.0,
+        "midden": 36.8,
+        "max": 44.5
+      },
+      "maten": {
+        "b": 950,
+        "h": 410,
+        "d": 140
+      }
+    },
+    "jaga-briza12-41-125": {
+      "merk": "Jaga",
+      "model": "Briza 12 wandmodel 125 cm, 41 cm hoog",
+      "soort": "wand",
+      "bron": "Jaga, brochure Briza wandmodel (NL 2026), tabel Briza wandmodel 12 2-pijp: verwarmen bij water 35/30 °C en kamer 20 °C, koelen bij water 7/12 °C en kamer 27 °C (EN 16430). Stuurspanning 2/4/6/10 V = laagste/lage/midden/hoogste stand (8 V staat er ook in). Geluidsdruk op 2 m. Waterinhoud en maten uit het overzicht met omkasting; geen debiet of drukverlies opgegeven, wel Kv 1,7.",
+      "verwarmen": {
+        "aanvoer": 35,
+        "retour": 30,
+        "lucht": 20,
+        "kW": {
+          "laagst": 0.602,
+          "min": 0.672,
+          "midden": 0.765,
+          "max": 1.081
+        }
+      },
+      "koelen": {
+        "aanvoer": 7,
+        "retour": 12,
+        "lucht": 27,
+        "totaal": {
+          "laagst": 0.773,
+          "min": 0.845,
+          "midden": 0.953,
+          "max": 1.314
+        },
+        "voelbaar": {
+          "laagst": 0.547,
+          "min": 0.605,
+          "midden": 0.691,
+          "max": 0.974
+        }
+      },
+      "inhoud": 0.9,
+      "geluid": {
+        "laagst": 24.6,
+        "min": 30.2,
+        "midden": 37.0,
+        "max": 47.0
+      },
+      "maten": {
+        "b": 1250,
+        "h": 410,
+        "d": 140
+      }
+    },
+    "jaga-briza12-41-145": {
+      "merk": "Jaga",
+      "model": "Briza 12 wandmodel 145 cm, 41 cm hoog",
+      "soort": "wand",
+      "bron": "Jaga, brochure Briza wandmodel (NL 2026), tabel Briza wandmodel 12 2-pijp: verwarmen bij water 35/30 °C en kamer 20 °C, koelen bij water 7/12 °C en kamer 27 °C (EN 16430). Stuurspanning 2/4/6/10 V = laagste/lage/midden/hoogste stand (8 V staat er ook in). Geluidsdruk op 2 m. Waterinhoud en maten uit het overzicht met omkasting; geen debiet of drukverlies opgegeven, wel Kv 1,6.",
+      "verwarmen": {
+        "aanvoer": 35,
+        "retour": 30,
+        "lucht": 20,
+        "kW": {
+          "laagst": 0.742,
+          "min": 0.842,
+          "midden": 0.964,
+          "max": 1.347
+        }
+      },
+      "koelen": {
+        "aanvoer": 7,
+        "retour": 12,
+        "lucht": 27,
+        "totaal": {
+          "laagst": 1.015,
+          "min": 1.097,
+          "midden": 1.215,
+          "max": 1.64
+        },
+        "voelbaar": {
+          "laagst": 0.718,
+          "min": 0.785,
+          "midden": 0.881,
+          "max": 1.216
+        }
+      },
+      "inhoud": 1.1,
+      "geluid": {
+        "laagst": 25.7,
+        "min": 30.5,
+        "midden": 37.3,
+        "max": 47.0
+      },
+      "maten": {
+        "b": 1450,
+        "h": 410,
+        "d": 140
+      }
+    },
+    "jaga-briza12-55-075": {
+      "merk": "Jaga",
+      "model": "Briza 12 wandmodel 75 cm, 55 cm hoog",
+      "soort": "wand",
+      "bron": "Jaga, brochure Briza wandmodel (NL 2026), tabel Briza wandmodel 12 2-pijp: verwarmen bij water 35/30 °C en kamer 20 °C, koelen bij water 7/12 °C en kamer 27 °C (EN 16430). Stuurspanning 2/4/6/10 V = laagste/lage/midden/hoogste stand (8 V staat er ook in). Geluidsdruk op 2 m. Waterinhoud en maten uit het overzicht met omkasting; geen debiet of drukverlies opgegeven, wel Kv 2,2.",
+      "verwarmen": {
+        "aanvoer": 35,
+        "retour": 30,
+        "lucht": 20,
+        "kW": {
+          "laagst": 0.346,
+          "min": 0.421,
+          "midden": 0.495,
+          "max": 0.641
+        }
+      },
+      "koelen": {
+        "aanvoer": 7,
+        "retour": 12,
+        "lucht": 27,
+        "totaal": {
+          "laagst": 0.419,
+          "min": 0.521,
+          "midden": 0.617,
+          "max": 0.781
+        },
+        "voelbaar": {
+          "laagst": 0.296,
+          "min": 0.373,
+          "midden": 0.447,
+          "max": 0.579
+        }
+      },
+      "inhoud": 0.3,
+      "geluid": {
+        "laagst": 19.2,
+        "min": 25.2,
+        "midden": 32.2,
+        "max": 42.5
+      },
+      "maten": {
+        "b": 750,
+        "h": 550,
+        "d": 140
+      }
+    },
+    "jaga-briza12-55-095": {
+      "merk": "Jaga",
+      "model": "Briza 12 wandmodel 95 cm, 55 cm hoog",
+      "soort": "wand",
+      "bron": "Jaga, brochure Briza wandmodel (NL 2026), tabel Briza wandmodel 12 2-pijp: verwarmen bij water 35/30 °C en kamer 20 °C, koelen bij water 7/12 °C en kamer 27 °C (EN 16430). Stuurspanning 2/4/6/10 V = laagste/lage/midden/hoogste stand (8 V staat er ook in). Geluidsdruk op 2 m. Waterinhoud en maten uit het overzicht met omkasting; geen debiet of drukverlies opgegeven, wel Kv 2,0.",
+      "verwarmen": {
+        "aanvoer": 35,
+        "retour": 30,
+        "lucht": 20,
+        "kW": {
+          "laagst": 0.557,
+          "min": 0.688,
+          "midden": 0.819,
+          "max": 1.06
+        }
+      },
+      "koelen": {
+        "aanvoer": 7,
+        "retour": 12,
+        "lucht": 27,
+        "totaal": {
+          "laagst": 0.728,
+          "min": 0.872,
+          "midden": 1.025,
+          "max": 1.294
+        },
+        "voelbaar": {
+          "laagst": 0.515,
+          "min": 0.624,
+          "midden": 0.743,
+          "max": 0.959
+        }
+      },
+      "inhoud": 0.5,
+      "geluid": {
+        "laagst": 23.0,
+        "min": 27.8,
+        "midden": 34.4,
+        "max": 43.5
+      },
+      "maten": {
+        "b": 950,
+        "h": 550,
+        "d": 140
+      }
+    },
+    "jaga-briza12-55-125": {
+      "merk": "Jaga",
+      "model": "Briza 12 wandmodel 125 cm, 55 cm hoog",
+      "soort": "wand",
+      "bron": "Jaga, brochure Briza wandmodel (NL 2026), tabel Briza wandmodel 12 2-pijp: verwarmen bij water 35/30 °C en kamer 20 °C, koelen bij water 7/12 °C en kamer 27 °C (EN 16430). Stuurspanning 2/4/6/10 V = laagste/lage/midden/hoogste stand (8 V staat er ook in). Geluidsdruk op 2 m. Waterinhoud en maten uit het overzicht met omkasting; geen debiet of drukverlies opgegeven, wel Kv 1,7.",
+      "verwarmen": {
+        "aanvoer": 35,
+        "retour": 30,
+        "lucht": 20,
+        "kW": {
+          "laagst": 0.881,
+          "min": 1.094,
+          "midden": 1.307,
+          "max": 1.69
+        }
+      },
+      "koelen": {
+        "aanvoer": 7,
+        "retour": 12,
+        "lucht": 27,
+        "totaal": {
+          "laagst": 1.17,
+          "min": 1.387,
+          "midden": 1.628,
+          "max": 2.062
+        },
+        "voelbaar": {
+          "laagst": 0.827,
+          "min": 0.993,
+          "midden": 1.179,
+          "max": 1.529
+        }
+      },
+      "inhoud": 0.9,
+      "geluid": {
+        "laagst": 23.1,
+        "min": 29.1,
+        "midden": 36.5,
+        "max": 46.5
+      },
+      "maten": {
+        "b": 1250,
+        "h": 550,
+        "d": 140
+      }
+    },
+    "jaga-briza12-55-145": {
+      "merk": "Jaga",
+      "model": "Briza 12 wandmodel 145 cm, 55 cm hoog",
+      "soort": "wand",
+      "bron": "Jaga, brochure Briza wandmodel (NL 2026), tabel Briza wandmodel 12 2-pijp: verwarmen bij water 35/30 °C en kamer 20 °C, koelen bij water 7/12 °C en kamer 27 °C (EN 16430). Stuurspanning 2/4/6/10 V = laagste/lage/midden/hoogste stand (8 V staat er ook in). Geluidsdruk op 2 m. Waterinhoud en maten uit het overzicht met omkasting; geen debiet of drukverlies opgegeven, wel Kv 1,6.",
+      "verwarmen": {
+        "aanvoer": 35,
+        "retour": 30,
+        "lucht": 20,
+        "kW": {
+          "laagst": 1.116,
+          "min": 1.367,
+          "midden": 1.63,
+          "max": 2.11
+        }
+      },
+      "koelen": {
+        "aanvoer": 7,
+        "retour": 12,
+        "lucht": 27,
+        "totaal": {
+          "laagst": 1.455,
+          "min": 1.728,
+          "midden": 2.03,
+          "max": 2.575
+        },
+        "voelbaar": {
+          "laagst": 1.029,
+          "min": 1.237,
+          "midden": 1.471,
+          "max": 1.91
+        }
+      },
+      "inhoud": 1.1,
+      "geluid": {
+        "laagst": 25.0,
+        "min": 30.8,
+        "midden": 37.5,
+        "max": 46.5
+      },
+      "maten": {
+        "b": 1450,
+        "h": 550,
+        "d": 140
+      }
     }
   }
 }

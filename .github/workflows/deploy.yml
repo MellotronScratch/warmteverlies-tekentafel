@@ -5,9 +5,12 @@
 #   FTP_PASSWORD
 #   FTP_DIR       map op de server, bijv. public_html/ (of ./ als je direct in de webroot uitkomt)
 # Zonder FTP_SERVER slaat de workflow het uitrollen over.
-# Het FTP-certificaat van de hoster is zelf ondertekend: alleen dat ene certificaat wordt vertrouwd, op zijn
-# vingerafdruk (FTP_CERT). Vernieuwt de hoster het certificaat, dan stopt het uitrollen met "certificate is NOT
-# trusted" en de nieuwe vingerafdruk; zet die dan hieronder.
+# De FTP-server heeft een Let's Encrypt-certificaat op de naam van de server zelf (FTP_HOST hieronder), niet op
+# warmtepomptekentafel.nl. Daarom verbindt lftp met die naam en controleert het certificaat gewoon; zo blijft het
+# werken als het certificaat elke paar maanden vernieuwd wordt. Verhuist de site naar een andere server, dan stopt het
+# uitrollen met een certificaatfout: zoek de nieuwe naam op met
+#   openssl s_client -starttls ftp -connect warmtepomptekentafel.nl:21 </dev/null | grep subject
+# en zet die bij FTP_HOST.
 # De handleiding (warmtepomptekentafel.nl/handleiding/) en sitemap.xml maakt tools/handleiding.mjs bij het uitrollen
 # uit README.md en docs/*.md; ze staan niet in git.
 # Bestanden die niet in de repo staan (zoals api/config.php) worden niet overschreven of verwijderd.
@@ -62,18 +65,19 @@ jobs:
           FTP_USERNAME: ${{ secrets.FTP_USERNAME }}
           LFTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
           FTP_DIR: ${{ secrets.FTP_DIR }}
-          FTP_CERT: '9D:C7:0E:76:4C:D7:1C:BD:CA:76:F9:DB:AD:3F:D1:2C:A7:DA:C8:13'
+          FTP_HOST: h52.mijn.host
         run: |
           lftp -c "
             set ftp:ssl-force true;
             set ftp:ssl-protect-data true;
             set ftp:passive-mode true;
-            set ssl:verify-certificate/$FTP_CERT no;
+            set ssl:verify-certificate yes;
+            set ssl:check-hostname yes;
             set net:timeout 30;
             set net:max-retries 3;
             set net:reconnect-interval-base 5;
             set xfer:use-temp-file yes;
-            open --env-password -u \"$FTP_USERNAME\" \"$FTP_SERVER\";
+            open --env-password -u \"$FTP_USERNAME\" \"$FTP_HOST\";
             mirror --reverse --verbose --parallel=3 -x '^\.git' -x '^\.prettierrc\.json$' -x '^tools/' -x '^docs/' -x '^node_modules/' -x '^index\.html$' . \"${FTP_DIR:-./}\";
             put -O \"${FTP_DIR:-./}\" index.html
           "
