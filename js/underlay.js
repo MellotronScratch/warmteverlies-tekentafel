@@ -10,6 +10,31 @@ let bgMode = null, // 'move' | 'scale'
 const floorBg = f => (f && f.bg && P.images && P.images[f.bg.img] ? f.bg : null);
 const curBg = () => floorBg(P.floors.find(f => f.id === curFloor));
 
+// the canvas is drawn again at every mouse move: with the data-URL itself in the SVG, the browser would parse and
+// decode hundreds of kB each time. A blob-URL per image is short and the decoded picture is reused.
+const _bgUrl = new Map(); // image id -> { data, url }
+function bgHref(id) {
+  const data = P.images[id],
+    c = _bgUrl.get(id);
+  if (c && c.data === data) return c.url;
+  let url = data;
+  try {
+    const comma = data.indexOf(','),
+      bin = atob(data.slice(comma + 1)),
+      bytes = new Uint8Array(bin.length);
+    for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+    url = URL.createObjectURL(new Blob([bytes], { type: data.slice(5, data.indexOf(';')) }));
+  } catch (_) {}
+  if (c && c.url.startsWith('blob:')) URL.revokeObjectURL(c.url);
+  if (_bgUrl.size > 12)
+    _bgUrl.forEach((v, k) => {
+      if (v.url.startsWith('blob:')) URL.revokeObjectURL(v.url);
+      _bgUrl.delete(k);
+    });
+  _bgUrl.set(id, { data, url });
+  return url;
+}
+
 function bgSvg() {
   const bg = curBg();
   if (!bg || !layerOn('bg')) return '';
@@ -21,7 +46,7 @@ function bgSvg() {
       bg.rot || bg.flip
         ? ` transform="${bg.rot ? `rotate(${bg.rot} ${cx} ${cy})` : ''}${bg.flip ? ` translate(${cx} ${cy}) scale(-1 1) translate(${-cx} ${-cy})` : ''}"`
         : '';
-  let s = `<image href="${P.images[bg.img]}" x="${a.x.toFixed(1)}" y="${a.y.toFixed(1)}" width="${(bg.w * view.s).toFixed(1)}" height="${(bg.h * view.s).toFixed(1)}" opacity="${bg.op}" preserveAspectRatio="none" pointer-events="none"${tf}/>`;
+  let s = `<image href="${bgHref(bg.img)}" x="${a.x.toFixed(1)}" y="${a.y.toFixed(1)}" width="${(bg.w * view.s).toFixed(1)}" height="${(bg.h * view.s).toFixed(1)}" opacity="${bg.op}" preserveAspectRatio="none" pointer-events="none"${tf}/>`;
   if (bgMode === 'move')
     s += `<rect x="${a.x}" y="${a.y}" width="${bg.w * view.s}" height="${bg.h * view.s}" fill="none" stroke="var(--accent)" stroke-width="2" stroke-dasharray="8 5" pointer-events="none"${tf}/>`;
   return s;
