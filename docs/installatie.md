@@ -52,6 +52,21 @@ Onder **Installatie → Systeeminhoud** telt de app de waterinhoud op: getekende
 - staat in de warmtepomplijst een `minInhoud` (liter), dan geldt die;
 - anders rekent de app met een vuistregel (standaard 15 liter per kW maximaal vermogen bij +7 °C, aan te passen).
 
+Bij verwarmen gaat het om twee dingen. De warmtepomp moet kunnen ontdooien: dan haalt hij warmte uit het water, en er moet genoeg water zijn om dat te doen zonder dat het te koud wordt. En als het huis minder warmte vraagt dan het kleinste vermogen van de warmtepomp, warmt hij het water op tot hij afslaat. Hoe meer water, hoe langer dat duurt en hoe minder vaak hij aan- en afslaat. De vuistregel van 15 l per kW dekt beide ruwweg af; de opgave van de fabrikant is beter.
+
+#### Systeeminhoud bij koelen
+
+Kan de gekozen warmtepomp koelen (er staan koelgegevens in de lijst), dan kun je **Ik wil ook koelen** aanvinken. Standaard staat dat uit: de eis bij koelen is vaak groter, en wie niet koelt heeft dat grotere schakelvat niet nodig. Aangevinkt staan er twee regels extra: **koelen, droog** en **koelen, condenserend**. Bij koelen hoeft de warmtepomp niet te ontdooien, maar het water mag maar een paar graden schommelen. De app rekent daarom met één kortste looptijd van de compressor op het kleinste koelvermogen. Die koude moet het water kunnen opnemen binnen de toegestane schommeling:
+
+> minimale inhoud (liter) = kleinste koelvermogen (W) × kortste looptijd (uur) ÷ (1,16 Wh per liter per K × schommeling (K))
+
+Water neemt 1,16 Wh op per liter en per graad. Standaard rekent de app met 6 minuten looptijd en 3 K schommeling; beide pas je aan. Een warmtepomp met 2,8 kW als kleinste koelvermogen heeft dan 2800 × 0,1 ÷ (1,16 × 3) = 80 liter nodig. Bij verwarmen mag het water meer schommelen (ongeveer 5 K), daarom is de eis bij koelen vaak groter. Staat in de warmtepomplijst bij `koelen` een eigen `minInhoud`, dan geldt die.
+
+- **Droog koelen** gebeurt met water van ongeveer 18 °C door vloer- of wandverwarming, boven het dauwpunt, zodat er geen condens ontstaat. Alle water telt mee, net als bij verwarmen.
+- **Condenserend koelen** gebeurt met water van ongeveer 7 °C door fancoils, die het condenswater afvoeren. Vloerverwarming en radiatoren moeten dan dicht, anders slaat er vocht op neer. Alleen de leidingen, de fancoils, de warmtepomp en het schakelvat tellen mee.
+
+De eis in liters is voor beide gelijk. Het verschil zit in wat er meetelt: bij condenserend koelen valt het water in de vloer weg, en fancoils bevatten weinig water. Daardoor is een schakelvat daar vaak nodig. Het koelvermogen in de lijst geldt bij 18 °C aanvoer; bij 7 °C is het kleiner, dus voor condenserend koelen is de eis iets lager dan de app aangeeft. Een schakelvat voor koelen moet tegen condens geïsoleerd zijn.
+
 Is de inhoud te klein, dan adviseert de app een schakelvat: dat vergroot de systeeminhoud. Tel in gedachten alleen kringen mee die altijd open staan: thermostaatkranen en ruimteregeling verkleinen de werkelijke inhoud. Een buffervat tussen aanvoer en retour (hydraulische scheiding) is iets anders. Dat heb je nodig als de warmtepomp meer water moet rondpompen dan het afgiftesysteem aankan, of bij extra pompgroepen. Of dat nodig is, volgt uit het debiet (zie [Debiet van de warmtepomp](#debiet-van-de-warmtepomp)), niet uit de inhoud. De waterinhoud van radiatoren is een schatting per meter, per lid (kolomradiatoren) of per kW. Bij een convector loopt er meestal een lus koperbuis van 15 mm door de lamellen, over de lengte min ongeveer 15 cm. Een lus is twee buizen, en een dubbele convector heeft twee lussen (vier buizen). Kies het aantal lussen bij de convector. Bij elk afgifte-element zie je de geschatte inhoud.
 
 <img src="img/systeeminhoud.png" width="360" alt="Systeeminhoud onder Installatie">

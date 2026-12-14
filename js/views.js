@@ -907,6 +907,10 @@ const FIELDS = {
       P.settings.trv = v;
       return true;
     }
+    if (k === 'coolOn') {
+      P.settings.coolOn = el.checked;
+      return true;
+    }
     if (k === 'dhwOn') {
       P.settings.dhwOn = el.checked;
       return true;
@@ -971,6 +975,8 @@ const FIELDS = {
       twRet: [15, 85],
       tMax: [30, 80],
       flow: [0, 5000],
+      coolRun: [1, 30],
+      coolSwing: [0.5, 10],
       stook: [5, 22],
       pEl: [0, 5],
       pGas: [0, 10],
@@ -986,7 +992,7 @@ const FIELDS = {
     };
     if (RANGE[k] && (n < RANGE[k][0] || n > RANGE[k][1])) {
       toast(
-        `Die waarde valt buiten ${RANGE[k][0]} tot ${RANGE[k][1]} ${{ flow: 'l/h', pEl: '€/kWh', pGas: '€/m³', gasFix: '€', etaGas: '', dhwPers: 'personen', dhwKwh: 'kWh', dhwHours: 'uur', dhwVol: 'liter', dhwLossW: 'W', etaTap: '' }[k] ?? '°C'} en is niet overgenomen.`
+        `Die waarde valt buiten ${RANGE[k][0]} tot ${RANGE[k][1]} ${{ flow: 'l/h', coolRun: 'min', coolSwing: 'K', pEl: '€/kWh', pGas: '€/m³', gasFix: '€', etaGas: '', dhwPers: 'personen', dhwKwh: 'kWh', dhwHours: 'uur', dhwVol: 'liter', dhwLossW: 'W', etaTap: '' }[k] ?? '°C'} en is niet overgenomen.`
       );
       return false;
     }

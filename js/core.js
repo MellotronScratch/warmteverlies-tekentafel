@@ -86,6 +86,9 @@ const DEFAULT_SETTINGS = {
   fitPct: 30,
   bufVol: 0,
   minVolL: 15,
+  coolOn: false, // show the system volume for cooling (off: no cooling advice, so nobody buys a big vessel by accident)
+  coolRun: 6, // min: shortest compressor run when cooling (system volume for cooling)
+  coolSwing: 3, // K: how far the water may warm up / cool down around the cooling setpoint
   tMax: 55,
   curvePts: [-10, -5, 0, 5, 10], // °C outside: the points of the user's own heating curve control (2–10)
   ventSys: 'D',
@@ -477,6 +480,7 @@ function normalizeProject(p) {
     else p.settings[k] = +v;
   });
   p.settings.dhwOn = p.settings.dhwOn !== false;
+  p.settings.coolOn = p.settings.coolOn === true;
   if (p.settings.trv === 'heimeier-eclipse') p.settings.trv = 'heimeier-eclipse-150'; // key renamed (11-2026)
   const adv = p.settings.advice || {};
   p.settings.advice = {};

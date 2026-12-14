@@ -165,12 +165,14 @@ function emVolume(em) {
 function systemVolume() {
   const S = P.settings;
   let rad = 0,
-    vv = 0;
+    vv = 0,
+    fan = 0;
   P.rooms.forEach(r =>
     (r.emitters || []).forEach(em => {
       const v = emVolume(em);
       if (em.kind === 'vv') vv += v;
       else rad += v;
+      if (em.kind === 'fan') fan += v;
     })
   );
   // drawn pipes with the vertical pieces to emitters, plus the risers
@@ -180,7 +182,7 @@ function systemVolume() {
       ? N.edges.filter(e => e.pp && !e.pp.from).reduce((a, e) => a + e.L * lpm(e.pp), 0) +
         N.risers.reduce((a, x) => a + x.L * lpm(x.rs), 0)
       : 0;
-  return { pipes, rad, vv, hp: S.hpVol, buf: S.bufVol, total: pipes + rad + vv + S.hpVol + S.bufVol };
+  return { pipes, rad, fan, vv, hp: S.hpVol, buf: S.bufVol, total: pipes + rad + vv + S.hpVol + S.bufVol };
 }
 function pipeCapacity(mat, dn, v = V_OK) {
   const d = ((PIPES[mat] || PIPES.koper).d[dn] || 13) / 1000,
@@ -286,6 +288,16 @@ function viewRiser(rs) {
   <p class="note">Een stijgleiding verbindt de leidingen die op deze plek beginnen, eindigen of langslopen, op alle verdiepingen van <i>Van</i> tot en met <i>Tot en met</i>. Sleep het ↕-teken om hem te verplaatsen: de leidingpunten erop gaan mee.</p>
   <div class="row"><button class="btn danger" data-act="delriser">${tt('Stijgleiding verwijderen')}</button></div>`;
 }
+// Minimum system volume for cooling: one minimal compressor run (smallest cooling power × shortest run time) must fit in
+// the allowed swing of the water temperature. No defrosting, but a much smaller swing than when heating.
+function coolVolume(hp) {
+  const S = P.settings,
+    kp = hp && hp.koelen && Array.isArray(hp.koelen.punten) ? hp.koelen.punten.filter(p => +p.min > 0) : [];
+  if (!kp.length) return null;
+  const pMin = Math.max(...kp.map(p => +p.min)),
+    own = +hp.koelen.minInhoud > 0;
+  return { pMin, own, req: own ? +hp.koelen.minInhoud : (pMin * 1000 * (S.coolRun / 60)) / (1.163 * S.coolSwing) };
+}
 function volumeHtml() {
   if (!hpList) return '';
   const S = P.settings,
@@ -293,20 +305,52 @@ function volumeHtml() {
     hp = hpList.find(h => h.id === hpSel);
   const max7 = hp ? hpAt(hp, 7, 'max') : 0,
     req = hp ? (+hp.minInhoud > 0 ? +hp.minInhoud : S.minVolL * max7) : 0,
-    ok = v.total >= req;
-  const row = (l, x) => `<tr><td>${l}</td><td>${fmt(x, 1)} l</td></tr>`;
-  return `<div class="sec"><h3>${tt('Systeeminhoud')}</h3>
+    cool = hp ? coolVolume(hp) : null,
+    dry = v.total,
+    cond = v.pipes + v.fan + v.hp + v.buf;
+  const row = (l, x) => `<tr><td>${l}</td><td>${fmt(x, 1)} l</td></tr>`,
+    chip = (have, need) =>
+      have >= need
+        ? `<span class="chip ok">✓ voldoende inhoud (${fmt(have, 0)} l)</span>`
+        : `<span class="chip bad">⚠ ${fmt(need - have, 0)} l te weinig: overweeg een schakelvat</span>`,
+    card = (title, have, need, note) =>
+      `<div class="kcard"><div class="kh"><span>${title}</span><b>${fmt(need, 0)} l</b></div><div class="row">${chip(have, need)}</div><span class="note">${note}</span></div>`;
+  let h = `<div class="sec"><h3>${tt('Systeeminhoud')}</h3>
     <div class="tablewrap"><table class="calc"><tbody>${row(tt('Leidingen (getekend, aanvoer + retour)'), v.pipes)}${row(tt('Radiatoren, convectoren en fancoils'), v.rad)}${row(tt('Vloerverwarming (lussen 16×2)'), v.vv)}${row(tt('Warmtepomp'), v.hp)}${v.buf > 0 ? row(tt('Schakelvat'), v.buf) : ''}<tr class="sum"><td>${tt('Totaal')}</td><td>${fmt(v.total, 0)} l</td></tr></tbody></table></div>
-    <div class="fields">${numField('f-s-hpvol', 'set.hpVol', tt('Inhoud warmtepomp'), 'l', S.hpVol, 1)}${numField('f-s-buf', 'set.bufVol', tt('Schakelvat (extra inhoud)'), 'l', S.bufVol, 0)}${numField('f-s-minv', 'set.minVolL', tt('Vuistregel minimaal'), 'l per kW', S.minVolL, 1)}</div>
-    ${
-      hp
-        ? `<div class="kcard"><div class="kh"><span>Nodig voor ${esc(hp.merk)} ${esc(hp.model)}</span><b>${fmt(req, 0)} l</b></div>
-      <div class="row">${ok ? `<span class="chip ok">✓ voldoende inhoud (${fmt(v.total, 0)} l)</span>` : `<span class="chip bad">⚠ ${fmt(req - v.total, 0)} l te weinig: overweeg een schakelvat</span>`}</div>
-      <span class="note">${+hp.minInhoud > 0 ? tt('Minimale inhoud volgens de opgave in de warmtepomplijst.') : `Vuistregel: ${nv(S.minVolL, 1)} l per kW maximaal vermogen bij +7 °C (${fmt(max7, 1)} kW). Kijk in de installatiehandleiding voor de echte eis.`}</span></div>`
-        : '<p class="note">Kies hierboven een warmtepomp om de inhoud te beoordelen.</p>'
-    }
-    <p class="note">Een warmtepomp heeft genoeg water in het systeem nodig om te kunnen ontdooien en niet te vaak aan en uit te gaan. Tel alleen kringen mee die altijd open staan. Hebben radiatoren thermostaatkranen of heeft de vloerverwarming ruimteregeling, dan is de werkelijke inhoud lager. Is de inhoud te klein, dan vergroot een <b>schakelvat</b> de systeeminhoud. Een <b>buffervat</b> tussen aanvoer en retour (hydraulische scheiding) is iets anders: dat heb je nodig als de warmtepomp meer water moet rondpompen dan het afgiftesysteem aankan, of bij meerdere pompgroepen, zoals vloerverwarming met een eigen mengpomp. Dat volgt niet uit de inhoud maar uit het debiet. Overleg het met de installateur.</p>
-    <p class="note">Indicatieve inhoud: paneelradiatoren per meter (bij 600 mm hoog: T11 3 l, T22 5,8 l, T33 8,5 l), kolomradiatoren per lid (staal 0,4 tot 1 l, gietijzer 0,8 tot 1,3 l), andere radiatoren 3,4 l per kW, convectoren een of meer lussen koperbuis 15 mm over de lengte min 15 cm (een lus is twee buizen), fancoils 0,5 l per kW. Aansluitleidingen naar de radiatoren tellen alleen mee als je ze tekent.</p></div>`;
+    <div class="fields">${numField('f-s-hpvol', 'set.hpVol', tt('Inhoud warmtepomp'), 'l', S.hpVol, 1)}${numField('f-s-buf', 'set.bufVol', tt('Schakelvat (extra inhoud)'), 'l', S.bufVol, 0)}${numField('f-s-minv', 'set.minVolL', tt('Vuistregel minimaal'), 'l per kW', S.minVolL, 1)}</div>`;
+  if (!hp) h += '<p class="note">Kies hierboven een warmtepomp om de inhoud te beoordelen.</p>';
+  else {
+    h += card(
+      `${tt('Verwarmen')}: ${esc(hp.merk)} ${esc(hp.model)}`,
+      v.total,
+      req,
+      +hp.minInhoud > 0
+        ? tt('Minimale inhoud volgens de opgave in de warmtepomplijst.')
+        : `Vuistregel: ${nv(S.minVolL, 1)} l per kW maximaal vermogen bij +7 °C (${fmt(max7, 1)} kW). Kijk in de installatiehandleiding voor de echte eis.`
+    );
+    if (cool)
+      h += `<label class="chk"><input type="checkbox" id="f-s-cool" data-f="set.coolOn" ${S.coolOn ? 'checked' : ''}> ${tt('Ik wil ook koelen: laat de inhoud bij koelen zien')}</label>`;
+    if (cool && S.coolOn) {
+      const how = cool.own
+        ? 'Minimale inhoud bij koelen volgens de opgave in de warmtepomplijst.'
+        : `${fmt(cool.pMin, 1)} kW kleinste koelvermogen × ${nv(S.coolRun, 1)} min ÷ (1,16 Wh per liter per K × ${nv(S.coolSwing, 1)} K).`;
+      h += `<div class="fields">${numField('f-s-crun', 'set.coolRun', tt('Kortste looptijd bij koelen'), 'min', S.coolRun, 1)}${numField('f-s-cswing', 'set.coolSwing', tt('Schommeling koelwater'), 'K', S.coolSwing, 1)}</div>`;
+      h += card(tt('Koelen, droog (vloer of wand)'), dry, cool.req, `${how} Telt alles mee, net als bij verwarmen.`);
+      h += card(
+        tt('Koelen, condenserend (fancoils)'),
+        cond,
+        cool.req,
+        `${how} Telt alleen leidingen, fancoils, de warmtepomp en het schakelvat: vloerverwarming en radiatoren gaan dicht, anders slaat er vocht op neer.${v.fan > 0 ? '' : ' <b>Er zijn geen fancoils getekend.</b>'}`
+      );
+      h += `<p class="note">Bij koelen hoeft de warmtepomp niet te ontdooien, maar het water mag maar een paar graden schommelen. Droog koelen gebeurt met water van ongeveer 18 °C: kouder geeft condens op de vloer. Condenserend koelen met fancoils gebeurt met water van ongeveer 7 °C: kouder geeft kans op bevriezing in de warmtewisselaar. Is de koelvraag kleiner dan het kleinste koelvermogen, dan moet het water één looptijd lang de koude opnemen. De eis per kW is voor beide gelijk; het verschil zit in wat meetelt. Het koelvermogen komt uit de lijst (bij ${nv(+hp.koelen.aanvoer || 18, 0)} °C aanvoer). Bij 7 °C is het kleiner, dus de eis voor condenserend koelen is dan iets lager dan hier staat.</p>`;
+    } else if (!cool && S.coolOn)
+      h += `<p class="note">Voor deze warmtepomp staan geen koelgegevens in de lijst, dus de app beoordeelt de inhoud bij koelen niet.</p>`;
+  }
+  return (
+    h +
+    `<p class="note">Een warmtepomp heeft genoeg water in het systeem nodig om te kunnen ontdooien en niet te vaak aan en uit te gaan. Tel alleen kringen mee die altijd open staan. Hebben radiatoren thermostaatkranen of heeft de vloerverwarming ruimteregeling, dan is de werkelijke inhoud lager. Is de inhoud te klein, dan vergroot een <b>schakelvat</b> de systeeminhoud; bij koelen moet dat tegen condens geïsoleerd zijn. Een <b>buffervat</b> tussen aanvoer en retour (hydraulische scheiding) is iets anders: dat heb je nodig als de warmtepomp meer water moet rondpompen dan het afgiftesysteem aankan, of bij meerdere pompgroepen, zoals vloerverwarming met een eigen mengpomp. Dat volgt niet uit de inhoud maar uit het debiet. Overleg het met de installateur.</p>
+    <p class="note">Indicatieve inhoud: paneelradiatoren per meter (bij 600 mm hoog: T11 3 l, T22 5,8 l, T33 8,5 l), kolomradiatoren per lid (staal 0,4 tot 1 l, gietijzer 0,8 tot 1,3 l), andere radiatoren 3,4 l per kW, convectoren een of meer lussen koperbuis 15 mm over de lengte min 15 cm (een lus is twee buizen), fancoils 0,5 l per kW. Aansluitleidingen naar de radiatoren tellen alleen mee als je ze tekent.</p></div>`
+  );
 }
 const V_OK = 0.5, // m/s: above this a visible pipe gives audible flow noise
   V_MAX = 0.8; // m/s: above this a pipe is too small (much pressure drop), also when it is hidden away
