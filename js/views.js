@@ -931,6 +931,10 @@ const FIELDS = {
       P.settings.coolOn = el.checked;
       return true;
     }
+    if (k === 'coolFromVol') {
+      P.settings.coolFromVol = el.checked;
+      return true;
+    }
     if (k === 'dhwOn') {
       P.settings.dhwOn = el.checked;
       return true;

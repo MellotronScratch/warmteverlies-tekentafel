@@ -333,6 +333,8 @@ function coolVolume(hp) {
     own = +hp.koelen.minInhoud > 0;
   return { pMin, own, req: own ? +hp.koelen.minInhoud : (pMin * 1000 * (S.coolRun / 60)) / (1.163 * S.coolSwing) };
 }
+// the other way round: the shortest compressor run (minutes) that a volume (litres) allows at the smallest cooling power (kW)
+const coolRunOf = (vol, pMin, swing) => (pMin > 0 ? (vol * 1.163 * swing * 60) / (pMin * 1000) : 0);
 function volumeHtml() {
   if (!hpList) return '';
   const S = P.settings,
@@ -366,18 +368,44 @@ function volumeHtml() {
     if (cool)
       h += `<label class="chk"><input type="checkbox" id="f-s-cool" data-f="set.coolOn" ${S.coolOn ? 'checked' : ''}> ${tt('Ik wil ook koelen: laat de inhoud bij koelen zien')}</label>`;
     if (cool && S.coolOn) {
-      const how = cool.own
-        ? 'Minimale inhoud bij koelen volgens de opgave in de warmtepomplijst.'
-        : `${fmt(cool.pMin, 1)} kW kleinste koelvermogen × ${nv(S.coolRun, 1)} min ÷ (1,16 Wh per liter per K × ${nv(S.coolSwing, 1)} K).`;
-      h += `<div class="fields">${numField('f-s-crun', 'set.coolRun', tt('Kortste looptijd bij koelen'), 'min', S.coolRun, 1)}${numField('f-s-cswing', 'set.coolSwing', tt('Schommeling koelwater'), 'K', S.coolSwing, 1)}</div>`;
-      h += card(tt('Koelen, droog (vloer of wand)'), dry, cool.req, `${how} Telt alles mee, net als bij verwarmen.`);
-      h += card(
-        tt('Koelen, condenserend (fancoils)'),
-        cond,
-        cool.req,
-        `${how} Telt alleen leidingen, fancoils, de warmtepomp en het schakelvat: vloerverwarming en radiatoren gaan dicht, anders slaat er vocht op neer.${v.fan > 0 ? '' : ' <b>Er zijn geen fancoils getekend.</b>'}`
-      );
-      h += `<p class="note">Bij koelen hoeft de warmtepomp niet te ontdooien, maar het water mag maar een paar graden schommelen. Droog koelen gebeurt met water van ongeveer 18 °C: kouder geeft condens op de vloer. Condenserend koelen met fancoils gebeurt met water van ongeveer 7 °C: kouder geeft kans op bevriezing in de warmtewisselaar. Is de koelvraag kleiner dan het kleinste koelvermogen, dan moet het water één looptijd lang de koude opnemen. De eis per kW is voor beide gelijk; het verschil zit in wat meetelt. Het koelvermogen komt uit de lijst (bij ${nv(+hp.koelen.aanvoer || 18, 0)} °C aanvoer). Bij 7 °C is het kleiner, dus de eis voor condenserend koelen is dan iets lager dan hier staat.</p>`;
+      const fromVol = !!S.coolFromVol,
+        how = cool.own
+          ? 'Minimale inhoud bij koelen volgens de opgave in de warmtepomplijst.'
+          : `${fmt(cool.pMin, 1)} kW kleinste koelvermogen × ${nv(S.coolRun, 1)} min ÷ (1,16 Wh per liter per K × ${nv(S.coolSwing, 1)} K).`,
+        // the other way round: how long the compressor runs at least with the volume there is, and how often it starts at most
+        run = vol => coolRunOf(vol, cool.pMin, S.coolSwing),
+        runTxt = vol => {
+          const t = run(vol);
+          return t > 0
+            ? `${fmt(t, 1)} min kortste looptijd, hooguit ${fmt(60 / (4 * t), 1)} starts per uur`
+            : 'geen inhoud, dus geen looptijd';
+        },
+        runCard = (title, vol, note) =>
+          `<div class="kcard"><div class="kh"><span>${title}</span><b>${fmt(run(vol), 1)} min</b></div><div class="row"><span class="chip">${fmt(vol, 0)} l · ${runTxt(vol)}</span></div><span class="note">${note}</span></div>`;
+      h += `<label class="chk"><input type="checkbox" id="f-s-cfromvol" data-f="set.coolFromVol" ${fromVol ? 'checked' : ''}> ${tt('Looptijd laten volgen uit de systeeminhoud')}</label>`;
+      h += `<div class="fields">${fromVol ? '' : numField('f-s-crun', 'set.coolRun', tt('Kortste looptijd compressor bij koelen'), 'min', S.coolRun, 1)}${numField('f-s-cswing', 'set.coolSwing', tt('Schommeling koelwater'), 'K', S.coolSwing, 1)}</div>`;
+      const dryNote = 'Telt alles mee, net als bij verwarmen.',
+        condNote = `Telt alleen leidingen, fancoils, de warmtepomp en het schakelvat: vloerverwarming en radiatoren gaan dicht, anders slaat er vocht op neer.${v.fan > 0 ? '' : ' <b>Er zijn geen fancoils getekend.</b>'}`;
+      if (fromVol) {
+        const how2 = `Inhoud × 1,16 Wh per liter per K × ${nv(S.coolSwing, 1)} K ÷ ${fmt(cool.pMin, 1)} kW kleinste koelvermogen.`;
+        h += runCard(tt('Koelen, droog (vloer of wand)'), dry, `${how2} ${dryNote}`);
+        h += runCard(tt('Koelen, condenserend (fancoils)'), cond, `${how2} ${condNote}`);
+      } else {
+        h += card(
+          tt('Koelen, droog (vloer of wand)'),
+          dry,
+          cool.req,
+          `${how} Met de inhoud die er nu is: ${runTxt(dry)}. ${dryNote}`
+        );
+        h += card(
+          tt('Koelen, condenserend (fancoils)'),
+          cond,
+          cool.req,
+          `${how} Met de inhoud die er nu is: ${runTxt(cond)}. ${condNote}`
+        );
+      }
+      h += `<p class="note">Bij koelen hoeft de warmtepomp niet te ontdooien, maar het water mag maar een paar graden schommelen. Droog koelen gebeurt met water van ongeveer 18 °C: kouder geeft condens op de vloer. Condenserend koelen met fancoils gebeurt met water van ongeveer 7 °C: kouder geeft kans op bevriezing in de warmtewisselaar. De eis per kW is voor beide gelijk; het verschil zit in wat meetelt. Het koelvermogen komt uit de lijst (bij ${nv(+hp.koelen.aanvoer || 18, 0)} °C aanvoer). Bij 7 °C is het kleiner, dus de eis voor condenserend koelen is dan iets lager dan hier staat.</p>
+        <p class="note"><b>Wat de kortste looptijd betekent.</b> Is de koelvraag groter dan het kleinste koelvermogen, dan draait de warmtepomp gewoon door. Pas als het huis minder koude vraagt, moet hij aan en uit. De looptijd is dan hoe lang de compressor minstens draait voordat het water de toegestane schommeling kouder is geworden; met koelvraag erbij draait hij langer. Daarna staat hij stil tot het huis het water weer zo veel heeft opgewarmd. Aan en uit samen duren het kortst als de koelvraag de helft van het kleinste koelvermogen is: dan vier keer de kortste looptijd. Bij 6 minuten is dat 24 minuten, dus hooguit 2,5 starts per uur, en alleen bij die ene koelvraag. Het is dus een ondergrens, geen streefwaarde. Fabrikanten geven vaak een kortste looptijd of een grootste aantal starts per uur op (bijvoorbeeld 6 per uur); houd die aan. Een langere looptijd geeft rustiger bedrijf, maar vraagt evenredig meer inhoud: 10 minuten geeft hooguit 1,5 starts per uur.</p>`;
     } else if (!cool && S.coolOn)
       h +=
         hp.koelen && Array.isArray(hp.koelen.punten) && hp.koelen.punten.length

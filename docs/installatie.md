@@ -62,6 +62,23 @@ Kan de gekozen warmtepomp koelen (er staan koelgegevens in de lijst), dan kun je
 
 Water neemt 1,16 Wh op per liter en per graad. Standaard rekent de app met 6 minuten looptijd en 3 K schommeling; beide pas je aan. Een warmtepomp met 2,8 kW als kleinste koelvermogen heeft dan 2800 × 0,1 ÷ (1,16 × 3) = 80 liter nodig. Bij verwarmen mag het water meer schommelen (ongeveer 5 K), daarom is de eis bij koelen vaak groter. Staat in de warmtepomplijst bij `koelen` een eigen `minInhoud`, dan geldt die.
 
+**Wat de kortste looptijd betekent.** De looptijd is een ondergrens, geen streefwaarde. Is de koelvraag groter dan het kleinste koelvermogen, dan draait de warmtepomp gewoon door. Pas als het huis minder koude vraagt, moet hij aan en uit:
+
+- De compressor draait tot het water de toegestane schommeling kouder is geworden. Zonder koelvraag duurt dat precies de kortste looptijd, met koelvraag langer.
+- Daarna staat hij stil tot het huis het water weer evenveel heeft opgewarmd.
+
+Aan en uit samen duren het kortst als de koelvraag de helft van het kleinste koelvermogen is: dan vier keer de kortste looptijd. Met 6 minuten is dat 24 minuten, dus hooguit 2,5 starts per uur, en alleen bij die ene koelvraag. Fabrikanten geven vaak een kortste looptijd of een grootste aantal starts per uur op (bijvoorbeeld 6 per uur); houd die aan. Wil je rustiger bedrijf, kies dan een langere looptijd. De inhoud groeit evenredig mee:
+
+| Kortste looptijd | Hooguit starts per uur | Inhoud bij 2,8 kW kleinste koelvermogen en 3 K |
+| --- | --- | --- |
+| 6 minuten | 2,5 | 80 liter |
+| 10 minuten | 1,5 | 134 liter |
+| 15 minuten | 1 | 201 liter |
+
+Onder elke regel staat ook wat de inhoud die er nu is oplevert: de kortste looptijd en het grootste aantal starts per uur. Vink je **Looptijd laten volgen uit de systeeminhoud** aan, dan rekent de app alleen andersom: je geeft geen looptijd op, en de regels tonen de looptijd die bij de getekende inhoud hoort:
+
+> kortste looptijd (uur) = inhoud (liter) × 1,16 Wh per liter per K × schommeling (K) ÷ kleinste koelvermogen (W)
+
 - **Droog koelen** gebeurt met water van ongeveer 18 °C door vloer- of wandverwarming, boven het dauwpunt, zodat er geen condens ontstaat. Alle water telt mee, net als bij verwarmen.
 - **Condenserend koelen** gebeurt met water van ongeveer 7 °C door fancoils, die het condenswater afvoeren. Vloerverwarming en radiatoren moeten dan dicht, anders slaat er vocht op neer. Alleen de leidingen, de fancoils, de warmtepomp en het schakelvat tellen mee.
 

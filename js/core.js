@@ -92,6 +92,7 @@ const DEFAULT_SETTINGS = {
   tCool: 25, // °C inside when cooling
   qInt: 6, // W/m² internal heat (people, appliances, lighting) for the cooling load
   coolRun: 6, // min: shortest compressor run when cooling (system volume for cooling)
+  coolFromVol: false, // true: the shortest run follows from the system volume instead of the other way round
   coolSwing: 3, // K: how far the water may warm up / cool down around the cooling setpoint
   tMax: 55,
   curvePts: [-10, -5, 0, 5, 10], // °C outside: the points of the user's own heating curve control (2–10)
