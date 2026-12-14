@@ -1,5 +1,5 @@
 {
-  "toelichting": "Fancoils (ventilatorconvectoren) voor de Warmtepomp Tekentafel. Per fancoil: merk, model, soort (wand, vloer of plafond) en de bron. 'verwarmen' geeft het verwarmingsvermogen in kW per ventilatorstand bij de opgegeven aanvoer, retour en luchttemperatuur (°C); de app rekent dat om naar de eigen watertemperaturen met exponent n = 1,0. 'koelen' geeft het totale en het voelbare koelvermogen in kW per stand bij de opgegeven water- en luchttemperatuur; de app toont dat ter informatie. Standen heten 'uit' (ventilator uit, alleen stralingswarmte), 'laagst', 'min', 'midden' en 'max'; geef alleen de standen die de fabrikant noemt. Optioneel: 'debiet' (l/h bij verwarmen per stand), 'drukverlies' (kPa bij verwarmen per stand), 'inhoud' (waterinhoud van de warmtewisselaar in liter; zonder dit rekent de app 0,5 liter per kW), 'geluid' (geluidsdruk in dB(A) per stand, zoals de fabrikant die opgeeft) en 'maten' (breedte b, hoogte h en diepte d in mm). Voeg een fancoil toe door een blok te kopiëren en de waarden uit het productblad over te nemen.",
+  "toelichting": "Fancoils (ventilatorconvectoren) voor de Warmtepomp Tekentafel. Per fancoil: merk, model, soort (wand, vloer of plafond) en de bron. 'verwarmen' geeft het verwarmingsvermogen in kW per ventilatorstand bij de opgegeven aanvoer, retour en luchttemperatuur (°C); de app rekent dat om naar de eigen watertemperaturen met exponent n = 1,0. 'koelen' geeft het totale en het voelbare koelvermogen in kW per stand bij de opgegeven water- en luchttemperatuur; de app toont dat ter informatie. Standen heten 'uit' (ventilator uit, alleen stralingswarmte), 'laagst', 'min', 'midden' en 'max'; geef alleen de standen die de fabrikant noemt. Optioneel: 'debiet' (l/h bij verwarmen per stand), 'drukverlies' (kPa bij verwarmen per stand), 'inhoud' (waterinhoud van de warmtewisselaar in liter; zonder dit rekent de app 0,5 liter per kW), 'geluid' (geluidsdruk in dB(A) per stand, zoals de fabrikant die opgeeft) en 'maten' (breedte b, hoogte h en diepte d in mm). Voeg een fancoil toe door een blok te kopiëren en de waarden uit het productblad over te nemen. Optioneel 'besturing': hoe de fancoil te regelen is, per mogelijkheid een korte tekst (uitvoering of bestelcode) en 'bron'. Sleutels: 'opToestel' (bediening op het toestel), 'afstandsbediening' (infrarood), 'wandbediening' (bedrade bediening aan de wand), 'wifi' (app), 'bluetooth', 'modbus', 'knx', '0-10V' (analoge ingang voor de ventilator), 'aanUitContact' (gewone aan/uit-thermostaat), 'standen' (thermostaat met standenschakelaar), 'zomerWinter' (omschakelen tussen verwarmen en koelen) en 'overig'. Staat een mogelijkheid er niet bij, dan noemt de bron haar niet; 'nee' betekent dat de fabrikant zegt dat het niet kan.",
   "fancoils": {
     "innova-sw-400": {
       "merk": "Innova",
@@ -41,6 +41,17 @@
         "b": 927,
         "h": 335,
         "d": 128
+      },
+      "besturing": {
+        "opToestel": "touchscreen op het toestel (uitvoering 0Q00)",
+        "afstandsbediening": "infrarood, meegeleverd bij uitvoering 0Q00",
+        "wandbediening": "touch-wandbediening EDA649II (zwart) of EDB649II (wit), modulerende ventilator, tot 30 toestellen (uitvoering 0P00)",
+        "wifi": "wandbediening met wifi EWG649II (zwart) of EWW649II (wit) (uitvoering 0P00); of de webserver BUTLER PRO",
+        "modbus": "seriële poort (ASCII/RTU) op de wandbediening, voor de webserver BUTLER PRO of domotica",
+        "standen": "uitvoering 0T00: wandthermostaat B3V151II (opbouw) of B3V152II (inbouw) met standenschakelaar, via print B4V642II, of een thermostaat uit de handel",
+        "zomerWinter": "zomer/winterschakelaar op wandthermostaat B3V151II/B3V152II (uitvoering 0T00)",
+        "0-10V": "uitvoering 0V00: analoge ingang 0-10 V",
+        "bron": "Innova, catalogus Filomuro (2021), p. 8–10 (bediening) en p. 24 (modellen en combinaties)."
       }
     },
     "innova-sw-600": {
@@ -83,6 +94,17 @@
         "b": 1127,
         "h": 335,
         "d": 128
+      },
+      "besturing": {
+        "opToestel": "touchscreen op het toestel (uitvoering 0Q00)",
+        "afstandsbediening": "infrarood, meegeleverd bij uitvoering 0Q00",
+        "wandbediening": "touch-wandbediening EDA649II (zwart) of EDB649II (wit), modulerende ventilator, tot 30 toestellen (uitvoering 0P00)",
+        "wifi": "wandbediening met wifi EWG649II (zwart) of EWW649II (wit) (uitvoering 0P00); of de webserver BUTLER PRO",
+        "modbus": "seriële poort (ASCII/RTU) op de wandbediening, voor de webserver BUTLER PRO of domotica",
+        "standen": "uitvoering 0T00: wandthermostaat B3V151II (opbouw) of B3V152II (inbouw) met standenschakelaar, via print B4V642II, of een thermostaat uit de handel",
+        "zomerWinter": "zomer/winterschakelaar op wandthermostaat B3V151II/B3V152II (uitvoering 0T00)",
+        "0-10V": "uitvoering 0V00: analoge ingang 0-10 V",
+        "bron": "Innova, catalogus Filomuro (2021), p. 8–10 (bediening) en p. 24 (modellen en combinaties)."
       }
     },
     "innova-sw-800": {
@@ -125,6 +147,17 @@
         "b": 1327,
         "h": 335,
         "d": 128
+      },
+      "besturing": {
+        "opToestel": "touchscreen op het toestel (uitvoering 0Q00)",
+        "afstandsbediening": "infrarood, meegeleverd bij uitvoering 0Q00",
+        "wandbediening": "touch-wandbediening EDA649II (zwart) of EDB649II (wit), modulerende ventilator, tot 30 toestellen (uitvoering 0P00)",
+        "wifi": "wandbediening met wifi EWG649II (zwart) of EWW649II (wit) (uitvoering 0P00); of de webserver BUTLER PRO",
+        "modbus": "seriële poort (ASCII/RTU) op de wandbediening, voor de webserver BUTLER PRO of domotica",
+        "standen": "uitvoering 0T00: wandthermostaat B3V151II (opbouw) of B3V152II (inbouw) met standenschakelaar, via print B4V642II, of een thermostaat uit de handel",
+        "zomerWinter": "zomer/winterschakelaar op wandthermostaat B3V151II/B3V152II (uitvoering 0T00)",
+        "0-10V": "uitvoering 0V00: analoge ingang 0-10 V",
+        "bron": "Innova, catalogus Filomuro (2021), p. 8–10 (bediening) en p. 24 (modellen en combinaties)."
       }
     },
     "innova-sw-xl-800": {
@@ -167,6 +200,17 @@
         "b": 1327,
         "h": 335,
         "d": 215
+      },
+      "besturing": {
+        "opToestel": "touchscreen op het toestel (uitvoering 0Q00)",
+        "afstandsbediening": "infrarood, meegeleverd bij uitvoering 0Q00",
+        "wandbediening": "touch-wandbediening EDA649II (zwart) of EDB649II (wit), modulerende ventilator, tot 30 toestellen (uitvoering 0P00)",
+        "wifi": "wandbediening met wifi EWG649II (zwart) of EWW649II (wit) (uitvoering 0P00); of de webserver BUTLER PRO",
+        "modbus": "seriële poort (ASCII/RTU) op de wandbediening, voor de webserver BUTLER PRO of domotica",
+        "standen": "uitvoering 0T00: wandthermostaat B3V151II (opbouw) of B3V152II (inbouw) met standenschakelaar, via print B4V642II, of een thermostaat uit de handel",
+        "zomerWinter": "zomer/winterschakelaar op wandthermostaat B3V151II/B3V152II (uitvoering 0T00)",
+        "0-10V": "uitvoering 0V00: analoge ingang 0-10 V",
+        "bron": "Innova, catalogus Filomuro (2021), p. 8–10 (bediening) en p. 24 (modellen en combinaties)."
       }
     },
     "panasonic-p-fmm10": {
@@ -218,6 +262,15 @@
         "b": 815,
         "h": 335,
         "d": 128
+      },
+      "besturing": {
+        "opToestel": "display op het toestel, met Modbus of ingebouwde wifi (uitvoering Q)",
+        "afstandsbediening": "draadloze infraroodbediening (uitvoering Q)",
+        "wandbediening": "PCZ-EEB749 (met Modbus) of PCZ-EFB749 (met wifi) (uitvoering R)",
+        "wifi": "wandbediening PCZ-EFB749, of het display op het toestel met wifi",
+        "modbus": "wandbediening PCZ-EEB749, of het display op het toestel met Modbus",
+        "0-10V": "print voor analoge sturing 0-10 V (uitvoering V, bijv. P-FMM10SC-V0E)",
+        "bron": "Panasonic, Aquarea-catalogus 2025, Aquarea Air Smart fan coil wall-mounted (configuraties en Control options)."
       }
     },
     "panasonic-p-fmm15": {
@@ -269,6 +322,15 @@
         "b": 1015,
         "h": 335,
         "d": 128
+      },
+      "besturing": {
+        "opToestel": "display op het toestel, met Modbus of ingebouwde wifi (uitvoering Q)",
+        "afstandsbediening": "draadloze infraroodbediening (uitvoering Q)",
+        "wandbediening": "PCZ-EEB749 (met Modbus) of PCZ-EFB749 (met wifi) (uitvoering R)",
+        "wifi": "wandbediening PCZ-EFB749, of het display op het toestel met wifi",
+        "modbus": "wandbediening PCZ-EEB749, of het display op het toestel met Modbus",
+        "0-10V": "print voor analoge sturing 0-10 V (uitvoering V, bijv. P-FMM10SC-V0E)",
+        "bron": "Panasonic, Aquarea-catalogus 2025, Aquarea Air Smart fan coil wall-mounted (configuraties en Control options)."
       }
     },
     "panasonic-p-fmm20": {
@@ -320,6 +382,15 @@
         "b": 1215,
         "h": 335,
         "d": 128
+      },
+      "besturing": {
+        "opToestel": "display op het toestel, met Modbus of ingebouwde wifi (uitvoering Q)",
+        "afstandsbediening": "draadloze infraroodbediening (uitvoering Q)",
+        "wandbediening": "PCZ-EEB749 (met Modbus) of PCZ-EFB749 (met wifi) (uitvoering R)",
+        "wifi": "wandbediening PCZ-EFB749, of het display op het toestel met wifi",
+        "modbus": "wandbediening PCZ-EEB749, of het display op het toestel met Modbus",
+        "0-10V": "print voor analoge sturing 0-10 V (uitvoering V, bijv. P-FMM10SC-V0E)",
+        "bron": "Panasonic, Aquarea-catalogus 2025, Aquarea Air Smart fan coil wall-mounted (configuraties en Control options)."
       }
     },
     "panasonic-p-fmm40": {
@@ -371,6 +442,15 @@
         "b": 1215,
         "h": 335,
         "d": 215
+      },
+      "besturing": {
+        "opToestel": "display op het toestel, met Modbus of ingebouwde wifi (uitvoering Q)",
+        "afstandsbediening": "draadloze infraroodbediening (uitvoering Q)",
+        "wandbediening": "PCZ-EEB749 (met Modbus) of PCZ-EFB749 (met wifi) (uitvoering R)",
+        "wifi": "wandbediening PCZ-EFB749, of het display op het toestel met wifi",
+        "modbus": "wandbediening PCZ-EEB749, of het display op het toestel met Modbus",
+        "0-10V": "print voor analoge sturing 0-10 V (uitvoering V, bijv. P-FMM10SC-V0E)",
+        "bron": "Panasonic, Aquarea-catalogus 2025, Aquarea Air Smart fan coil wall-mounted (configuraties en Control options)."
       }
     },
     "panasonic-p-fal10": {
@@ -422,6 +502,14 @@
         "b": 680,
         "h": 580,
         "d": 119
+      },
+      "besturing": {
+        "opToestel": "display op het toestel (uitvoering HLE), of los: PCZ-ECA844 (met Modbus) of PCZ-EWA844 (met wifi)",
+        "wandbediening": "print PCZ-ESE845 met wandbediening PCZ-EEB749 (Modbus) of PCZ-EFB749 (wifi)",
+        "wifi": "PCZ-EWA844 op het toestel of wandbediening PCZ-EFB749",
+        "modbus": "PCZ-ECA844 op het toestel of wandbediening PCZ-EEB749",
+        "0-10V": "print voor analoge sturing PCZ-B10842",
+        "bron": "Panasonic, Aquarea-catalogus 2025, Aquarea Air Smart fan coil floor standing (configuraties en Control options)."
       }
     },
     "panasonic-p-fal20": {
@@ -473,6 +561,14 @@
         "b": 880,
         "h": 580,
         "d": 119
+      },
+      "besturing": {
+        "opToestel": "display op het toestel (uitvoering HLE), of los: PCZ-ECA844 (met Modbus) of PCZ-EWA844 (met wifi)",
+        "wandbediening": "print PCZ-ESE845 met wandbediening PCZ-EEB749 (Modbus) of PCZ-EFB749 (wifi)",
+        "wifi": "PCZ-EWA844 op het toestel of wandbediening PCZ-EFB749",
+        "modbus": "PCZ-ECA844 op het toestel of wandbediening PCZ-EEB749",
+        "0-10V": "print voor analoge sturing PCZ-B10842",
+        "bron": "Panasonic, Aquarea-catalogus 2025, Aquarea Air Smart fan coil floor standing (configuraties en Control options)."
       }
     },
     "panasonic-p-fal30": {
@@ -524,6 +620,14 @@
         "b": 1080,
         "h": 580,
         "d": 119
+      },
+      "besturing": {
+        "opToestel": "display op het toestel (uitvoering HLE), of los: PCZ-ECA844 (met Modbus) of PCZ-EWA844 (met wifi)",
+        "wandbediening": "print PCZ-ESE845 met wandbediening PCZ-EEB749 (Modbus) of PCZ-EFB749 (wifi)",
+        "wifi": "PCZ-EWA844 op het toestel of wandbediening PCZ-EFB749",
+        "modbus": "PCZ-ECA844 op het toestel of wandbediening PCZ-EEB749",
+        "0-10V": "print voor analoge sturing PCZ-B10842",
+        "bron": "Panasonic, Aquarea-catalogus 2025, Aquarea Air Smart fan coil floor standing (configuraties en Control options)."
       }
     },
     "panasonic-p-fal35": {
@@ -575,6 +679,14 @@
         "b": 1280,
         "h": 580,
         "d": 119
+      },
+      "besturing": {
+        "opToestel": "display op het toestel (uitvoering HLE), of los: PCZ-ECA844 (met Modbus) of PCZ-EWA844 (met wifi)",
+        "wandbediening": "print PCZ-ESE845 met wandbediening PCZ-EEB749 (Modbus) of PCZ-EFB749 (wifi)",
+        "wifi": "PCZ-EWA844 op het toestel of wandbediening PCZ-EFB749",
+        "modbus": "PCZ-ECA844 op het toestel of wandbediening PCZ-EEB749",
+        "0-10V": "print voor analoge sturing PCZ-B10842",
+        "bron": "Panasonic, Aquarea-catalogus 2025, Aquarea Air Smart fan coil floor standing (configuraties en Control options)."
       }
     },
     "panasonic-p-fal40": {
@@ -616,6 +728,14 @@
         "b": 1480,
         "h": 580,
         "d": 119
+      },
+      "besturing": {
+        "opToestel": "display op het toestel (uitvoering HLE), of los: PCZ-ECA844 (met Modbus) of PCZ-EWA844 (met wifi)",
+        "wandbediening": "print PCZ-ESE845 met wandbediening PCZ-EEB749 (Modbus) of PCZ-EFB749 (wifi)",
+        "wifi": "PCZ-EWA844 op het toestel of wandbediening PCZ-EFB749",
+        "modbus": "PCZ-ECA844 op het toestel of wandbediening PCZ-EEB749",
+        "0-10V": "print voor analoge sturing PCZ-B10842",
+        "bron": "Panasonic, Aquarea-catalogus 2025, Aquarea Air Smart fan coil floor standing (configuraties en Control options)."
       }
     },
     "panasonic-paw-aair-200": {
@@ -660,6 +780,10 @@
         "b": 735,
         "h": 576,
         "d": 129
+      },
+      "besturing": {
+        "opToestel": "touchscreen-thermostaat op het toestel, ventilator modulerend (PI-regeling); 3-wegventiel meegeleverd",
+        "bron": "Panasonic, productblad Aquarea Air (2014). Andere aansluitingen staan er niet in."
       }
     },
     "panasonic-paw-aair-700": {
@@ -704,6 +828,10 @@
         "b": 935,
         "h": 579,
         "d": 129
+      },
+      "besturing": {
+        "opToestel": "touchscreen-thermostaat op het toestel, ventilator modulerend (PI-regeling); 3-wegventiel meegeleverd",
+        "bron": "Panasonic, productblad Aquarea Air (2014). Andere aansluitingen staan er niet in."
       }
     },
     "panasonic-paw-aair-900": {
@@ -748,6 +876,10 @@
         "b": 1135,
         "h": 579,
         "d": 129
+      },
+      "besturing": {
+        "opToestel": "touchscreen-thermostaat op het toestel, ventilator modulerend (PI-regeling); 3-wegventiel meegeleverd",
+        "bron": "Panasonic, productblad Aquarea Air (2014). Andere aansluitingen staan er niet in."
       }
     },
     "innova-airleaf-sl-200": {
@@ -790,6 +922,17 @@
         "b": 735,
         "h": 579,
         "d": 129
+      },
+      "besturing": {
+        "opToestel": "Smart Touch-bediening E4T643II of vaste 4-standenbediening E2T543II op het toestel",
+        "wandbediening": "wandbediening EEA649II of EFA649II met print ESE645II: PI-regeling, touch, modulerende ventilator, tot 30 toestellen",
+        "modbus": "RS485-Modbuspoort op de wandbediening EEA649II/EFA649II, voor de webserver BUTLER of een gebouwbeheersysteem",
+        "wifi": "via de webserver BUTLER (BUTLER PRO of BUTLER TOUCH), bediening met smartphone, tablet of computer",
+        "aanUitContact": "print B3V137II: thermostaat met één contact, standenschakelaar op het toestel (zonder temperatuurvoeler)",
+        "standen": "print B4V642II: standaard wandthermostaat met standenschakelaar, bijv. B3V151II",
+        "zomerWinter": "seizoensschakelaar op de elektromechanische wandthermostaat (bij print B4V642II)",
+        "0-10V": "print B10642II: analoge ingang 0-10 V (zonder temperatuurvoeler)",
+        "bron": "Innova, catalogus AirLeaf 2026 (EN), bedieningen en BUTLER."
       }
     },
     "innova-airleaf-sl-400": {
@@ -832,6 +975,17 @@
         "b": 935,
         "h": 579,
         "d": 129
+      },
+      "besturing": {
+        "opToestel": "Smart Touch-bediening E4T643II of vaste 4-standenbediening E2T543II op het toestel",
+        "wandbediening": "wandbediening EEA649II of EFA649II met print ESE645II: PI-regeling, touch, modulerende ventilator, tot 30 toestellen",
+        "modbus": "RS485-Modbuspoort op de wandbediening EEA649II/EFA649II, voor de webserver BUTLER of een gebouwbeheersysteem",
+        "wifi": "via de webserver BUTLER (BUTLER PRO of BUTLER TOUCH), bediening met smartphone, tablet of computer",
+        "aanUitContact": "print B3V137II: thermostaat met één contact, standenschakelaar op het toestel (zonder temperatuurvoeler)",
+        "standen": "print B4V642II: standaard wandthermostaat met standenschakelaar, bijv. B3V151II",
+        "zomerWinter": "seizoensschakelaar op de elektromechanische wandthermostaat (bij print B4V642II)",
+        "0-10V": "print B10642II: analoge ingang 0-10 V (zonder temperatuurvoeler)",
+        "bron": "Innova, catalogus AirLeaf 2026 (EN), bedieningen en BUTLER."
       }
     },
     "innova-airleaf-sl-600": {
@@ -874,6 +1028,17 @@
         "b": 1135,
         "h": 579,
         "d": 129
+      },
+      "besturing": {
+        "opToestel": "Smart Touch-bediening E4T643II of vaste 4-standenbediening E2T543II op het toestel",
+        "wandbediening": "wandbediening EEA649II of EFA649II met print ESE645II: PI-regeling, touch, modulerende ventilator, tot 30 toestellen",
+        "modbus": "RS485-Modbuspoort op de wandbediening EEA649II/EFA649II, voor de webserver BUTLER of een gebouwbeheersysteem",
+        "wifi": "via de webserver BUTLER (BUTLER PRO of BUTLER TOUCH), bediening met smartphone, tablet of computer",
+        "aanUitContact": "print B3V137II: thermostaat met één contact, standenschakelaar op het toestel (zonder temperatuurvoeler)",
+        "standen": "print B4V642II: standaard wandthermostaat met standenschakelaar, bijv. B3V151II",
+        "zomerWinter": "seizoensschakelaar op de elektromechanische wandthermostaat (bij print B4V642II)",
+        "0-10V": "print B10642II: analoge ingang 0-10 V (zonder temperatuurvoeler)",
+        "bron": "Innova, catalogus AirLeaf 2026 (EN), bedieningen en BUTLER."
       }
     },
     "innova-airleaf-sl-800": {
@@ -916,6 +1081,17 @@
         "b": 1335,
         "h": 579,
         "d": 129
+      },
+      "besturing": {
+        "opToestel": "Smart Touch-bediening E4T643II of vaste 4-standenbediening E2T543II op het toestel",
+        "wandbediening": "wandbediening EEA649II of EFA649II met print ESE645II: PI-regeling, touch, modulerende ventilator, tot 30 toestellen",
+        "modbus": "RS485-Modbuspoort op de wandbediening EEA649II/EFA649II, voor de webserver BUTLER of een gebouwbeheersysteem",
+        "wifi": "via de webserver BUTLER (BUTLER PRO of BUTLER TOUCH), bediening met smartphone, tablet of computer",
+        "aanUitContact": "print B3V137II: thermostaat met één contact, standenschakelaar op het toestel (zonder temperatuurvoeler)",
+        "standen": "print B4V642II: standaard wandthermostaat met standenschakelaar, bijv. B3V151II",
+        "zomerWinter": "seizoensschakelaar op de elektromechanische wandthermostaat (bij print B4V642II)",
+        "0-10V": "print B10642II: analoge ingang 0-10 V (zonder temperatuurvoeler)",
+        "bron": "Innova, catalogus AirLeaf 2026 (EN), bedieningen en BUTLER."
       }
     },
     "innova-airleaf-sl-1000": {
@@ -958,6 +1134,17 @@
         "b": 1535,
         "h": 579,
         "d": 129
+      },
+      "besturing": {
+        "opToestel": "Smart Touch-bediening E4T643II of vaste 4-standenbediening E2T543II op het toestel",
+        "wandbediening": "wandbediening EEA649II of EFA649II met print ESE645II: PI-regeling, touch, modulerende ventilator, tot 30 toestellen",
+        "modbus": "RS485-Modbuspoort op de wandbediening EEA649II/EFA649II, voor de webserver BUTLER of een gebouwbeheersysteem",
+        "wifi": "via de webserver BUTLER (BUTLER PRO of BUTLER TOUCH), bediening met smartphone, tablet of computer",
+        "aanUitContact": "print B3V137II: thermostaat met één contact, standenschakelaar op het toestel (zonder temperatuurvoeler)",
+        "standen": "print B4V642II: standaard wandthermostaat met standenschakelaar, bijv. B3V151II",
+        "zomerWinter": "seizoensschakelaar op de elektromechanische wandthermostaat (bij print B4V642II)",
+        "0-10V": "print B10642II: analoge ingang 0-10 V (zonder temperatuurvoeler)",
+        "bron": "Innova, catalogus AirLeaf 2026 (EN), bedieningen en BUTLER."
       }
     },
     "innova-airleaf-sls-200": {
@@ -1000,6 +1187,17 @@
         "b": 735,
         "h": 379,
         "d": 129
+      },
+      "besturing": {
+        "opToestel": "Smart Touch-bediening E4T643II of vaste 4-standenbediening E2T543II op het toestel",
+        "wandbediening": "wandbediening EEA649II of EFA649II met print ESE645II: PI-regeling, touch, modulerende ventilator, tot 30 toestellen",
+        "modbus": "RS485-Modbuspoort op de wandbediening EEA649II/EFA649II, voor de webserver BUTLER of een gebouwbeheersysteem",
+        "wifi": "via de webserver BUTLER (BUTLER PRO of BUTLER TOUCH), bediening met smartphone, tablet of computer",
+        "aanUitContact": "print B3V137II: thermostaat met één contact, standenschakelaar op het toestel (zonder temperatuurvoeler)",
+        "standen": "print B4V642II: standaard wandthermostaat met standenschakelaar, bijv. B3V151II",
+        "zomerWinter": "seizoensschakelaar op de elektromechanische wandthermostaat (bij print B4V642II)",
+        "0-10V": "print B10642II: analoge ingang 0-10 V (zonder temperatuurvoeler)",
+        "bron": "Innova, catalogus AirLeaf 2026 (EN), bedieningen en BUTLER."
       }
     },
     "innova-airleaf-sls-400": {
@@ -1042,6 +1240,17 @@
         "b": 935,
         "h": 379,
         "d": 129
+      },
+      "besturing": {
+        "opToestel": "Smart Touch-bediening E4T643II of vaste 4-standenbediening E2T543II op het toestel",
+        "wandbediening": "wandbediening EEA649II of EFA649II met print ESE645II: PI-regeling, touch, modulerende ventilator, tot 30 toestellen",
+        "modbus": "RS485-Modbuspoort op de wandbediening EEA649II/EFA649II, voor de webserver BUTLER of een gebouwbeheersysteem",
+        "wifi": "via de webserver BUTLER (BUTLER PRO of BUTLER TOUCH), bediening met smartphone, tablet of computer",
+        "aanUitContact": "print B3V137II: thermostaat met één contact, standenschakelaar op het toestel (zonder temperatuurvoeler)",
+        "standen": "print B4V642II: standaard wandthermostaat met standenschakelaar, bijv. B3V151II",
+        "zomerWinter": "seizoensschakelaar op de elektromechanische wandthermostaat (bij print B4V642II)",
+        "0-10V": "print B10642II: analoge ingang 0-10 V (zonder temperatuurvoeler)",
+        "bron": "Innova, catalogus AirLeaf 2026 (EN), bedieningen en BUTLER."
       }
     },
     "innova-airleaf-sls-600": {
@@ -1084,6 +1293,17 @@
         "b": 1135,
         "h": 379,
         "d": 129
+      },
+      "besturing": {
+        "opToestel": "Smart Touch-bediening E4T643II of vaste 4-standenbediening E2T543II op het toestel",
+        "wandbediening": "wandbediening EEA649II of EFA649II met print ESE645II: PI-regeling, touch, modulerende ventilator, tot 30 toestellen",
+        "modbus": "RS485-Modbuspoort op de wandbediening EEA649II/EFA649II, voor de webserver BUTLER of een gebouwbeheersysteem",
+        "wifi": "via de webserver BUTLER (BUTLER PRO of BUTLER TOUCH), bediening met smartphone, tablet of computer",
+        "aanUitContact": "print B3V137II: thermostaat met één contact, standenschakelaar op het toestel (zonder temperatuurvoeler)",
+        "standen": "print B4V642II: standaard wandthermostaat met standenschakelaar, bijv. B3V151II",
+        "zomerWinter": "seizoensschakelaar op de elektromechanische wandthermostaat (bij print B4V642II)",
+        "0-10V": "print B10642II: analoge ingang 0-10 V (zonder temperatuurvoeler)",
+        "bron": "Innova, catalogus AirLeaf 2026 (EN), bedieningen en BUTLER."
       }
     },
     "innova-airleaf-sls-800": {
@@ -1126,6 +1346,17 @@
         "b": 1335,
         "h": 379,
         "d": 129
+      },
+      "besturing": {
+        "opToestel": "Smart Touch-bediening E4T643II of vaste 4-standenbediening E2T543II op het toestel",
+        "wandbediening": "wandbediening EEA649II of EFA649II met print ESE645II: PI-regeling, touch, modulerende ventilator, tot 30 toestellen",
+        "modbus": "RS485-Modbuspoort op de wandbediening EEA649II/EFA649II, voor de webserver BUTLER of een gebouwbeheersysteem",
+        "wifi": "via de webserver BUTLER (BUTLER PRO of BUTLER TOUCH), bediening met smartphone, tablet of computer",
+        "aanUitContact": "print B3V137II: thermostaat met één contact, standenschakelaar op het toestel (zonder temperatuurvoeler)",
+        "standen": "print B4V642II: standaard wandthermostaat met standenschakelaar, bijv. B3V151II",
+        "zomerWinter": "seizoensschakelaar op de elektromechanische wandthermostaat (bij print B4V642II)",
+        "0-10V": "print B10642II: analoge ingang 0-10 V (zonder temperatuurvoeler)",
+        "bron": "Innova, catalogus AirLeaf 2026 (EN), bedieningen en BUTLER."
       }
     },
     "innova-airleaf-sls-1000": {
@@ -1168,6 +1399,17 @@
         "b": 1535,
         "h": 379,
         "d": 129
+      },
+      "besturing": {
+        "opToestel": "Smart Touch-bediening E4T643II of vaste 4-standenbediening E2T543II op het toestel",
+        "wandbediening": "wandbediening EEA649II of EFA649II met print ESE645II: PI-regeling, touch, modulerende ventilator, tot 30 toestellen",
+        "modbus": "RS485-Modbuspoort op de wandbediening EEA649II/EFA649II, voor de webserver BUTLER of een gebouwbeheersysteem",
+        "wifi": "via de webserver BUTLER (BUTLER PRO of BUTLER TOUCH), bediening met smartphone, tablet of computer",
+        "aanUitContact": "print B3V137II: thermostaat met één contact, standenschakelaar op het toestel (zonder temperatuurvoeler)",
+        "standen": "print B4V642II: standaard wandthermostaat met standenschakelaar, bijv. B3V151II",
+        "zomerWinter": "seizoensschakelaar op de elektromechanische wandthermostaat (bij print B4V642II)",
+        "0-10V": "print B10642II: analoge ingang 0-10 V (zonder temperatuurvoeler)",
+        "bron": "Innova, catalogus AirLeaf 2026 (EN), bedieningen en BUTLER."
       }
     },
     "vaillant-va2-015-cn": {
@@ -1217,6 +1459,13 @@
         "b": 790,
         "h": 495,
         "d": 200
+      },
+      "besturing": {
+        "wandbediening": "bedrade regelaar op aansluiting CN20 van de print",
+        "modbus": "Modbus-adres 1–64 in te stellen met S4 en ENC1, zodat meerdere toestellen samen te regelen zijn",
+        "aanUitContact": "extern aan/uit-contact",
+        "overig": "aansluitingen voor externe sturing (toebehoren) en voor een alarmlampje",
+        "bron": "Vaillant, installatie- en onderhoudshandleiding aroVAIR pro VA 2 CN (0020298212_04), elektrische aansluiting, 6.3 Modbus-adres en aansluitschema."
       }
     },
     "vaillant-va2-035-cn": {
@@ -1266,6 +1515,13 @@
         "b": 1240,
         "h": 495,
         "d": 200
+      },
+      "besturing": {
+        "wandbediening": "bedrade regelaar op aansluiting CN20 van de print",
+        "modbus": "Modbus-adres 1–64 in te stellen met S4 en ENC1, zodat meerdere toestellen samen te regelen zijn",
+        "aanUitContact": "extern aan/uit-contact",
+        "overig": "aansluitingen voor externe sturing (toebehoren) en voor een alarmlampje",
+        "bron": "Vaillant, installatie- en onderhoudshandleiding aroVAIR pro VA 2 CN (0020298212_04), elektrische aansluiting, 6.3 Modbus-adres en aansluitschema."
       }
     },
     "vaillant-va2-045-cn": {
@@ -1315,6 +1571,13 @@
         "b": 1240,
         "h": 495,
         "d": 200
+      },
+      "besturing": {
+        "wandbediening": "bedrade regelaar op aansluiting CN20 van de print",
+        "modbus": "Modbus-adres 1–64 in te stellen met S4 en ENC1, zodat meerdere toestellen samen te regelen zijn",
+        "aanUitContact": "extern aan/uit-contact",
+        "overig": "aansluitingen voor externe sturing (toebehoren) en voor een alarmlampje",
+        "bron": "Vaillant, installatie- en onderhoudshandleiding aroVAIR pro VA 2 CN (0020298212_04), elektrische aansluiting, 6.3 Modbus-adres en aansluitschema."
       }
     },
     "vaillant-va2-070-cn": {
@@ -1364,6 +1627,13 @@
         "b": 1360,
         "h": 591,
         "d": 200
+      },
+      "besturing": {
+        "wandbediening": "bedrade regelaar op aansluiting CN20 van de print",
+        "modbus": "Modbus-adres 1–64 in te stellen met S4 en ENC1, zodat meerdere toestellen samen te regelen zijn",
+        "aanUitContact": "extern aan/uit-contact",
+        "overig": "aansluitingen voor externe sturing (toebehoren) en voor een alarmlampje",
+        "bron": "Vaillant, installatie- en onderhoudshandleiding aroVAIR pro VA 2 CN (0020298212_04), elektrische aansluiting, 6.3 Modbus-adres en aansluitschema."
       }
     },
     "vaillant-va1-015-csn": {
@@ -1413,6 +1683,10 @@
         "b": 840,
         "h": 580,
         "d": 126
+      },
+      "besturing": {
+        "opToestel": "thermostaat met display en toetsen op het toestel: koelen, verwarmen, ventileren, nachtstand, automatische ventilatorstand",
+        "bron": "Vaillant, gebruiksaanwijzing aroVAIR plus VA 1-015/025 CSN (8000028160_00, 2024). De installatiehandleiding met de aansluitingen hebben we niet gevonden."
       }
     },
     "vaillant-va1-025-csn": {
@@ -1462,6 +1736,10 @@
         "b": 1040,
         "h": 580,
         "d": 126
+      },
+      "besturing": {
+        "opToestel": "thermostaat met display en toetsen op het toestel: koelen, verwarmen, ventileren, nachtstand, automatische ventilatorstand",
+        "bron": "Vaillant, gebruiksaanwijzing aroVAIR plus VA 1-015/025 CSN (8000028160_00, 2024). De installatiehandleiding met de aansluitingen hebben we niet gevonden."
       }
     },
     "daikin-fwxv10": {
@@ -1513,6 +1791,13 @@
         "b": 999,
         "h": 601,
         "d": 135
+      },
+      "besturing": {
+        "opToestel": "EKRTCTRL1: Smart Touch met thermostaat en modulerende ventilator (PID); EKRTCTRL2: Smart Touch met thermostaat en 4 standen",
+        "wandbediening": "lcd-wandbediening EKWHCTRL1 met temperatuurvoeler, samen met print EKWHCTRL0 in het toestel",
+        "aanUitContact": "print EKPCBO: aan/uit met een externe thermostaat, 4-standenschakelaar op het toestel",
+        "afstandsbediening": "nee",
+        "bron": "Daikin, productcatalogus Daikin Altherma HPC (ECPEN20-793): Controls en optielijst."
       }
     },
     "daikin-fwxv15": {
@@ -1564,6 +1849,13 @@
         "b": 1199,
         "h": 601,
         "d": 135
+      },
+      "besturing": {
+        "opToestel": "EKRTCTRL1: Smart Touch met thermostaat en modulerende ventilator (PID); EKRTCTRL2: Smart Touch met thermostaat en 4 standen",
+        "wandbediening": "lcd-wandbediening EKWHCTRL1 met temperatuurvoeler, samen met print EKWHCTRL0 in het toestel",
+        "aanUitContact": "print EKPCBO: aan/uit met een externe thermostaat, 4-standenschakelaar op het toestel",
+        "afstandsbediening": "nee",
+        "bron": "Daikin, productcatalogus Daikin Altherma HPC (ECPEN20-793): Controls en optielijst."
       }
     },
     "daikin-fwxv20": {
@@ -1615,6 +1907,13 @@
         "b": 1399,
         "h": 601,
         "d": 135
+      },
+      "besturing": {
+        "opToestel": "EKRTCTRL1: Smart Touch met thermostaat en modulerende ventilator (PID); EKRTCTRL2: Smart Touch met thermostaat en 4 standen",
+        "wandbediening": "lcd-wandbediening EKWHCTRL1 met temperatuurvoeler, samen met print EKWHCTRL0 in het toestel",
+        "aanUitContact": "print EKPCBO: aan/uit met een externe thermostaat, 4-standenschakelaar op het toestel",
+        "afstandsbediening": "nee",
+        "bron": "Daikin, productcatalogus Daikin Altherma HPC (ECPEN20-793): Controls en optielijst."
       }
     },
     "sabiana-fly-ecm-0": {
@@ -1662,6 +1961,15 @@
         "b": 880,
         "h": 322,
         "d": 212
+      },
+      "besturing": {
+        "afstandsbediening": "infrarood, meegeleverd bij uitvoering TA en TS",
+        "wandbediening": "T-MB2 (uitvoering MBA), of KNX-thermostaat WM-KNX",
+        "wifi": "app Sabiana WiFi (uitvoering TA; bij MBA met ontvangerprint RS-F, of via de T-MB2)",
+        "bluetooth": "app Sabiana BLE",
+        "modbus": "Modbus RTU (RS485): uitvoering MBA en TS, bij TA met kit 9025304; master/slave tot 20 toestellen",
+        "knx": "thermostaat WM-KNX met voedingseenheid UP-KNX (niet bij de uitvoeringen TA, TS en MBA)",
+        "bron": "Sabiana, technische documentatie Carisma Fly / Fly-ECM (0125, EN), p. 30–34."
       }
     },
     "sabiana-fly-ecm-1": {
@@ -1709,6 +2017,15 @@
         "b": 880,
         "h": 322,
         "d": 212
+      },
+      "besturing": {
+        "afstandsbediening": "infrarood, meegeleverd bij uitvoering TA en TS",
+        "wandbediening": "T-MB2 (uitvoering MBA), of KNX-thermostaat WM-KNX",
+        "wifi": "app Sabiana WiFi (uitvoering TA; bij MBA met ontvangerprint RS-F, of via de T-MB2)",
+        "bluetooth": "app Sabiana BLE",
+        "modbus": "Modbus RTU (RS485): uitvoering MBA en TS, bij TA met kit 9025304; master/slave tot 20 toestellen",
+        "knx": "thermostaat WM-KNX met voedingseenheid UP-KNX (niet bij de uitvoeringen TA, TS en MBA)",
+        "bron": "Sabiana, technische documentatie Carisma Fly / Fly-ECM (0125, EN), p. 30–34."
       }
     },
     "sabiana-fly-ecm-2": {
@@ -1756,6 +2073,15 @@
         "b": 880,
         "h": 322,
         "d": 212
+      },
+      "besturing": {
+        "afstandsbediening": "infrarood, meegeleverd bij uitvoering TA en TS",
+        "wandbediening": "T-MB2 (uitvoering MBA), of KNX-thermostaat WM-KNX",
+        "wifi": "app Sabiana WiFi (uitvoering TA; bij MBA met ontvangerprint RS-F, of via de T-MB2)",
+        "bluetooth": "app Sabiana BLE",
+        "modbus": "Modbus RTU (RS485): uitvoering MBA en TS, bij TA met kit 9025304; master/slave tot 20 toestellen",
+        "knx": "thermostaat WM-KNX met voedingseenheid UP-KNX (niet bij de uitvoeringen TA, TS en MBA)",
+        "bron": "Sabiana, technische documentatie Carisma Fly / Fly-ECM (0125, EN), p. 30–34."
       }
     },
     "sabiana-fly-ecm-3": {
@@ -1803,6 +2129,15 @@
         "b": 1185,
         "h": 322,
         "d": 212
+      },
+      "besturing": {
+        "afstandsbediening": "infrarood, meegeleverd bij uitvoering TA en TS",
+        "wandbediening": "T-MB2 (uitvoering MBA), of KNX-thermostaat WM-KNX",
+        "wifi": "app Sabiana WiFi (uitvoering TA; bij MBA met ontvangerprint RS-F, of via de T-MB2)",
+        "bluetooth": "app Sabiana BLE",
+        "modbus": "Modbus RTU (RS485): uitvoering MBA en TS, bij TA met kit 9025304; master/slave tot 20 toestellen",
+        "knx": "thermostaat WM-KNX met voedingseenheid UP-KNX (niet bij de uitvoeringen TA, TS en MBA)",
+        "bron": "Sabiana, technische documentatie Carisma Fly / Fly-ECM (0125, EN), p. 30–34."
       }
     },
     "sabiana-fly-ecm-4": {
@@ -1850,6 +2185,15 @@
         "b": 1185,
         "h": 322,
         "d": 212
+      },
+      "besturing": {
+        "afstandsbediening": "infrarood, meegeleverd bij uitvoering TA en TS",
+        "wandbediening": "T-MB2 (uitvoering MBA), of KNX-thermostaat WM-KNX",
+        "wifi": "app Sabiana WiFi (uitvoering TA; bij MBA met ontvangerprint RS-F, of via de T-MB2)",
+        "bluetooth": "app Sabiana BLE",
+        "modbus": "Modbus RTU (RS485): uitvoering MBA en TS, bij TA met kit 9025304; master/slave tot 20 toestellen",
+        "knx": "thermostaat WM-KNX met voedingseenheid UP-KNX (niet bij de uitvoeringen TA, TS en MBA)",
+        "bron": "Sabiana, technische documentatie Carisma Fly / Fly-ECM (0125, EN), p. 30–34."
       }
     },
     "jaga-briza10-075": {
@@ -1895,6 +2239,14 @@
         "b": 750,
         "h": 560,
         "d": 110
+      },
+      "besturing": {
+        "0-10V": "standaard: ventilatorsnelheid via een extern 0-10 V-signaal (thermostaat, domotica of gebouwbeheer)",
+        "aanUitContact": "werkt ook met een gewone kamerthermostaat of zoneregeling die de ventielen stuurt: met JDPC-sturing start de ventilator vanzelf als er warm of koud water komt",
+        "zomerWinter": "JDPC-sturing: watertemperatuursensor op de warmtewisselaar; de ventilator draait alleen als het water warm genoeg is voor verwarmen of koud genoeg voor koelen",
+        "bron": "Jaga, brochure Briza wandmodel (NL 2026): mogelijke temperatuurregelingen, sturing en elektrische aansluiting.",
+        "opToestel": "JDPC TPT: bedieningspaneel op het toestel (Baseline, Woodline, Waveline)",
+        "wifi": "JDPC Smart BMS: Jaga wifi-thermostaat in de ruimte (Baseline, Woodline, Waveline)"
       }
     },
     "jaga-briza10-110": {
@@ -1941,6 +2293,14 @@
         "b": 1100,
         "h": 560,
         "d": 110
+      },
+      "besturing": {
+        "0-10V": "standaard: ventilatorsnelheid via een extern 0-10 V-signaal (thermostaat, domotica of gebouwbeheer)",
+        "aanUitContact": "werkt ook met een gewone kamerthermostaat of zoneregeling die de ventielen stuurt: met JDPC-sturing start de ventilator vanzelf als er warm of koud water komt",
+        "zomerWinter": "JDPC-sturing: watertemperatuursensor op de warmtewisselaar; de ventilator draait alleen als het water warm genoeg is voor verwarmen of koud genoeg voor koelen",
+        "bron": "Jaga, brochure Briza wandmodel (NL 2026): mogelijke temperatuurregelingen, sturing en elektrische aansluiting.",
+        "opToestel": "JDPC TPT: bedieningspaneel op het toestel (Baseline, Woodline, Waveline)",
+        "wifi": "JDPC Smart BMS: Jaga wifi-thermostaat in de ruimte (Baseline, Woodline, Waveline)"
       }
     },
     "jaga-briza10-155": {
@@ -1987,6 +2347,14 @@
         "b": 1550,
         "h": 560,
         "d": 110
+      },
+      "besturing": {
+        "0-10V": "standaard: ventilatorsnelheid via een extern 0-10 V-signaal (thermostaat, domotica of gebouwbeheer)",
+        "aanUitContact": "werkt ook met een gewone kamerthermostaat of zoneregeling die de ventielen stuurt: met JDPC-sturing start de ventilator vanzelf als er warm of koud water komt",
+        "zomerWinter": "JDPC-sturing: watertemperatuursensor op de warmtewisselaar; de ventilator draait alleen als het water warm genoeg is voor verwarmen of koud genoeg voor koelen",
+        "bron": "Jaga, brochure Briza wandmodel (NL 2026): mogelijke temperatuurregelingen, sturing en elektrische aansluiting.",
+        "opToestel": "JDPC TPT: bedieningspaneel op het toestel (Baseline, Woodline, Waveline)",
+        "wifi": "JDPC Smart BMS: Jaga wifi-thermostaat in de ruimte (Baseline, Woodline, Waveline)"
       }
     },
     "jaga-briza10-190": {
@@ -2033,6 +2401,14 @@
         "b": 1900,
         "h": 560,
         "d": 110
+      },
+      "besturing": {
+        "0-10V": "standaard: ventilatorsnelheid via een extern 0-10 V-signaal (thermostaat, domotica of gebouwbeheer)",
+        "aanUitContact": "werkt ook met een gewone kamerthermostaat of zoneregeling die de ventielen stuurt: met JDPC-sturing start de ventilator vanzelf als er warm of koud water komt",
+        "zomerWinter": "JDPC-sturing: watertemperatuursensor op de warmtewisselaar; de ventilator draait alleen als het water warm genoeg is voor verwarmen of koud genoeg voor koelen",
+        "bron": "Jaga, brochure Briza wandmodel (NL 2026): mogelijke temperatuurregelingen, sturing en elektrische aansluiting.",
+        "opToestel": "JDPC TPT: bedieningspaneel op het toestel (Baseline, Woodline, Waveline)",
+        "wifi": "JDPC Smart BMS: Jaga wifi-thermostaat in de ruimte (Baseline, Woodline, Waveline)"
       }
     },
     "jaga-briza12-41-075": {
@@ -2079,6 +2455,14 @@
         "b": 750,
         "h": 410,
         "d": 140
+      },
+      "besturing": {
+        "0-10V": "standaard: ventilatorsnelheid via een extern 0-10 V-signaal (thermostaat, domotica of gebouwbeheer)",
+        "aanUitContact": "werkt ook met een gewone kamerthermostaat of zoneregeling die de ventielen stuurt: met JDPC-sturing start de ventilator vanzelf als er warm of koud water komt",
+        "zomerWinter": "JDPC-sturing: watertemperatuursensor op de warmtewisselaar; de ventilator draait alleen als het water warm genoeg is voor verwarmen of koud genoeg voor koelen",
+        "bron": "Jaga, brochure Briza wandmodel (NL 2026): mogelijke temperatuurregelingen, sturing en elektrische aansluiting.",
+        "opToestel": "JDPC TPT: bedieningspaneel op het toestel (Coreline, Baseline, Woodline)",
+        "wifi": "JDPC TW: Jaga wifi-thermostaat in het toestel (Coreline, Baseline); JDPC Smart BMS: Jaga wifi-thermostaat in de ruimte (Coreline, Baseline, Woodline)"
       }
     },
     "jaga-briza12-41-095": {
@@ -2125,6 +2509,14 @@
         "b": 950,
         "h": 410,
         "d": 140
+      },
+      "besturing": {
+        "0-10V": "standaard: ventilatorsnelheid via een extern 0-10 V-signaal (thermostaat, domotica of gebouwbeheer)",
+        "aanUitContact": "werkt ook met een gewone kamerthermostaat of zoneregeling die de ventielen stuurt: met JDPC-sturing start de ventilator vanzelf als er warm of koud water komt",
+        "zomerWinter": "JDPC-sturing: watertemperatuursensor op de warmtewisselaar; de ventilator draait alleen als het water warm genoeg is voor verwarmen of koud genoeg voor koelen",
+        "bron": "Jaga, brochure Briza wandmodel (NL 2026): mogelijke temperatuurregelingen, sturing en elektrische aansluiting.",
+        "opToestel": "JDPC TPT: bedieningspaneel op het toestel (Coreline, Baseline, Woodline)",
+        "wifi": "JDPC TW: Jaga wifi-thermostaat in het toestel (Coreline, Baseline); JDPC Smart BMS: Jaga wifi-thermostaat in de ruimte (Coreline, Baseline, Woodline)"
       }
     },
     "jaga-briza12-41-125": {
@@ -2171,6 +2563,14 @@
         "b": 1250,
         "h": 410,
         "d": 140
+      },
+      "besturing": {
+        "0-10V": "standaard: ventilatorsnelheid via een extern 0-10 V-signaal (thermostaat, domotica of gebouwbeheer)",
+        "aanUitContact": "werkt ook met een gewone kamerthermostaat of zoneregeling die de ventielen stuurt: met JDPC-sturing start de ventilator vanzelf als er warm of koud water komt",
+        "zomerWinter": "JDPC-sturing: watertemperatuursensor op de warmtewisselaar; de ventilator draait alleen als het water warm genoeg is voor verwarmen of koud genoeg voor koelen",
+        "bron": "Jaga, brochure Briza wandmodel (NL 2026): mogelijke temperatuurregelingen, sturing en elektrische aansluiting.",
+        "opToestel": "JDPC TPT: bedieningspaneel op het toestel (Coreline, Baseline, Woodline)",
+        "wifi": "JDPC TW: Jaga wifi-thermostaat in het toestel (Coreline, Baseline); JDPC Smart BMS: Jaga wifi-thermostaat in de ruimte (Coreline, Baseline, Woodline)"
       }
     },
     "jaga-briza12-41-145": {
@@ -2217,6 +2617,14 @@
         "b": 1450,
         "h": 410,
         "d": 140
+      },
+      "besturing": {
+        "0-10V": "standaard: ventilatorsnelheid via een extern 0-10 V-signaal (thermostaat, domotica of gebouwbeheer)",
+        "aanUitContact": "werkt ook met een gewone kamerthermostaat of zoneregeling die de ventielen stuurt: met JDPC-sturing start de ventilator vanzelf als er warm of koud water komt",
+        "zomerWinter": "JDPC-sturing: watertemperatuursensor op de warmtewisselaar; de ventilator draait alleen als het water warm genoeg is voor verwarmen of koud genoeg voor koelen",
+        "bron": "Jaga, brochure Briza wandmodel (NL 2026): mogelijke temperatuurregelingen, sturing en elektrische aansluiting.",
+        "opToestel": "JDPC TPT: bedieningspaneel op het toestel (Coreline, Baseline, Woodline)",
+        "wifi": "JDPC TW: Jaga wifi-thermostaat in het toestel (Coreline, Baseline); JDPC Smart BMS: Jaga wifi-thermostaat in de ruimte (Coreline, Baseline, Woodline)"
       }
     },
     "jaga-briza12-55-075": {
@@ -2263,6 +2671,14 @@
         "b": 750,
         "h": 550,
         "d": 140
+      },
+      "besturing": {
+        "0-10V": "standaard: ventilatorsnelheid via een extern 0-10 V-signaal (thermostaat, domotica of gebouwbeheer)",
+        "aanUitContact": "werkt ook met een gewone kamerthermostaat of zoneregeling die de ventielen stuurt: met JDPC-sturing start de ventilator vanzelf als er warm of koud water komt",
+        "zomerWinter": "JDPC-sturing: watertemperatuursensor op de warmtewisselaar; de ventilator draait alleen als het water warm genoeg is voor verwarmen of koud genoeg voor koelen",
+        "bron": "Jaga, brochure Briza wandmodel (NL 2026): mogelijke temperatuurregelingen, sturing en elektrische aansluiting.",
+        "opToestel": "JDPC TPT: bedieningspaneel op het toestel (Coreline, Baseline, Woodline)",
+        "wifi": "JDPC TW: Jaga wifi-thermostaat in het toestel (Coreline, Baseline); JDPC Smart BMS: Jaga wifi-thermostaat in de ruimte (Coreline, Baseline, Woodline)"
       }
     },
     "jaga-briza12-55-095": {
@@ -2309,6 +2725,14 @@
         "b": 950,
         "h": 550,
         "d": 140
+      },
+      "besturing": {
+        "0-10V": "standaard: ventilatorsnelheid via een extern 0-10 V-signaal (thermostaat, domotica of gebouwbeheer)",
+        "aanUitContact": "werkt ook met een gewone kamerthermostaat of zoneregeling die de ventielen stuurt: met JDPC-sturing start de ventilator vanzelf als er warm of koud water komt",
+        "zomerWinter": "JDPC-sturing: watertemperatuursensor op de warmtewisselaar; de ventilator draait alleen als het water warm genoeg is voor verwarmen of koud genoeg voor koelen",
+        "bron": "Jaga, brochure Briza wandmodel (NL 2026): mogelijke temperatuurregelingen, sturing en elektrische aansluiting.",
+        "opToestel": "JDPC TPT: bedieningspaneel op het toestel (Coreline, Baseline, Woodline)",
+        "wifi": "JDPC TW: Jaga wifi-thermostaat in het toestel (Coreline, Baseline); JDPC Smart BMS: Jaga wifi-thermostaat in de ruimte (Coreline, Baseline, Woodline)"
       }
     },
     "jaga-briza12-55-125": {
@@ -2355,6 +2779,14 @@
         "b": 1250,
         "h": 550,
         "d": 140
+      },
+      "besturing": {
+        "0-10V": "standaard: ventilatorsnelheid via een extern 0-10 V-signaal (thermostaat, domotica of gebouwbeheer)",
+        "aanUitContact": "werkt ook met een gewone kamerthermostaat of zoneregeling die de ventielen stuurt: met JDPC-sturing start de ventilator vanzelf als er warm of koud water komt",
+        "zomerWinter": "JDPC-sturing: watertemperatuursensor op de warmtewisselaar; de ventilator draait alleen als het water warm genoeg is voor verwarmen of koud genoeg voor koelen",
+        "bron": "Jaga, brochure Briza wandmodel (NL 2026): mogelijke temperatuurregelingen, sturing en elektrische aansluiting.",
+        "opToestel": "JDPC TPT: bedieningspaneel op het toestel (Coreline, Baseline, Woodline)",
+        "wifi": "JDPC TW: Jaga wifi-thermostaat in het toestel (Coreline, Baseline); JDPC Smart BMS: Jaga wifi-thermostaat in de ruimte (Coreline, Baseline, Woodline)"
       }
     },
     "jaga-briza12-55-145": {
@@ -2401,6 +2833,14 @@
         "b": 1450,
         "h": 550,
         "d": 140
+      },
+      "besturing": {
+        "0-10V": "standaard: ventilatorsnelheid via een extern 0-10 V-signaal (thermostaat, domotica of gebouwbeheer)",
+        "aanUitContact": "werkt ook met een gewone kamerthermostaat of zoneregeling die de ventielen stuurt: met JDPC-sturing start de ventilator vanzelf als er warm of koud water komt",
+        "zomerWinter": "JDPC-sturing: watertemperatuursensor op de warmtewisselaar; de ventilator draait alleen als het water warm genoeg is voor verwarmen of koud genoeg voor koelen",
+        "bron": "Jaga, brochure Briza wandmodel (NL 2026): mogelijke temperatuurregelingen, sturing en elektrische aansluiting.",
+        "opToestel": "JDPC TPT: bedieningspaneel op het toestel (Coreline, Baseline, Woodline)",
+        "wifi": "JDPC TW: Jaga wifi-thermostaat in het toestel (Coreline, Baseline); JDPC Smart BMS: Jaga wifi-thermostaat in de ruimte (Coreline, Baseline, Woodline)"
       }
     }
   }
