@@ -108,7 +108,7 @@
       "model": "Amber 65 met OpenAmber (min. 20 Hz)",
       "type": "lucht/water",
       "aanvoer": 35,
-      "bron": "Maximum: Itho Daalderop, Handleiding Amber (01-06419-001, 2024). Minimum: OpenAmber laat de compressor terugmoduleren tot 20 Hz in plaats van 36 Hz. Gemeten op 20 Hz bij 9,3 °C buiten en 28 °C aanvoer: 1,44 kW (806 l/h, ΔT 1,54 K, 297 minuten, november 2026). De minimumlijn uit de handleiding is met dezelfde factor (0,605) geschaald.",
+      "bron": "Maximum: Itho Daalderop, Handleiding Amber (01-06419-001, 2024). Minimum: OpenAmber laat de compressor terugmoduleren tot 20 Hz in plaats van 36 Hz. Gemeten op 20 Hz bij 9,3 °C buiten en 28 °C aanvoer: 1,44 kW (806 l/h, ΔT 1,54 K, 297 minuten, november 2026). De minimumlijn uit de handleiding is met dezelfde factor (0,605) geschaald. Koelen: zelfde machine als de Amber 65, Handleiding Amber (01-06419-001, 2024), bijlage 17 Grafieken; afgelezen",
       "minInhoud": 65,
       "punten": [
         {
@@ -153,7 +153,22 @@
           "min": 1.4,
           "max": 6.6
         }
-      ]
+      ],
+      "koelen": {
+        "aanvoer": 18,
+        "punten": [
+          {
+            "buiten": 20,
+            "min": 2.45,
+            "max": 7.0
+          },
+          {
+            "buiten": 35,
+            "min": 2.0,
+            "max": 6.1
+          }
+        ]
+      }
     },
     {
       "id": "itho-amber-95",
@@ -341,10 +356,20 @@
           "max": 5.5
         }
       ],
-      "bron": "Vaillant, Installations- und Wartungsanleitung aroTHERM plus VWL 35/6 … 75/6 A 230V (0020299004_09), technische Daten; max bij −7 °C = Heizleistung A-7/W35 (EN 14511); minimum bij −7 °C gelijk aan dat bij +7 °C (geschat)",
+      "bron": "Vaillant, Installations- und Wartungsanleitung aroTHERM plus VWL 35/6 … 75/6 A 230V (0020299004_09), technische Daten; max bij −7 °C = Heizleistung A-7/W35 (EN 14511); minimum bij −7 °C gelijk aan dat bij +7 °C (geschat). Koelen: maximum afgelezen uit de grafiek Kühlen, Vorlauftemperatur 18 °C, in de Kurzanleitung aroTHERM plus (Planen Sie Ihre Arbeit!); minimum alleen opgegeven bij A35/W7 (1,8 kW, installatie- en onderhoudshandleiding 0020297933_03) en naar 18 °C aanvoer omgerekend met de verhouding van de nominale waarden (4,5 / 3,4 kW): geschat",
       "minDebiet": 400,
       "restopvoerhoogte": 56,
-      "minInhoud": 40
+      "minInhoud": 40,
+      "koelen": {
+        "aanvoer": 18,
+        "punten": [
+          {
+            "buiten": 35,
+            "min": 2.4,
+            "max": 7.3
+          }
+        ]
+      }
     },
     {
       "id": "vaillant-vwl-55-6",
@@ -364,10 +389,20 @@
           "max": 6.9
         }
       ],
-      "bron": "Vaillant, Installations- und Wartungsanleitung aroTHERM plus VWL 35/6 … 75/6 A 230V (0020299004_09), technische Daten; max bij −7 °C = Heizleistung A-7/W35 (EN 14511); minimum bij −7 °C gelijk aan dat bij +7 °C (geschat)",
+      "bron": "Vaillant, Installations- und Wartungsanleitung aroTHERM plus VWL 35/6 … 75/6 A 230V (0020299004_09), technische Daten; max bij −7 °C = Heizleistung A-7/W35 (EN 14511); minimum bij −7 °C gelijk aan dat bij +7 °C (geschat). Koelen: maximum afgelezen uit de grafiek Kühlen, Vorlauftemperatur 18 °C, in de Kurzanleitung aroTHERM plus (Planen Sie Ihre Arbeit!); minimum alleen opgegeven bij A35/W7 (1,8 kW, installatie- en onderhoudshandleiding 0020297933_03) en naar 18 °C aanvoer omgerekend met de verhouding van de nominale waarden (4,5 / 3,4 kW): geschat",
       "minDebiet": 400,
       "restopvoerhoogte": 56,
-      "minInhoud": 40
+      "minInhoud": 40,
+      "koelen": {
+        "aanvoer": 18,
+        "punten": [
+          {
+            "buiten": 35,
+            "min": 2.4,
+            "max": 7.3
+          }
+        ]
+      }
     },
     {
       "id": "vaillant-vwl-35-8-1",
@@ -1229,7 +1264,7 @@
       "model": "Compress 5800i AW 4 OR-S",
       "type": "lucht/water",
       "aanvoer": 35,
-      "bron": "Bosch, Installatie-instructie Compress 5800i AW 4|5|7 OR-S (6721866763, 2023/06), technische gegevens; minimum alleen opgegeven bij A2/W35 (1,8 kW): bij −7 en −10 °C gelijk gehouden, bij +7 °C geschat naar de verhouding van het maximum",
+      "bron": "Bosch, Installatie-instructie Compress 5800i AW 4|5|7 OR-S (6721866763, 2023/06), technische gegevens; minimum alleen opgegeven bij A2/W35 (1,8 kW): bij −7 en −10 °C gelijk gehouden, bij +7 °C geschat naar de verhouding van het maximum. Koelen: Bosch, Installationsanleitung Außeneinheit AW 4|5|7 OR-S (6721840669), Technische Daten: max. Kühlleistung A35/W18; geen minimum opgegeven, als minimum staat de nominale waarde (EN 14511), het echte minimum is kleiner of gelijk, dus de inhoud bij koelen valt eerder te hoog dan te laag uit",
       "punten": [
         {
           "buiten": -10,
@@ -1251,7 +1286,17 @@
           "min": 2.08,
           "max": 4.99
         }
-      ]
+      ],
+      "koelen": {
+        "aanvoer": 18,
+        "punten": [
+          {
+            "buiten": 35,
+            "min": 2.93,
+            "max": 4.36
+          }
+        ]
+      }
     },
     {
       "id": "bosch-cs5800i-aw-5",
@@ -1259,7 +1304,7 @@
       "model": "Compress 5800i AW 5 OR-S",
       "type": "lucht/water",
       "aanvoer": 35,
-      "bron": "Bosch, Installatie-instructie Compress 5800i AW 4|5|7 OR-S (6721866763, 2023/06), technische gegevens; minimum alleen opgegeven bij A2/W35 (1,8 kW): bij −7 en −10 °C gelijk gehouden, bij +7 °C geschat naar de verhouding van het maximum",
+      "bron": "Bosch, Installatie-instructie Compress 5800i AW 4|5|7 OR-S (6721866763, 2023/06), technische gegevens; minimum alleen opgegeven bij A2/W35 (1,8 kW): bij −7 en −10 °C gelijk gehouden, bij +7 °C geschat naar de verhouding van het maximum. Koelen: Bosch, Installationsanleitung Außeneinheit AW 4|5|7 OR-S (6721840669), Technische Daten: max. Kühlleistung A35/W18; geen minimum opgegeven, als minimum staat de nominale waarde (EN 14511), het echte minimum is kleiner of gelijk, dus de inhoud bij koelen valt eerder te hoog dan te laag uit",
       "punten": [
         {
           "buiten": -10,
@@ -1281,7 +1326,17 @@
           "min": 1.9,
           "max": 6.8
         }
-      ]
+      ],
+      "koelen": {
+        "aanvoer": 18,
+        "punten": [
+          {
+            "buiten": 35,
+            "min": 3.47,
+            "max": 5.25
+          }
+        ]
+      }
     },
     {
       "id": "bosch-cs5800i-aw-7",
@@ -1289,7 +1344,7 @@
       "model": "Compress 5800i AW 7 OR-S",
       "type": "lucht/water",
       "aanvoer": 35,
-      "bron": "Bosch, Installatie-instructie Compress 5800i AW 4|5|7 OR-S (6721866763, 2023/06), technische gegevens; minimum alleen opgegeven bij A2/W35 (1,8 kW): bij −7 en −10 °C gelijk gehouden, bij +7 °C geschat naar de verhouding van het maximum",
+      "bron": "Bosch, Installatie-instructie Compress 5800i AW 4|5|7 OR-S (6721866763, 2023/06), technische gegevens; minimum alleen opgegeven bij A2/W35 (1,8 kW): bij −7 en −10 °C gelijk gehouden, bij +7 °C geschat naar de verhouding van het maximum. Koelen: Bosch, Installationsanleitung Außeneinheit AW 4|5|7 OR-S (6721840669), Technische Daten: max. Kühlleistung A35/W18; geen minimum opgegeven, als minimum staat de nominale waarde (EN 14511), het echte minimum is kleiner of gelijk, dus de inhoud bij koelen valt eerder te hoog dan te laag uit",
       "punten": [
         {
           "buiten": -10,
@@ -1311,7 +1366,17 @@
           "min": 2.02,
           "max": 7.97
         }
-      ]
+      ],
+      "koelen": {
+        "aanvoer": 18,
+        "punten": [
+          {
+            "buiten": 35,
+            "min": 3.82,
+            "max": 5.5
+          }
+        ]
+      }
     },
     {
       "id": "stiebel-wpl-a-05-hk-230",
@@ -1319,7 +1384,7 @@
       "model": "WPL-A 05 HK 230 Premium",
       "type": "lucht/water",
       "aanvoer": 35,
-      "bron": "Stiebel Eltron, Bedienung und Installation WPL-A 05/07 HK 230 Premium, Datentabelle (Wärmeleistung min./max.)",
+      "bron": "Stiebel Eltron, Bedienung und Installation WPL-A 05/07 HK 230 Premium, Datentabelle (Wärmeleistung min./max.). Koelen: Stiebel Eltron, Datentabelle: Kühlleistung bij A35/W18 Teillast en max.; geen minimum opgegeven, als minimum staat de deellast (EN 14511), het echte minimum is kleiner of gelijk, dus de inhoud bij koelen valt eerder te hoog dan te laag uit",
       "minDebiet": 640,
       "punten": [
         {
@@ -1337,7 +1402,17 @@
           "min": 2.65,
           "max": 7.4
         }
-      ]
+      ],
+      "koelen": {
+        "aanvoer": 18,
+        "punten": [
+          {
+            "buiten": 35,
+            "min": 3.37,
+            "max": 6.86
+          }
+        ]
+      }
     },
     {
       "id": "stiebel-wpl-a-07-hk-230",
@@ -1345,7 +1420,7 @@
       "model": "WPL-A 07 HK 230 Premium",
       "type": "lucht/water",
       "aanvoer": 35,
-      "bron": "Stiebel Eltron, Bedienung und Installation WPL-A 05/07 HK 230 Premium, Datentabelle (Wärmeleistung min./max.)",
+      "bron": "Stiebel Eltron, Bedienung und Installation WPL-A 05/07 HK 230 Premium, Datentabelle (Wärmeleistung min./max.). Koelen: Stiebel Eltron, Datentabelle: Kühlleistung bij A35/W18 Teillast en max.; geen minimum opgegeven, als minimum staat de deellast (EN 14511), het echte minimum is kleiner of gelijk, dus de inhoud bij koelen valt eerder te hoog dan te laag uit",
       "minDebiet": 640,
       "punten": [
         {
@@ -1363,7 +1438,17 @@
           "min": 2.65,
           "max": 10.75
         }
-      ]
+      ],
+      "koelen": {
+        "aanvoer": 18,
+        "punten": [
+          {
+            "buiten": 35,
+            "min": 4.94,
+            "max": 10.15
+          }
+        ]
+      }
     },
     {
       "id": "remeha-confida-mb-400-4",
@@ -1691,7 +1776,7 @@
       "model": "Ecodan R290 PUZ-WZ50VAA",
       "type": "lucht/water",
       "aanvoer": 35,
-      "bron": "Mitsubishi Electric, productbladen Ecodan R290 Monobloc (UK 2024–2025 en Ierland): maximaal vermogen bij A-7/W35, A2/W35 en A7/W35 en minimale waterinhoud; minimum benaderd met het geleverde vermogen bij +12 °C uit het Heat Pump Keymark-rapport (EN 14825, gemiddeld klimaat, 35 °C), omdat de warmtepomp daar niet verder kan terugregelen dan de vraag (Ecodan Power Inverter … Packaged R290); minimum bij −7 °C gelijk aan dat bij +12 °C (geschat)",
+      "bron": "Mitsubishi Electric, productbladen Ecodan R290 Monobloc (UK 2024–2025 en Ierland): maximaal vermogen bij A-7/W35, A2/W35 en A7/W35 en minimale waterinhoud; minimum benaderd met het geleverde vermogen bij +12 °C uit het Heat Pump Keymark-rapport (EN 14825, gemiddeld klimaat, 35 °C), omdat de warmtepomp daar niet verder kan terugregelen dan de vraag (Ecodan Power Inverter … Packaged R290); minimum bij −7 °C gelijk aan dat bij +12 °C (geschat). Koelen: Mitsubishi Electric, Ecodan ATW Databook (PUZ-WZ) Vol.1.0, 5.1 Cooling performance data (Hydro-Split): Min en Max bij 18 °C aanvoer",
       "punten": [
         {
           "buiten": -7,
@@ -1726,7 +1811,22 @@
           "aanvoer": 35,
           "cop": 2.68
         }
-      ]
+      ],
+      "koelen": {
+        "aanvoer": 18,
+        "punten": [
+          {
+            "buiten": 20,
+            "min": 1.7,
+            "max": 4.7
+          },
+          {
+            "buiten": 35,
+            "min": 1.4,
+            "max": 4.2
+          }
+        ]
+      }
     },
     {
       "id": "mitsubishi-ecodan-r290-60",
@@ -1734,7 +1834,7 @@
       "model": "Ecodan R290 PUZ-WZ60VAA",
       "type": "lucht/water",
       "aanvoer": 35,
-      "bron": "Mitsubishi Electric, productbladen Ecodan R290 Monobloc (UK 2024–2025 en Ierland): maximaal vermogen bij A-7/W35, A2/W35 en A7/W35 en minimale waterinhoud; minimum benaderd met het geleverde vermogen bij +12 °C uit het Heat Pump Keymark-rapport (EN 14825, gemiddeld klimaat, 35 °C), omdat de warmtepomp daar niet verder kan terugregelen dan de vraag (Ecodan Power Inverter … Packaged R290); minimum bij −7 °C gelijk aan dat bij +12 °C (geschat)",
+      "bron": "Mitsubishi Electric, productbladen Ecodan R290 Monobloc (UK 2024–2025 en Ierland): maximaal vermogen bij A-7/W35, A2/W35 en A7/W35 en minimale waterinhoud; minimum benaderd met het geleverde vermogen bij +12 °C uit het Heat Pump Keymark-rapport (EN 14825, gemiddeld klimaat, 35 °C), omdat de warmtepomp daar niet verder kan terugregelen dan de vraag (Ecodan Power Inverter … Packaged R290); minimum bij −7 °C gelijk aan dat bij +12 °C (geschat). Koelen: Mitsubishi Electric, Ecodan ATW Databook (PUZ-WZ) Vol.1.0, 5.1 Cooling performance data (Hydro-Split): Min en Max bij 18 °C aanvoer",
       "punten": [
         {
           "buiten": -7,
@@ -1757,7 +1857,22 @@
           "max": 7.2
         }
       ],
-      "minInhoud": 21
+      "minInhoud": 21,
+      "koelen": {
+        "aanvoer": 18,
+        "punten": [
+          {
+            "buiten": 20,
+            "min": 1.7,
+            "max": 5.1
+          },
+          {
+            "buiten": 35,
+            "min": 1.4,
+            "max": 4.6
+          }
+        ]
+      }
     },
     {
       "id": "mitsubishi-ecodan-r290-80",
@@ -1765,7 +1880,7 @@
       "model": "Ecodan R290 PUZ-WZ80VAA",
       "type": "lucht/water",
       "aanvoer": 35,
-      "bron": "Mitsubishi Electric, productbladen Ecodan R290 Monobloc (UK 2024–2025 en Ierland): maximaal vermogen bij A-7/W35, A2/W35 en A7/W35 en minimale waterinhoud; minimum benaderd met het geleverde vermogen bij +12 °C uit het Heat Pump Keymark-rapport (EN 14825, gemiddeld klimaat, 35 °C), omdat de warmtepomp daar niet verder kan terugregelen dan de vraag (Ecodan Power Inverter … Packaged R290); maximum boven −7 °C niet gepubliceerd, gelijk gehouden aan dat bij −7 °C; minimum bij −7 °C gelijk aan dat bij +12 °C (geschat)",
+      "bron": "Mitsubishi Electric, productbladen Ecodan R290 Monobloc (UK 2024–2025 en Ierland): maximaal vermogen bij A-7/W35, A2/W35 en A7/W35 en minimale waterinhoud; minimum benaderd met het geleverde vermogen bij +12 °C uit het Heat Pump Keymark-rapport (EN 14825, gemiddeld klimaat, 35 °C), omdat de warmtepomp daar niet verder kan terugregelen dan de vraag (Ecodan Power Inverter … Packaged R290); maximum boven −7 °C niet gepubliceerd, gelijk gehouden aan dat bij −7 °C; minimum bij −7 °C gelijk aan dat bij +12 °C (geschat). Koelen: Mitsubishi Electric, Ecodan ATW Databook (PUZ-WZ) Vol.1.0, 5.1 Cooling performance data (Hydro-Split): Min en Max bij 18 °C aanvoer",
       "punten": [
         {
           "buiten": -7,
@@ -1782,7 +1897,22 @@
           "min": 2.14,
           "max": 8.2
         }
-      ]
+      ],
+      "koelen": {
+        "aanvoer": 18,
+        "punten": [
+          {
+            "buiten": 20,
+            "min": 1.9,
+            "max": 5.7
+          },
+          {
+            "buiten": 35,
+            "min": 1.5,
+            "max": 5.3
+          }
+        ]
+      }
     },
     {
       "id": "mitsubishi-ecodan-r290-85",
@@ -1790,7 +1920,7 @@
       "model": "Ecodan R290 PUZ-WZ85V/YAA",
       "type": "lucht/water",
       "aanvoer": 35,
-      "bron": "Mitsubishi Electric, productbladen Ecodan R290 Monobloc (UK 2024–2025 en Ierland): maximaal vermogen bij A-7/W35, A2/W35 en A7/W35 en minimale waterinhoud; minimum benaderd met het geleverde vermogen bij +12 °C uit het Heat Pump Keymark-rapport (EN 14825, gemiddeld klimaat, 35 °C), omdat de warmtepomp daar niet verder kan terugregelen dan de vraag (Ecodan Power Inverter … Packaged R290); minimum bij −7 °C gelijk aan dat bij +12 °C (geschat)",
+      "bron": "Mitsubishi Electric, productbladen Ecodan R290 Monobloc (UK 2024–2025 en Ierland): maximaal vermogen bij A-7/W35, A2/W35 en A7/W35 en minimale waterinhoud; minimum benaderd met het geleverde vermogen bij +12 °C uit het Heat Pump Keymark-rapport (EN 14825, gemiddeld klimaat, 35 °C), omdat de warmtepomp daar niet verder kan terugregelen dan de vraag (Ecodan Power Inverter … Packaged R290); minimum bij −7 °C gelijk aan dat bij +12 °C (geschat). Koelen: Mitsubishi Electric, Ecodan ATW Databook (PUZ-WZ) Vol.1.0, 5.1 Cooling performance data (Hydro-Split): Min en Max bij 18 °C aanvoer",
       "punten": [
         {
           "buiten": -7,
@@ -1825,7 +1955,22 @@
           "aanvoer": 35,
           "cop": 2.6
         }
-      ]
+      ],
+      "koelen": {
+        "aanvoer": 18,
+        "punten": [
+          {
+            "buiten": 20,
+            "min": 2.4,
+            "max": 14.1
+          },
+          {
+            "buiten": 35,
+            "min": 2.0,
+            "max": 12.1
+          }
+        ]
+      }
     },
     {
       "id": "mitsubishi-ecodan-r290-100",
@@ -1833,7 +1978,7 @@
       "model": "Ecodan R290 PUZ-WZ100V/YAA",
       "type": "lucht/water",
       "aanvoer": 35,
-      "bron": "Mitsubishi Electric, productbladen Ecodan R290 Monobloc (UK 2024–2025 en Ierland): maximaal vermogen bij A-7/W35, A2/W35 en A7/W35 en minimale waterinhoud; minimum benaderd met het geleverde vermogen bij +12 °C uit het Heat Pump Keymark-rapport (EN 14825, gemiddeld klimaat, 35 °C), omdat de warmtepomp daar niet verder kan terugregelen dan de vraag (Ecodan Power Inverter … Packaged R290); minimum bij −7 °C gelijk aan dat bij +12 °C (geschat)",
+      "bron": "Mitsubishi Electric, productbladen Ecodan R290 Monobloc (UK 2024–2025 en Ierland): maximaal vermogen bij A-7/W35, A2/W35 en A7/W35 en minimale waterinhoud; minimum benaderd met het geleverde vermogen bij +12 °C uit het Heat Pump Keymark-rapport (EN 14825, gemiddeld klimaat, 35 °C), omdat de warmtepomp daar niet verder kan terugregelen dan de vraag (Ecodan Power Inverter … Packaged R290); minimum bij −7 °C gelijk aan dat bij +12 °C (geschat). Koelen: Mitsubishi Electric, Ecodan ATW Databook (PUZ-WZ) Vol.1.0, 5.1 Cooling performance data (Hydro-Split): Min en Max bij 18 °C aanvoer",
       "punten": [
         {
           "buiten": -7,
@@ -1868,7 +2013,22 @@
           "aanvoer": 35,
           "cop": 2.7
         }
-      ]
+      ],
+      "koelen": {
+        "aanvoer": 18,
+        "punten": [
+          {
+            "buiten": 20,
+            "min": 5.1,
+            "max": 16.5
+          },
+          {
+            "buiten": 35,
+            "min": 4.4,
+            "max": 13.6
+          }
+        ]
+      }
     },
     {
       "id": "mitsubishi-ecodan-r290-120",
@@ -1876,7 +2036,7 @@
       "model": "Ecodan R290 PUZ-WZ120V/YAA",
       "type": "lucht/water",
       "aanvoer": 35,
-      "bron": "Mitsubishi Electric, productbladen Ecodan R290 Monobloc (UK 2024–2025 en Ierland): maximaal vermogen bij A-7/W35, A2/W35 en A7/W35 en minimale waterinhoud; minimum benaderd met het geleverde vermogen bij +12 °C uit het Heat Pump Keymark-rapport (EN 14825, gemiddeld klimaat, 35 °C), omdat de warmtepomp daar niet verder kan terugregelen dan de vraag (Ecodan Power Inverter … Packaged R290); minimum bij −7 °C gelijk aan dat bij +12 °C (geschat)",
+      "bron": "Mitsubishi Electric, productbladen Ecodan R290 Monobloc (UK 2024–2025 en Ierland): maximaal vermogen bij A-7/W35, A2/W35 en A7/W35 en minimale waterinhoud; minimum benaderd met het geleverde vermogen bij +12 °C uit het Heat Pump Keymark-rapport (EN 14825, gemiddeld klimaat, 35 °C), omdat de warmtepomp daar niet verder kan terugregelen dan de vraag (Ecodan Power Inverter … Packaged R290); minimum bij −7 °C gelijk aan dat bij +12 °C (geschat). Koelen: Mitsubishi Electric, Ecodan ATW Databook (PUZ-WZ) Vol.1.0, 5.1 Cooling performance data (Hydro-Split): Min en Max bij 18 °C aanvoer",
       "punten": [
         {
           "buiten": -7,
@@ -1911,7 +2071,22 @@
           "aanvoer": 35,
           "cop": 2.45
         }
-      ]
+      ],
+      "koelen": {
+        "aanvoer": 18,
+        "punten": [
+          {
+            "buiten": 20,
+            "min": 5.1,
+            "max": 18.3
+          },
+          {
+            "buiten": 35,
+            "min": 4.4,
+            "max": 15.1
+          }
+        ]
+      }
     },
     {
       "id": "panasonic-aquarea-l-05",
@@ -1919,7 +2094,7 @@
       "model": "Aquarea L WH-WDG05LE5 (5 kW)",
       "type": "lucht/water",
       "aanvoer": 35,
-      "bron": "Panasonic, brochure Aquarea L (NL): vermogen en COP bij A7, A2 en A-7, W35 en W55 (EN 14511); minimum benaderd met het geleverde vermogen bij +12 °C uit het Heat Pump Keymark-rapport (EN 14825, gemiddeld klimaat, 35 °C), omdat de warmtepomp daar niet verder kan terugregelen dan de vraag (Aquarea Hydro Split … (L Series)); minimum bij −7 °C gelijk aan dat bij +7 °C (geschat)",
+      "bron": "Panasonic, brochure Aquarea L (NL): vermogen en COP bij A7, A2 en A-7, W35 en W55 (EN 14511); minimum benaderd met het geleverde vermogen bij +12 °C uit het Heat Pump Keymark-rapport (EN 14825, gemiddeld klimaat, 35 °C), omdat de warmtepomp daar niet verder kan terugregelen dan de vraag (Aquarea Hydro Split … (L Series)); minimum bij −7 °C gelijk aan dat bij +7 °C (geschat). Koelen: Panasonic, General Catalogue 2026/2027 (Aquarea), Cooling capacity A35/W18; alleen één waarde opgegeven, geen kleinste koelvermogen",
       "punten": [
         {
           "buiten": -7,
@@ -1973,7 +2148,16 @@
           "aanvoer": 55,
           "cop": 2.12
         }
-      ]
+      ],
+      "koelen": {
+        "aanvoer": 18,
+        "punten": [
+          {
+            "buiten": 35,
+            "max": 5.0
+          }
+        ]
+      }
     },
     {
       "id": "panasonic-aquarea-l-07",
@@ -1981,7 +2165,7 @@
       "model": "Aquarea L WH-WDG07LE5 (7 kW)",
       "type": "lucht/water",
       "aanvoer": 35,
-      "bron": "Panasonic, brochure Aquarea L (NL): vermogen en COP bij A7, A2 en A-7, W35 en W55 (EN 14511); minimum benaderd met het geleverde vermogen bij +12 °C uit het Heat Pump Keymark-rapport (EN 14825, gemiddeld klimaat, 35 °C), omdat de warmtepomp daar niet verder kan terugregelen dan de vraag (Aquarea Hydro Split … (L Series)); minimum bij −7 °C gelijk aan dat bij +7 °C (geschat)",
+      "bron": "Panasonic, brochure Aquarea L (NL): vermogen en COP bij A7, A2 en A-7, W35 en W55 (EN 14511); minimum benaderd met het geleverde vermogen bij +12 °C uit het Heat Pump Keymark-rapport (EN 14825, gemiddeld klimaat, 35 °C), omdat de warmtepomp daar niet verder kan terugregelen dan de vraag (Aquarea Hydro Split … (L Series)); minimum bij −7 °C gelijk aan dat bij +7 °C (geschat). Koelen: Panasonic, General Catalogue 2026/2027 (Aquarea), Cooling capacity A35/W18; alleen één waarde opgegeven, geen kleinste koelvermogen",
       "punten": [
         {
           "buiten": -7,
@@ -2035,7 +2219,16 @@
           "aanvoer": 55,
           "cop": 2.12
         }
-      ]
+      ],
+      "koelen": {
+        "aanvoer": 18,
+        "punten": [
+          {
+            "buiten": 35,
+            "max": 7.0
+          }
+        ]
+      }
     },
     {
       "id": "panasonic-aquarea-l-09",
@@ -2043,7 +2236,7 @@
       "model": "Aquarea L WH-WDG09LE5 (9 kW)",
       "type": "lucht/water",
       "aanvoer": 35,
-      "bron": "Panasonic, brochure Aquarea L (NL): vermogen en COP bij A7, A2 en A-7, W35 en W55 (EN 14511); minimum benaderd met het geleverde vermogen bij +12 °C uit het Heat Pump Keymark-rapport (EN 14825, gemiddeld klimaat, 35 °C), omdat de warmtepomp daar niet verder kan terugregelen dan de vraag (Aquarea Hydro Split … (L Series)); minimum bij −7 °C gelijk aan dat bij +7 °C (geschat)",
+      "bron": "Panasonic, brochure Aquarea L (NL): vermogen en COP bij A7, A2 en A-7, W35 en W55 (EN 14511); minimum benaderd met het geleverde vermogen bij +12 °C uit het Heat Pump Keymark-rapport (EN 14825, gemiddeld klimaat, 35 °C), omdat de warmtepomp daar niet verder kan terugregelen dan de vraag (Aquarea Hydro Split … (L Series)); minimum bij −7 °C gelijk aan dat bij +7 °C (geschat). Koelen: Panasonic, General Catalogue 2026/2027 (Aquarea), Cooling capacity A35/W18; alleen één waarde opgegeven, geen kleinste koelvermogen",
       "punten": [
         {
           "buiten": -7,
@@ -2097,7 +2290,16 @@
           "aanvoer": 55,
           "cop": 2.13
         }
-      ]
+      ],
+      "koelen": {
+        "aanvoer": 18,
+        "punten": [
+          {
+            "buiten": 35,
+            "max": 9.0
+          }
+        ]
+      }
     },
     {
       "id": "daikin-altherma-4-h-06",
@@ -2105,7 +2307,7 @@
       "model": "Altherma 4 H EPSK06AV3 (6 kW)",
       "type": "lucht/water",
       "aanvoer": 35,
-      "bron": "Heat Pump Keymark-rapport DAIKIN ALTHERMA 4 H ECH2O 06-10 kW 300L (1ph), EN 14825, gemiddeld klimaat, 35 °C: maximum bij −10 °C = geleverd vermogen bij TOL (−10 °C); minimum bij +7 en +12 °C = geleverd vermogen daar (hoger dan de vraag, dus het laagste waar hij naartoe kan); maximum bij +7 °C = nominaal vermogen A7/W35 volgens Daikin (ondergrens, het echte maximum is hoger); minimum bij −10 °C gelijk aan dat bij +12 °C (geschat)",
+      "bron": "Heat Pump Keymark-rapport DAIKIN ALTHERMA 4 H ECH2O 06-10 kW 300L (1ph), EN 14825, gemiddeld klimaat, 35 °C: maximum bij −10 °C = geleverd vermogen bij TOL (−10 °C); minimum bij +7 en +12 °C = geleverd vermogen daar (hoger dan de vraag, dus het laagste waar hij naartoe kan); maximum bij +7 °C = nominaal vermogen A7/W35 volgens Daikin (ondergrens, het echte maximum is hoger); minimum bij −10 °C gelijk aan dat bij +12 °C (geschat). Koelen: Daikin, producttabel EPSX10A + EPSK06-10AV3 (daikin.eu), Cooling capacity Nom. A35/W18; alleen de nominale waarde, geen kleinste koelvermogen",
       "punten": [
         {
           "buiten": -10,
@@ -2122,7 +2324,16 @@
           "min": 2.9,
           "max": 5.81
         }
-      ]
+      ],
+      "koelen": {
+        "aanvoer": 18,
+        "punten": [
+          {
+            "buiten": 35,
+            "max": 6.37
+          }
+        ]
+      }
     },
     {
       "id": "daikin-altherma-4-h-08",
@@ -2130,7 +2341,7 @@
       "model": "Altherma 4 H EPSK08AV3 (8 kW)",
       "type": "lucht/water",
       "aanvoer": 35,
-      "bron": "Heat Pump Keymark-rapport DAIKIN ALTHERMA 4 H ECH2O 06-10 kW 300L (1ph), EN 14825, gemiddeld klimaat, 35 °C: maximum bij −10 °C = geleverd vermogen bij TOL (−10 °C); minimum bij +7 en +12 °C = geleverd vermogen daar (hoger dan de vraag, dus het laagste waar hij naartoe kan); maximum bij +7 °C = nominaal vermogen A7/W35 volgens Daikin (ondergrens, het echte maximum is hoger); minimum bij −10 °C gelijk aan dat bij +12 °C (geschat)",
+      "bron": "Heat Pump Keymark-rapport DAIKIN ALTHERMA 4 H ECH2O 06-10 kW 300L (1ph), EN 14825, gemiddeld klimaat, 35 °C: maximum bij −10 °C = geleverd vermogen bij TOL (−10 °C); minimum bij +7 en +12 °C = geleverd vermogen daar (hoger dan de vraag, dus het laagste waar hij naartoe kan); maximum bij +7 °C = nominaal vermogen A7/W35 volgens Daikin (ondergrens, het echte maximum is hoger); minimum bij −10 °C gelijk aan dat bij +12 °C (geschat). Koelen: Daikin, producttabel EPSX10A + EPSK06-10AV3 (daikin.eu), Cooling capacity Nom. A35/W18; alleen de nominale waarde, geen kleinste koelvermogen",
       "punten": [
         {
           "buiten": -10,
@@ -2147,7 +2358,16 @@
           "min": 2.9,
           "max": 7.62
         }
-      ]
+      ],
+      "koelen": {
+        "aanvoer": 18,
+        "punten": [
+          {
+            "buiten": 35,
+            "max": 6.37
+          }
+        ]
+      }
     },
     {
       "id": "daikin-altherma-4-h-10",
@@ -2155,7 +2375,7 @@
       "model": "Altherma 4 H EPSK10AV3 (10 kW)",
       "type": "lucht/water",
       "aanvoer": 35,
-      "bron": "Heat Pump Keymark-rapport DAIKIN ALTHERMA 4 H ECH2O 06-10 kW 300L (1ph), EN 14825, gemiddeld klimaat, 35 °C: maximum bij −10 °C = geleverd vermogen bij TOL (−10 °C); minimum bij +7 en +12 °C = geleverd vermogen daar (hoger dan de vraag, dus het laagste waar hij naartoe kan); maximum bij +7 °C = nominaal vermogen A7/W35 volgens Daikin (ondergrens, het echte maximum is hoger); minimum bij −10 °C gelijk aan dat bij +12 °C (geschat)",
+      "bron": "Heat Pump Keymark-rapport DAIKIN ALTHERMA 4 H ECH2O 06-10 kW 300L (1ph), EN 14825, gemiddeld klimaat, 35 °C: maximum bij −10 °C = geleverd vermogen bij TOL (−10 °C); minimum bij +7 en +12 °C = geleverd vermogen daar (hoger dan de vraag, dus het laagste waar hij naartoe kan); maximum bij +7 °C = nominaal vermogen A7/W35 volgens Daikin (ondergrens, het echte maximum is hoger); minimum bij −10 °C gelijk aan dat bij +12 °C (geschat). Koelen: Daikin, producttabel EPSX10A + EPSK06-10AV3 (daikin.eu), Cooling capacity Nom. A35/W18; alleen de nominale waarde, geen kleinste koelvermogen",
       "punten": [
         {
           "buiten": -10,
@@ -2172,7 +2392,16 @@
           "min": 2.9,
           "max": 8.3
         }
-      ]
+      ],
+      "koelen": {
+        "aanvoer": 18,
+        "punten": [
+          {
+            "buiten": 35,
+            "max": 6.37
+          }
+        ]
+      }
     }
   ]
 }

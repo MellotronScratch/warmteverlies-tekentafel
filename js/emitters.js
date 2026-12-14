@@ -379,7 +379,10 @@ function volumeHtml() {
       );
       h += `<p class="note">Bij koelen hoeft de warmtepomp niet te ontdooien, maar het water mag maar een paar graden schommelen. Droog koelen gebeurt met water van ongeveer 18 °C: kouder geeft condens op de vloer. Condenserend koelen met fancoils gebeurt met water van ongeveer 7 °C: kouder geeft kans op bevriezing in de warmtewisselaar. Is de koelvraag kleiner dan het kleinste koelvermogen, dan moet het water één looptijd lang de koude opnemen. De eis per kW is voor beide gelijk; het verschil zit in wat meetelt. Het koelvermogen komt uit de lijst (bij ${nv(+hp.koelen.aanvoer || 18, 0)} °C aanvoer). Bij 7 °C is het kleiner, dus de eis voor condenserend koelen is dan iets lager dan hier staat.</p>`;
     } else if (!cool && S.coolOn)
-      h += `<p class="note">Voor deze warmtepomp staan geen koelgegevens in de lijst, dus de app beoordeelt de inhoud bij koelen niet.</p>`;
+      h +=
+        hp.koelen && Array.isArray(hp.koelen.punten) && hp.koelen.punten.length
+          ? `<p class="note">De fabrikant geeft voor deze warmtepomp geen kleinste koelvermogen op, alleen ${fmt(Math.max(...hp.koelen.punten.map(p => +p.max || 0)), 1)} kW bij ${nv(+hp.koelen.aanvoer || 18, 0)} °C aanvoer. Zonder kleinste koelvermogen beoordeelt de app de inhoud bij koelen niet.</p>`
+          : `<p class="note">Voor deze warmtepomp staan geen koelgegevens in de lijst, dus de app beoordeelt de inhoud bij koelen niet.</p>`;
   }
   return (
     h +
