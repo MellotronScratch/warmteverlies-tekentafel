@@ -378,7 +378,7 @@ $('file-in').addEventListener('change', e => {
       hpSource = 'eigen';
       hpErr = '';
       saveHpOwn(l);
-      tab = 'wp';
+      tab = 'heat';
       renderPanel();
       toast(`${l.length} warmtepomp${l.length > 1 ? 'en' : ''} geïmporteerd.`);
       return;

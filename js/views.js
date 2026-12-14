@@ -36,24 +36,50 @@ function livingHtml() {
   return `<div class="sec"><div class="kcard"><div class="kh"><span>${tt('Woonoppervlak')}</span><b>${fmt(tot, 1)} m²</b></div>${perF.length > 1 ? `<div class="det">${perF.map(x => `${esc(x.f.name)} ${fmt(x.A, 1)} m²`).join(' · ')}</div>` : ''}</div>
     <p class="note">De vloeroppervlakte van de ruimtes waar je woont, ongeveer zoals de gebruiksoppervlakte uit NEN 2580. Onder een schuin dak telt alleen het deel waar het minstens 1,5 m hoog is${low.length ? ` (${list(low)})` : ''}. ${out.length ? `Niet meegeteld: ${list(out)}.` : ''} Per ruimte zet je dit aan of uit met <b>Telt mee voor woonoppervlak</b>. Gemeten wordt binnen de getekende wanden; dakkapellen tellen niet extra mee.</p></div>`;
 }
-// Installatie: afgifte, leidingnet, thermostaatkranen en appendages
-function viewInst() {
-  const c = calcAll();
-  return `<div class="sec"><h2>${tt('Installatie')}</h2><p class="note">Hoe de warmte in de ruimtes komt: radiatoren, convectoren en vloerverwarming, de aanvoertemperatuur en het leidingnet. De stooklijn en de warmtepompkeuze staan onder <button class="crumb" data-act="gotab" data-tab="wp">${tt('Warmtepomp')}</button>.</p></div>
-  ${emitOverviewHtml(c)}
-  ${shortageSummaryHtml(c)}
-  ${networkHtml()}
-  ${volumeHtml()}`;
-}
-// Warmtepomp: stooklijn, warm tapwater en de keuze van de warmtepomp
-function viewWp() {
+// a row of short links to the parts of a long tab; each part starts with an empty anchor <span id="j-…">
+const jumpsHtml = list =>
+  `<div class="row jumps">${list.map(([id, lab]) => `<button class="crumb" data-act="jump" data-to="j-${id}">${lab}</button>`).join(' · ')}</div>`;
+const anchor = id => `<span class="anchor" id="j-${id}"></span>`;
+// the cooling switch: under Verwarmen (the Koelen tab only shows when it is on), under Koelen and under Project
+const coolSwitchHtml = id =>
+  `<label class="chk"><input type="checkbox" id="${id}" data-f="set.coolOn" ${P.settings.coolOn ? 'checked' : ''}> ${tt('Ik wil ook koelen')}</label>`;
+// Verwarmen: everything for the heating system, in the order of designing it
+function viewHeat() {
   const c = calcAll(),
     save = adviceSaving(c);
-  return `<div class="sec"><h2>${tt('Warmtepomp')}</h2><p class="note">Op welke aanvoertemperatuur de warmtepomp moet draaien en welke past, bij ${fmt(c.total / 1000, 2)} kW warmteverlies${save > 0 ? ` (na de aangevinkte verbeteradviezen ${fmt((c.total - save) / 1000, 2)} kW)` : ''}. Wat hij per jaar verbruikt en kost, staat onder <button class="crumb" data-act="gotab" data-tab="kost">${tt('Verbruik')}</button>.</p></div>
+  return `<div class="sec"><h2>${tt('Verwarmen')}</h2><p class="note">Hoe de warmte in de ruimtes komt en welke warmtepomp past, bij ${fmt(c.total / 1000, 2)} kW warmteverlies${save > 0 ? ` (na de aangevinkte verbeteradviezen ${fmt((c.total - save) / 1000, 2)} kW)` : ''}. Wat hij per jaar verbruikt en kost, staat onder <button class="crumb" data-act="gotab" data-tab="kost">${tt('Verbruik')}</button>.</p>
+  ${jumpsHtml([
+    ['afgifte', tt('Afgifte')],
+    ['stooklijn', tt('Stooklijn')],
+    ['wp', tt('Warmtepomp')],
+    ['leidingen', tt('Leidingen')],
+    ['inhoud', tt('Inhoud')],
+    ['tapwater', tt('Tapwater')]
+  ])}
+  ${coolSwitchHtml('f-s-cool')}<p class="note">${P.settings.coolOn ? `De koellast, de warmtepomp bij koelen en de inhoud bij koelen staan onder <button class="crumb" data-act="gotab" data-tab="cool">${tt('Koelen')}</button>.` : 'Wil je met de warmtepomp ook koelen, vink dit dan aan. Dan verschijnt het tabblad Koelen, met de koellast per ruimte, of de warmtepomp past en de systeeminhoud bij koelen.'}</p></div>
   ${fitHtml(c)}
-  ${curveHtml()}
-  ${dhwHtml()}
-  ${hpSectionHtml(c)}`;
+  ${anchor('afgifte')}${emitOverviewHtml(c)}
+  ${shortageSummaryHtml(c)}
+  ${anchor('stooklijn')}${curveHtml()}
+  ${anchor('wp')}${hpSectionHtml(c)}
+  ${anchor('leidingen')}${networkHtml()}
+  ${anchor('inhoud')}${volumeHtml()}
+  ${anchor('tapwater')}${dhwHtml()}`;
+}
+// Koelen: only with the switch on; the summer day, the cooling load, the heat pump when cooling and the volume
+function viewCool() {
+  const S = P.settings;
+  return `<div class="sec"><h2>${tt('Koelen')}</h2>${coolSwitchHtml('f-s-cool3')}<p class="note">Hoeveel koude het huis op een warme dag vraagt, of de gekozen warmtepomp daarbij past zonder steeds aan en uit te gaan, en hoeveel water het systeem daarvoor nodig heeft. Fancoils en vloerverwarming teken je net als bij verwarmen, het leidingnet ook.</p>
+  ${jumpsHtml([
+    ['zomer', tt('Zomerdag')],
+    ['koellast', tt('Koellast')],
+    ['koelwp', tt('Warmtepomp')],
+    ['koelinhoud', tt('Inhoud')]
+  ])}</div>
+  ${anchor('zomer')}<div class="sec"><h3>${tt('Zomerdag')}</h3><div class="fields">${numField('f-s-tsum', 'set.tSummer', tt('Buiten op een warme dag'), '°C om 15 uur', S.tSummer, 1)}${numField('f-s-tcool', 'set.tCool', tt('Binnen bij koelen'), '°C', S.tCool, 1)}${numField('f-s-qint', 'set.qInt', tt('Interne warmte'), 'W per m² vloer', S.qInt, 1)}</div><p class="note">Interne warmte is wat mensen, apparaten en verlichting afgeven. Twee mensen in een slaapkamer van 12 m² geven samen ongeveer 140 W af, dat is 12 W per m². De standaard van 6 W per m² is een gemiddelde over de dag; in een kamer waar veel mensen zitten of een computer draait, mag het hoger. De g-waarde van het glas vul je in bij de constructie van het raam, de zonwering bij het raam zelf. Waar het noorden ligt, stel je in onder <button class="crumb" data-act="gotab" data-tab="set">${tt('Project')}</button> of met de noordpijl linksonder in de tekening.</p></div>
+  ${anchor('koellast')}${coolResHtml()}
+  ${anchor('koelwp')}${coolHpHtml()}
+  ${anchor('koelinhoud')}${coolVolumeHtml()}`;
 }
 // Verbruik: jaarverbruik, kosten, prijzen en de vergelijking met gas
 function viewCost() {
@@ -110,7 +136,7 @@ function viewRes() {
   ${sanityHtml(c)}
   ${checksHtml(c)}
   ${roomTableHtml(c)}
-  ${coolResHtml()}
+  ${coolSumHtml()}
   ${livingHtml()}
   ${adviceHtml(c)}
   <div class="sec"><p class="note">Het totaal per ruimte is wat de afgifte daar moet leveren; de som is een bovengrens voor de warmtepomp. Hoe de app rekent, staat in de <a href="handleiding/rekenmethode/" target="_blank" rel="noopener">handleiding</a>. Exporteren (ook als CSV) doe je onder <button class="crumb" data-act="gotab" data-tab="set">${tt('Project')}</button>.</p></div>`;
@@ -287,8 +313,7 @@ function viewSet() {
     <p class="note">ΔU geldt voor delen die aan buiten, grond of een onverwarmde ruimte grenzen. Ventilatiesysteem, WTW en infiltratie stel je in onder <button class="crumb" data-act="gotab" data-tab="vent">${tt('Ventilatie')}</button>.</p></div>
   <div class="sec"><h3>${tt('Ligging en koelen')}</h3><div class="fields">${numField('f-s-north', 'set.north', tt('Noorden'), '° met de klok mee vanaf boven', S.north, 0)}</div>
     <p class="note">De noordpijl staat linksonder in de tekening. Staat het noorden niet recht naar boven, vul dan in hoeveel graden het met de klok mee gedraaid is (bijvoorbeeld van een kaart of het kadaster). De app gebruikt dit voor de zon op de ramen bij de koellast.</p>
-    <label class="chk"><input type="checkbox" id="f-s-cool2" data-f="set.coolOn" ${S.coolOn ? 'checked' : ''}> ${tt('Ik wil ook koelen: laat de koellast en de inhoud bij koelen zien')}</label>
-    ${S.coolOn ? `<div class="fields">${numField('f-s-tsum', 'set.tSummer', tt('Buiten op een warme dag'), '°C om 15 uur', S.tSummer, 1)}${numField('f-s-tcool', 'set.tCool', tt('Binnen bij koelen'), '°C', S.tCool, 1)}${numField('f-s-qint', 'set.qInt', tt('Interne warmte'), 'W per m² vloer', S.qInt, 1)}</div><p class="note">Interne warmte is wat mensen, apparaten en verlichting afgeven. Twee mensen in een slaapkamer van 12 m² geven samen ongeveer 140 W af, dat is 12 W per m². De standaard van 6 W per m² is een gemiddelde over de dag; in een kamer waar veel mensen zitten of een computer draait, mag het hoger. De g-waarde van het glas vul je in bij de constructie van het raam, de zonwering bij het raam zelf.</p>` : ''}</div>
+    ${coolSwitchHtml('f-s-cool2')}${S.coolOn ? `<p class="note">De zomerdag, de koellast en de warmtepomp bij koelen staan onder <button class="crumb" data-act="gotab" data-tab="cool">${tt('Koelen')}</button>.</p>` : ''}</div>
   <div class="sec"><h3>${tt('Vloeren en plafonds')}</h3><p class="note">Met <i>Automatisch</i> leidt de app uit de tekening af welke ruimtes onder een vloer en boven een plafond liggen.</p>
     <div class="row"><button class="btn small" data-act="autoall">${tt('Alle vloeren en plafonds op automatisch')}</button></div></div>
   <div class="sec"><h3>${tt('Tekenen')}</h3><div class="fields">${numField('f-s-snap', 'set.snap', tt('Snapraster'), 'm', S.snap, 3)}${numField('f-s-mw', 'set.maxWall', tt('Max. wanddikte aangrenzing'), 'm', S.maxWall, 2)}</div>
@@ -360,6 +385,10 @@ function foldNotes(root) {
 let conFocus = null;
 let panelKey = '';
 function renderPanel() {
+  // older links and buttons: Installatie and Warmtepomp are now Verwarmen; Koelen only exists with the switch on
+  if (tab === 'inst' || tab === 'wp' || (tab === 'cool' && !P.settings.coolOn)) tab = 'heat';
+  const ct = document.querySelector('[data-tab="cool"]');
+  if (ct) ct.hidden = !P.settings.coolOn;
   document.querySelectorAll('[data-tab]').forEach(b => b.setAttribute('aria-selected', String(b.dataset.tab === tab)));
   resBadge();
   // keep the scroll position while editing the same thing; start at the top when something else is shown
@@ -384,8 +413,8 @@ function renderPanel() {
     else h = viewRoom(room);
   } else if (tab === 'con') h = viewCon(conFocus);
   else if (tab === 'vent') h = viewVent();
-  else if (tab === 'inst') h = viewInst();
-  else if (tab === 'wp') h = viewWp();
+  else if (tab === 'heat') h = viewHeat();
+  else if (tab === 'cool') h = viewCool();
   else if (tab === 'kost') h = viewCost();
   else if (tab === 'res') h = viewRes();
   else h = viewSet();
@@ -1476,6 +1505,10 @@ const ACTIONS = {
     setFloor(hi, true);
     if (!view3d) set3d(true);
     renderAll();
+  },
+  jump(b) {
+    const t = document.getElementById(b.dataset.to);
+    if (t) t.scrollIntoView({ block: 'start' });
   },
   gotab(b) {
     tab = b.dataset.tab;

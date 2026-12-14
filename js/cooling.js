@@ -218,10 +218,7 @@ function coolRoomHtml(room) {
 // the table under Resultaten
 function coolResHtml() {
   if (!P.settings.coolOn) return '';
-  const A = coolAll(),
-    hp = typeof hpList !== 'undefined' && hpList ? hpList.find(h => h.id === hpSel) : null,
-    kp = hp && hp.koelen && Array.isArray(hp.koelen.punten) ? hp.koelen.punten : [],
-    hpMax = kp.length ? Math.max(...kp.map(p => +p.max || 0)) * 1000 : 0;
+  const A = coolAll();
   const rows = A.per
     .map(x => {
       const p = x.k.peak,
@@ -230,7 +227,70 @@ function coolResHtml() {
     })
     .join('');
   return `<div class="sec"><h3>${tt('Koellast')}</h3>
-    <div class="kcard"><div class="kh"><span>${tt('Hele huis')} · ${hh(A.peak.h)}</span><b>${fmt(A.peak.total / 1000, 2)} kW</b></div>${hpMax > 0 ? `<div class="row">${hpMax >= A.peak.total ? `<span class="chip ok">✓ ${esc(hp.merk)} ${esc(hp.model)} koelt tot ${fmt(hpMax / 1000, 1)} kW</span>` : `<span class="chip bad">⚠ ${esc(hp.merk)} ${esc(hp.model)} koelt tot ${fmt(hpMax / 1000, 1)} kW</span>`}</div>` : ''}</div>
+    <div class="kcard"><div class="kh"><span>${tt('Hele huis')} · ${hh(A.peak.h)}</span><b>${fmt(A.peak.total / 1000, 2)} kW</b></div></div>
     <div class="tablewrap"><table class="calc"><thead><tr><th>${tt('Ruimte')}</th><th>${tt('Koellast')}</th><th>${tt('Uur')}</th><th>${tt('Zon')}</th><th>W/m²</th><th>${tt('Fancoils')}</th></tr></thead><tbody>${rows}</tbody></table></div>
     <p class="note">Per ruimte het warmste uur; voor het hele huis het uur waarop alle ruimtes samen het meest vragen. Dat is meestal minder dan de som, omdat oost- en westgevels op verschillende uren de meeste zon krijgen. Ruimtes die je niet koelt, tellen hier wel mee.</p></div>`;
+}
+
+// cooling power (kW) of a heat pump at an outdoor temperature: straight between the points of the list, the nearest
+// point outside them. key 'min' or 'max'; null when the list has no such value.
+function coolAt(hp, t, key) {
+  const kp = (hp && hp.koelen && Array.isArray(hp.koelen.punten) ? hp.koelen.punten : [])
+    .filter(p => +p[key] > 0 && Number.isFinite(+p.buiten))
+    .sort((a, b) => a.buiten - b.buiten);
+  if (!kp.length) return null;
+  if (t <= kp[0].buiten) return +kp[0][key];
+  const last = kp[kp.length - 1];
+  if (t >= last.buiten) return +last[key];
+  const i = kp.findIndex(p => p.buiten >= t),
+    a = kp[i - 1],
+    b = kp[i];
+  return +a[key] + ((+b[key] - +a[key]) * (t - a.buiten)) / (b.buiten - a.buiten);
+}
+// the heat pump when cooling, at the outdoor temperature of the summer day: enough cooling power for the peak, and does it
+// have to switch on and off (cooling load below its smallest cooling power)?
+function coolHpCheck() {
+  const hp = curHp();
+  if (!hp || !P.settings.coolOn) return null;
+  const t = P.settings.tSummer,
+    max = coolAt(hp, t, 'max'),
+    min = coolAt(hp, t, 'min'),
+    load = coolAll().peak.total / 1000;
+  return { hp, t, max, min, load, short: max != null && max < load, cycles: min != null && load < min };
+}
+function coolHpHtml() {
+  let h = `<div class="sec"><h3>${tt('Warmtepomp bij koelen')}</h3>`;
+  const k = coolHpCheck();
+  if (!k)
+    return (
+      h +
+      `<p class="note">Kies onder <button class="crumb" data-act="gotab" data-tab="heat">${tt('Verwarmen')}</button> een warmtepomp.</p></div>`
+    );
+  const name = `${esc(k.hp.merk)} ${esc(k.hp.model)}`;
+  if (k.max == null) return h + `<p class="note">Voor de ${name} staan geen koelgegevens in de lijst.</p></div>`;
+  const aanv = nv(+k.hp.koelen.aanvoer || 18, 0);
+  h += `<div class="kcard"><div class="kh"><span>${name} · ${nv(k.t, 0)} °C buiten, ${aanv} °C aanvoer</span><b>${k.min != null ? `${fmt(k.min, 1)} – ` : ''}${fmt(k.max, 1)} kW</b></div><div class="row">`;
+  h += k.short
+    ? `<span class="chip bad">⚠ koelt tot ${fmt(k.max, 1)} kW: ${fmt(k.load - k.max, 1)} kW te weinig</span>`
+    : `<span class="chip ok">✓ koelt tot ${fmt(k.max, 1)} kW, genoeg voor ${fmt(k.load, 2)} kW</span>`;
+  if (k.min != null)
+    h += k.cycles
+      ? `<span class="chip bad">⚠ kleinste vermogen ${fmt(k.min, 1)} kW: meer dan de koellast, hij gaat steeds aan en uit</span>`
+      : `<span class="chip ok">✓ kan terug tot ${fmt(k.min, 1)} kW</span>`;
+  h += `</div></div>`;
+  h +=
+    k.min == null
+      ? `<p class="note">De fabrikant geeft geen kleinste koelvermogen op, dus de app kan niet zeggen bij welke koelvraag de warmtepomp aan en uit gaat.</p>`
+      : `<p class="note">Een warmtepomp gaat aan en uit (pendelt) als het huis minder koude vraagt dan zijn kleinste koelvermogen. ${
+          k.cycles
+            ? 'Dat gebeurt hier zelfs op de warmste dag. Een kleinere warmtepomp past beter bij het koelen; anders moet de systeeminhoud de cycli lang genoeg maken.'
+            : `Op de warmste dag is de koelvraag ${fmt(k.load, 2)} kW; op een gewone zomerdag is die veel kleiner. Zakt hij onder ${fmt(k.min, 1)} kW, dan gaat de warmtepomp aan en uit.`
+        } Hoe lang hij dan minstens draait en hoe vaak hij start, hangt af van de <button class="crumb" data-act="jump" data-to="j-koelinhoud">${tt('systeeminhoud bij koelen')}</button>.</p>`;
+  return h + '</div>';
+}
+// one line under Resultaten: the whole house and a link to Koelen
+function coolSumHtml() {
+  if (!P.settings.coolOn) return '';
+  const A = coolAll();
+  return `<div class="sec"><div class="kcard"><div class="kh"><span>${tt('Koellast')} · ${hh(A.peak.h)}</span><b>${fmt(A.peak.total / 1000, 2)} kW</b></div></div><p class="note">Per ruimte, met de warmtepomp en de inhoud bij koelen, onder <button class="crumb" data-act="gotab" data-tab="cool">${tt('Koelen')}</button>.</p></div>`;
 }

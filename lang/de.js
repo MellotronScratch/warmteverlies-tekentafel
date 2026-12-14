@@ -17,15 +17,15 @@ I18N_DATA.de = {
   nu: 'jetzt',
   VV: 'FBH',
   nieuw: 'neu',
-  'Dit element gaat eruit. Het telt alleen mee voor de situatie van nu (de kolom Nu onder Installatie en Geschikt voor een warmtepomp), niet meer voor de afgifte, de stooklijn en het leidingnet.':
-    'Dieser Heizkörper entfällt. Er zählt nur für die heutige Situation (Spalte Jetzt unter Anlage und Geeignet für eine Wärmepumpe), nicht mehr für die Wärmeabgabe, die Heizkurve und das Rohrnetz.',
-  'Dit element komt er nieuw bij. De afgifte, de stooklijn en het leidingnet rekenen ermee; in de kolom Nu onder Installatie telt het nog niet mee. Zet de radiator die het vervangt op Vervalt.':
-    'Diese Heizfläche kommt neu hinzu. Wärmeabgabe, Heizkurve und Rohrnetz rechnen damit; in der Spalte Jetzt unter Anlage zählt sie noch nicht. Setzen Sie den Heizkörper, den sie ersetzt, auf Entfällt.',
+  'Dit element gaat eruit. Het telt alleen mee voor de situatie van nu (de kolom Nu onder Verwarmen en Geschikt voor een warmtepomp), niet meer voor de afgifte, de stooklijn en het leidingnet.':
+    'Dieser Heizkörper entfällt. Er zählt nur für die heutige Situation (Spalte Jetzt unter Heizen und Geeignet für eine Wärmepumpe), nicht mehr für die Wärmeabgabe, die Heizkurve und das Rohrnetz.',
+  'Dit element komt er nieuw bij. De afgifte, de stooklijn en het leidingnet rekenen ermee; in de kolom Nu onder Verwarmen telt het nog niet mee. Zet de radiator die het vervangt op Vervalt.':
+    'Diese Heizfläche kommt neu hinzu. Wärmeabgabe, Heizkurve und Rohrnetz rechnen damit; in der Spalte Jetzt unter Heizen zählt sie noch nicht. Setzen Sie den Heizkörper, den sie ersetzt, auf Entfällt.',
   '⚠ {kw} kW tekort in de zone': '⚠ {kw} kW fehlen in der Zone',
   '⚠ {kw} kW tekort': '⚠ {kw} kW fehlen',
   'Deze ruimte heeft geen radiator of vloerverwarming.': 'Dieser Raum hat keinen Heizkörper und keine Fußbodenheizung.',
-  'De afgifte is te klein bij de ontwerptemperatuur. Onder Installatie staat wat je kunt doen.':
-    'Die Wärmeabgabe ist bei der Auslegungstemperatur zu klein. Unter Anlage steht, was Sie tun können.',
+  'De afgifte is te klein bij de ontwerptemperatuur. Onder Verwarmen staat wat je kunt doen.':
+    'Die Wärmeabgabe ist bei der Auslegungstemperatur zu klein. Unter Heizen steht, was Sie tun können.',
   'Nu {a} kW, na vervanging {b} kW': 'Jetzt {a} kW, nach dem Austausch {b} kW',
   'Laden…': 'Laden…',
   Plattegrond: 'Grundriss',
@@ -197,13 +197,23 @@ I18N_DATA.de = {
   Totaal: 'Gesamt',
   'Inhoud warmtepomp': 'Inhalt Wärmepumpe',
   'Schakelvat (extra inhoud)': 'Reihenpuffer (zusätzliches Volumen)',
+  Koelen: 'Kühlen',
+  droog: 'trocken',
+  condenserend: 'kondensierend',
+  'Warmtepomp bij koelen': 'Wärmepumpe beim Kühlen',
+  'systeeminhoud bij koelen': 'Systemvolumen beim Kühlen',
+  'Systeeminhoud bij koelen': 'Systemvolumen beim Kühlen',
+  'Ik wil ook koelen': 'Ich möchte auch kühlen',
+  Leidingen: 'Rohrleitungen',
+  Inhoud: 'Volumen',
+  Tapwater: 'Warmwasser',
+  Zomerdag: 'Sommertag',
   Verwarmen: 'Heizen',
   'Kortste looptijd compressor bij koelen': 'Kürzeste Laufzeit des Verdichters beim Kühlen',
   'Looptijd laten volgen uit de systeeminhoud': 'Laufzeit aus dem Systemvolumen ableiten',
   'Schommeling koelwater': 'Schwankung Kühlwasser',
   'Koelen, droog (vloer of wand)': 'Kühlen, trocken (Boden oder Wand)',
   'Koelen, condenserend (fancoils)': 'Kühlen, kondensierend (Gebläsekonvektoren)',
-  'Ik wil ook koelen: laat de inhoud bij koelen zien': 'Ich möchte auch kühlen: Volumen beim Kühlen anzeigen',
   'ventilator uit': 'Ventilator aus',
   'laagste stand': 'niedrigste Stufe',
   'lage stand': 'niedrige Stufe',
@@ -231,8 +241,6 @@ I18N_DATA.de = {
   'Noorden: {x}° — klik om in te stellen': 'Norden: {x}° — klicken Sie zum Einstellen',
   'Binnen bij koelen': 'Innen beim Kühlen',
   'Buiten op een warme dag': 'Außen an einem heißen Tag',
-  'Ik wil ook koelen: laat de koellast en de inhoud bij koelen zien':
-    'Ich möchte auch kühlen: Kühllast und Volumen beim Kühlen anzeigen',
   'Interne warmte': 'Interne Wärme',
   'Ligging en koelen': 'Ausrichtung und Kühlen',
   Noorden: 'Norden',
@@ -607,7 +615,6 @@ I18N_DATA.de = {
   'Vloerverwarming kun je achteraf moeilijk vergroten; een extra radiator of convector erbij kan wel.':
     'Eine Fußbodenheizung lässt sich nachträglich kaum vergrößern; ein zusätzlicher Heizkörper oder Konvektor ist möglich.',
   'Te weinig afgifte: wat kun je doen': 'Zu wenig Wärmeabgabe: was Sie tun können',
-  Installatie: 'Anlage',
   'Wil je toch nu al beginnen, dan kan een hybride warmtepomp: de cv-ketel springt bij op de koudste dagen. Na het isoleren en aanpassen van de afgifte kan de ketel er alsnog uit.':
     'Wenn Sie trotzdem jetzt schon beginnen möchten, ist eine Hybrid-Wärmepumpe möglich: der Gaskessel hilft an den kältesten Tagen. Nach dem Dämmen und Anpassen der Heizflächen kann der Kessel immer noch raus.',
   'Projecten worden automatisch opgeslagen in je Claude-account, alleen zichtbaar voor jou.':

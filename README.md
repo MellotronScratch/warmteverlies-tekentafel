@@ -32,8 +32,9 @@ Teken de plattegrond van je woning en zie direct het warmteverlies per ruimte. D
 5. **[Constructies en isolatiewaarde](docs/constructies.md)**: U-waarde invullen of opbouwen in lagen, en koppelen aan wanden.
 6. **[Ventilatie en infiltratie](docs/ventilatie.md)**: systeem A, C of D, luchtstromen tussen ruimtes en qv10.
 7. **[Radiatoren, convectoren en vloerverwarming](docs/afgifte.md)**: vermogen en omrekening, ventilatoren (boosters), radiatoradvies, een radiator vervangen en vloerverwarming.
-8. **[Stooklijn, leidingen en warmtepomp](docs/installatie.md)**: stooklijn, debiet, systeeminhoud (bij verwarmen en bij droog of condenserend koelen), leidingnet en indexcircuit, thermostaatkranen, appendages, of het huis geschikt is voor een warmtepomp, en de warmtepompkeuze.
-9. **[Rekenmethode, woonoppervlak en gegevens](docs/rekenmethode.md)**: hoe er gerekend wordt, het woonoppervlak en de gegevens waarmee de app rekent.
+8. **[Stooklijn, leidingen en warmtepomp](docs/installatie.md)**: stooklijn, debiet, systeeminhoud, leidingnet en indexcircuit, thermostaatkranen, appendages, of het huis geschikt is voor een warmtepomp, en de warmtepompkeuze.
+9. **[Koelen](docs/koelen.md)**: koelen aanzetten, de zomerdag, de koellast per ruimte, of de warmtepomp genoeg koelt zonder te pendelen, en de systeeminhoud bij koelen.
+10. **[Rekenmethode, woonoppervlak en gegevens](docs/rekenmethode.md)**: hoe er gerekend wordt, het woonoppervlak en de gegevens waarmee de app rekent.
 
 De handleiding staat ook als website op [warmtepomptekentafel.nl/handleiding](https://warmtepomptekentafel.nl/handleiding/). Elke pagina heeft bovenaan en onderaan links naar de vorige en volgende pagina.
 

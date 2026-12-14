@@ -265,7 +265,7 @@ function viewPipe(pp) {
   <p class="note">Stromingsgeluid hoor je alleen bij een leiding die in een kamer in het zicht loopt. Een weggewerkte leiding mag daarom sneller stromen: tot ${nv(V_MAX, 1)} m/s in plaats van ${nv(V_OK, 1)} m/s. Daarboven is ook een weggewerkte leiding te klein, omdat het drukverlies snel oploopt. In de tekening is een weggewerkte leiding gestreept.</p>
   ${netPipeHtml(pp)}
   <div class="det">Getekend ${fmt(len)} m + extra ${fmt(pp.extra)} m = ${fmt(tot)} m<br>Inhoud aanvoer + retour: <b>${fmt(vol, 1)} liter</b><br>Draagt bij ${nv(vl, 1)} m/s ongeveer ${fmt(cap, 1)} kW (ΔT ${fmt(sysDT(), 1)} K)</div>
-  <p class="note">Eén lijn staat voor aanvoer én retour. Vul bij <i>Extra lengte</i> stukken in die je niet tekent. Koppelingen en bochten tellen niet mee. De inhoud gaat mee in de systeeminhoud onder <button class="crumb" data-act="gotab" data-tab="wp">${tt('Warmtepomp')}</button>.</p>
+  <p class="note">Eén lijn staat voor aanvoer én retour. Vul bij <i>Extra lengte</i> stukken in die je niet tekent. Koppelingen en bochten tellen niet mee. De inhoud gaat mee in de systeeminhoud onder <button class="crumb" data-act="gotab" data-tab="heat">${tt('Verwarmen')}</button>.</p>
   <p class="note">Hoekpunt verslepen: sleep het. Klik op een + om een punt toe te voegen, en dubbelklik op een punt om het weg te halen.</p>
   <div class="row"><button class="btn danger" data-act="delpipe">${tt('Leiding verwijderen')}</button></div>`;
 }
@@ -335,29 +335,33 @@ function coolVolume(hp) {
 }
 // the other way round: the shortest compressor run (minutes) that a volume (litres) allows at the smallest cooling power (kW)
 const coolRunOf = (vol, pMin, swing) => (pMin > 0 ? (vol * 1.163 * swing * 60) / (pMin * 1000) : 0);
+// a card with the required volume and whether there is enough
+const volChip = (have, need) =>
+  have >= need
+    ? `<span class="chip ok">✓ voldoende inhoud (${fmt(have, 0)} l)</span>`
+    : `<span class="chip bad">⚠ ${fmt(need - have, 0)} l te weinig: overweeg een schakelvat</span>`;
+const volCard = (title, have, need, note) =>
+  `<div class="kcard"><div class="kh"><span>${title}</span><b>${fmt(need, 0)} l</b></div><div class="row">${volChip(have, need)}</div><span class="note">${note}</span></div>`;
+// the water that counts when cooling: dry (floor or wall, everything) and condensing (fancoils: the floor and radiators are closed)
+const coolVols = v => ({ dry: v.total, cond: v.pipes + v.fan + v.hp + v.buf });
+// the volume needed for heating (the manufacturer's figure, otherwise the rule of thumb per kW)
+function heatVolReq(hp) {
+  const max7 = hpAt(hp, 7, 'max');
+  return { max7, req: +hp.minInhoud > 0 ? +hp.minInhoud : P.settings.minVolL * max7 };
+}
 function volumeHtml() {
   if (!hpList) return '';
   const S = P.settings,
     v = systemVolume(),
-    hp = hpList.find(h => h.id === hpSel);
-  const max7 = hp ? hpAt(hp, 7, 'max') : 0,
-    req = hp ? (+hp.minInhoud > 0 ? +hp.minInhoud : S.minVolL * max7) : 0,
-    cool = hp ? coolVolume(hp) : null,
-    dry = v.total,
-    cond = v.pipes + v.fan + v.hp + v.buf;
-  const row = (l, x) => `<tr><td>${l}</td><td>${fmt(x, 1)} l</td></tr>`,
-    chip = (have, need) =>
-      have >= need
-        ? `<span class="chip ok">✓ voldoende inhoud (${fmt(have, 0)} l)</span>`
-        : `<span class="chip bad">⚠ ${fmt(need - have, 0)} l te weinig: overweeg een schakelvat</span>`,
-    card = (title, have, need, note) =>
-      `<div class="kcard"><div class="kh"><span>${title}</span><b>${fmt(need, 0)} l</b></div><div class="row">${chip(have, need)}</div><span class="note">${note}</span></div>`;
+    hp = curHp();
+  const row = (l, x) => `<tr><td>${l}</td><td>${fmt(x, 1)} l</td></tr>`;
   let h = `<div class="sec"><h3>${tt('Systeeminhoud')}</h3>
     <div class="tablewrap"><table class="calc"><tbody>${row(tt('Leidingen (getekend, aanvoer + retour)'), v.pipes)}${row(tt('Radiatoren, convectoren en fancoils'), v.rad)}${row(tt('Vloerverwarming (lussen 16×2)'), v.vv)}${row(tt('Warmtepomp'), v.hp)}${v.buf > 0 ? row(tt('Schakelvat'), v.buf) : ''}<tr class="sum"><td>${tt('Totaal')}</td><td>${fmt(v.total, 0)} l</td></tr></tbody></table></div>
     <div class="fields">${numField('f-s-hpvol', 'set.hpVol', tt('Inhoud warmtepomp'), 'l', S.hpVol, 1)}${numField('f-s-buf', 'set.bufVol', tt('Schakelvat (extra inhoud)'), 'l', S.bufVol, 0)}${numField('f-s-minv', 'set.minVolL', tt('Vuistregel minimaal'), 'l per kW', S.minVolL, 1)}</div>`;
   if (!hp) h += '<p class="note">Kies hierboven een warmtepomp om de inhoud te beoordelen.</p>';
   else {
-    h += card(
+    const { max7, req } = heatVolReq(hp);
+    h += volCard(
       `${tt('Verwarmen')}: ${esc(hp.merk)} ${esc(hp.model)}`,
       v.total,
       req,
@@ -365,58 +369,76 @@ function volumeHtml() {
         ? tt('Minimale inhoud volgens de opgave in de warmtepomplijst.')
         : `Vuistregel: ${nv(S.minVolL, 1)} l per kW maximaal vermogen bij +7 °C (${fmt(max7, 1)} kW). Kijk in de installatiehandleiding voor de echte eis.`
     );
-    if (cool)
-      h += `<label class="chk"><input type="checkbox" id="f-s-cool" data-f="set.coolOn" ${S.coolOn ? 'checked' : ''}> ${tt('Ik wil ook koelen: laat de inhoud bij koelen zien')}</label>`;
-    if (cool && S.coolOn) {
-      const fromVol = !!S.coolFromVol,
-        how = cool.own
-          ? 'Minimale inhoud bij koelen volgens de opgave in de warmtepomplijst.'
-          : `${fmt(cool.pMin, 1)} kW kleinste koelvermogen × ${nv(S.coolRun, 1)} min ÷ (1,16 Wh per liter per K × ${nv(S.coolSwing, 1)} K).`,
-        // the other way round: how long the compressor runs at least with the volume there is, and how often it starts at most
-        run = vol => coolRunOf(vol, cool.pMin, S.coolSwing),
-        runTxt = vol => {
-          const t = run(vol);
-          return t > 0
-            ? `${fmt(t, 1)} min kortste looptijd, hooguit ${fmt(60 / (4 * t), 1)} starts per uur`
-            : 'geen inhoud, dus geen looptijd';
-        },
-        runCard = (title, vol, note) =>
-          `<div class="kcard"><div class="kh"><span>${title}</span><b>${fmt(run(vol), 1)} min</b></div><div class="row"><span class="chip">${fmt(vol, 0)} l · ${runTxt(vol)}</span></div><span class="note">${note}</span></div>`;
-      h += `<label class="chk"><input type="checkbox" id="f-s-cfromvol" data-f="set.coolFromVol" ${fromVol ? 'checked' : ''}> ${tt('Looptijd laten volgen uit de systeeminhoud')}</label>`;
-      h += `<div class="fields">${fromVol ? '' : numField('f-s-crun', 'set.coolRun', tt('Kortste looptijd compressor bij koelen'), 'min', S.coolRun, 1)}${numField('f-s-cswing', 'set.coolSwing', tt('Schommeling koelwater'), 'K', S.coolSwing, 1)}</div>`;
-      const dryNote = 'Telt alles mee, net als bij verwarmen.',
-        condNote = `Telt alleen leidingen, fancoils, de warmtepomp en het schakelvat: vloerverwarming en radiatoren gaan dicht, anders slaat er vocht op neer.${v.fan > 0 ? '' : ' <b>Er zijn geen fancoils getekend.</b>'}`;
-      if (fromVol) {
-        const how2 = `Inhoud × 1,16 Wh per liter per K × ${nv(S.coolSwing, 1)} K ÷ ${fmt(cool.pMin, 1)} kW kleinste koelvermogen.`;
-        h += runCard(tt('Koelen, droog (vloer of wand)'), dry, `${how2} ${dryNote}`);
-        h += runCard(tt('Koelen, condenserend (fancoils)'), cond, `${how2} ${condNote}`);
-      } else {
-        h += card(
-          tt('Koelen, droog (vloer of wand)'),
-          dry,
-          cool.req,
-          `${how} Met de inhoud die er nu is: ${runTxt(dry)}. ${dryNote}`
-        );
-        h += card(
-          tt('Koelen, condenserend (fancoils)'),
-          cond,
-          cool.req,
-          `${how} Met de inhoud die er nu is: ${runTxt(cond)}. ${condNote}`
-        );
-      }
-      h += `<p class="note">Bij koelen hoeft de warmtepomp niet te ontdooien, maar het water mag maar een paar graden schommelen. Droog koelen gebeurt met water van ongeveer 18 °C: kouder geeft condens op de vloer. Condenserend koelen met fancoils gebeurt met water van ongeveer 7 °C: kouder geeft kans op bevriezing in de warmtewisselaar. De eis per kW is voor beide gelijk; het verschil zit in wat meetelt. Het koelvermogen komt uit de lijst (bij ${nv(+hp.koelen.aanvoer || 18, 0)} °C aanvoer). Bij 7 °C is het kleiner, dus de eis voor condenserend koelen is dan iets lager dan hier staat.</p>
-        <p class="note"><b>Wat de kortste looptijd betekent.</b> Is de koelvraag groter dan het kleinste koelvermogen, dan draait de warmtepomp gewoon door. Pas als het huis minder koude vraagt, moet hij aan en uit. De looptijd is dan hoe lang de compressor minstens draait voordat het water de toegestane schommeling kouder is geworden; met koelvraag erbij draait hij langer. Daarna staat hij stil tot het huis het water weer zo veel heeft opgewarmd. Aan en uit samen duren het kortst als de koelvraag de helft van het kleinste koelvermogen is: dan vier keer de kortste looptijd. Bij 6 minuten is dat 24 minuten, dus hooguit 2,5 starts per uur, en alleen bij die ene koelvraag. Het is dus een ondergrens, geen streefwaarde. Fabrikanten geven vaak een kortste looptijd of een grootste aantal starts per uur op (bijvoorbeeld 6 per uur); houd die aan. Een langere looptijd geeft rustiger bedrijf, maar vraagt evenredig meer inhoud: 10 minuten geeft hooguit 1,5 starts per uur.</p>`;
-    } else if (!cool && S.coolOn)
-      h +=
-        hp.koelen && Array.isArray(hp.koelen.punten) && hp.koelen.punten.length
-          ? `<p class="note">De fabrikant geeft voor deze warmtepomp geen kleinste koelvermogen op, alleen ${fmt(Math.max(...hp.koelen.punten.map(p => +p.max || 0)), 1)} kW bij ${nv(+hp.koelen.aanvoer || 18, 0)} °C aanvoer. Zonder kleinste koelvermogen beoordeelt de app de inhoud bij koelen niet.</p>`
-          : `<p class="note">Voor deze warmtepomp staan geen koelgegevens in de lijst, dus de app beoordeelt de inhoud bij koelen niet.</p>`;
+    if (S.coolOn)
+      h += `<p class="note">De inhoud bij koelen staat onder <button class="crumb" data-act="gotab" data-tab="cool">${tt('Koelen')}</button>.</p>`;
   }
   return (
     h +
     `<p class="note">Een warmtepomp heeft genoeg water in het systeem nodig om te kunnen ontdooien en niet te vaak aan en uit te gaan. Tel alleen kringen mee die altijd open staan. Hebben radiatoren thermostaatkranen of heeft de vloerverwarming ruimteregeling, dan is de werkelijke inhoud lager. Is de inhoud te klein, dan vergroot een <b>schakelvat</b> de systeeminhoud; bij koelen moet dat tegen condens geïsoleerd zijn. Een <b>buffervat</b> tussen aanvoer en retour (hydraulische scheiding) is iets anders: dat heb je nodig als de warmtepomp meer water moet rondpompen dan het afgiftesysteem aankan, of bij meerdere pompgroepen, zoals vloerverwarming met een eigen mengpomp. Dat volgt niet uit de inhoud maar uit het debiet. Overleg het met de installateur.</p>
     <p class="note">Indicatieve inhoud: paneelradiatoren per meter (bij 600 mm hoog: T11 3 l, T22 5,8 l, T33 8,5 l), kolomradiatoren per lid (staal 0,4 tot 1 l, gietijzer 0,8 tot 1,3 l), andere radiatoren 3,4 l per kW, convectoren een of meer lussen koperbuis 15 mm over de lengte min 15 cm (een lus is twee buizen), fancoils 0,5 l per kW. Aansluitleidingen naar de radiatoren tellen alleen mee als je ze tekent.</p></div>`
   );
+}
+// the system volume when cooling (tab Koelen): required volume, or the other way round the shortest run it allows
+function coolVolumeHtml() {
+  const S = P.settings,
+    hp = curHp();
+  let h = `<div class="sec"><h3>${tt('Systeeminhoud bij koelen')}</h3>`;
+  if (!hp)
+    return (
+      h +
+      `<p class="note">Kies onder <button class="crumb" data-act="gotab" data-tab="heat">${tt('Verwarmen')}</button> een warmtepomp om de inhoud bij koelen te beoordelen.</p></div>`
+    );
+  const cool = coolVolume(hp);
+  if (!cool)
+    return (
+      h +
+      (hp.koelen && Array.isArray(hp.koelen.punten) && hp.koelen.punten.length
+        ? `<p class="note">De fabrikant geeft voor deze warmtepomp geen kleinste koelvermogen op, alleen ${fmt(Math.max(...hp.koelen.punten.map(p => +p.max || 0)), 1)} kW bij ${nv(+hp.koelen.aanvoer || 18, 0)} °C aanvoer. Zonder kleinste koelvermogen beoordeelt de app de inhoud bij koelen niet.</p>`
+        : `<p class="note">Voor deze warmtepomp staan geen koelgegevens in de lijst, dus de app beoordeelt de inhoud bij koelen niet.</p>`) +
+      '</div>'
+    );
+  const v = systemVolume(),
+    { dry, cond } = coolVols(v),
+    fromVol = !!S.coolFromVol,
+    how = cool.own
+      ? 'Minimale inhoud bij koelen volgens de opgave in de warmtepomplijst.'
+      : `${fmt(cool.pMin, 1)} kW kleinste koelvermogen × ${nv(S.coolRun, 1)} min ÷ (1,16 Wh per liter per K × ${nv(S.coolSwing, 1)} K).`,
+    // the other way round: how long the compressor runs at least with the volume there is, and how often it starts at most
+    run = vol => coolRunOf(vol, cool.pMin, S.coolSwing),
+    runTxt = vol => {
+      const t = run(vol);
+      return t > 0
+        ? `${fmt(t, 1)} min kortste looptijd, hooguit ${fmt(60 / (4 * t), 1)} starts per uur`
+        : 'geen inhoud, dus geen looptijd';
+    },
+    runCard = (title, vol, note) =>
+      `<div class="kcard"><div class="kh"><span>${title}</span><b>${fmt(run(vol), 1)} min</b></div><div class="row"><span class="chip">${fmt(vol, 0)} l · ${runTxt(vol)}</span></div><span class="note">${note}</span></div>`,
+    dryNote = 'Telt alles mee, net als bij verwarmen.',
+    condNote = `Telt alleen leidingen, fancoils, de warmtepomp en het schakelvat: vloerverwarming en radiatoren gaan dicht, anders slaat er vocht op neer.${v.fan > 0 ? '' : ' <b>Er zijn geen fancoils getekend.</b>'}`;
+  h += `<p class="note">Totale inhoud ${fmt(v.total, 0)} l; hoe die is opgebouwd en de inhoud van de warmtepomp en een schakelvat staan onder <button class="crumb" data-act="gotab" data-tab="heat">${tt('Verwarmen')}</button>.</p>`;
+  h += `<label class="chk"><input type="checkbox" id="f-s-cfromvol" data-f="set.coolFromVol" ${fromVol ? 'checked' : ''}> ${tt('Looptijd laten volgen uit de systeeminhoud')}</label>`;
+  h += `<div class="fields">${fromVol ? '' : numField('f-s-crun', 'set.coolRun', tt('Kortste looptijd compressor bij koelen'), 'min', S.coolRun, 1)}${numField('f-s-cswing', 'set.coolSwing', tt('Schommeling koelwater'), 'K', S.coolSwing, 1)}</div>`;
+  if (fromVol) {
+    const how2 = `Inhoud × 1,16 Wh per liter per K × ${nv(S.coolSwing, 1)} K ÷ ${fmt(cool.pMin, 1)} kW kleinste koelvermogen.`;
+    h += runCard(tt('Koelen, droog (vloer of wand)'), dry, `${how2} ${dryNote}`);
+    h += runCard(tt('Koelen, condenserend (fancoils)'), cond, `${how2} ${condNote}`);
+  } else {
+    h += volCard(
+      tt('Koelen, droog (vloer of wand)'),
+      dry,
+      cool.req,
+      `${how} Met de inhoud die er nu is: ${runTxt(dry)}. ${dryNote}`
+    );
+    h += volCard(
+      tt('Koelen, condenserend (fancoils)'),
+      cond,
+      cool.req,
+      `${how} Met de inhoud die er nu is: ${runTxt(cond)}. ${condNote}`
+    );
+  }
+  h += `<p class="note">Bij koelen hoeft de warmtepomp niet te ontdooien, maar het water mag maar een paar graden schommelen. Droog koelen gebeurt met water van ongeveer 18 °C: kouder geeft condens op de vloer. Condenserend koelen met fancoils gebeurt met water van ongeveer 7 °C: kouder geeft kans op bevriezing in de warmtewisselaar. De eis per kW is voor beide gelijk; het verschil zit in wat meetelt. Het koelvermogen komt uit de lijst (bij ${nv(+hp.koelen.aanvoer || 18, 0)} °C aanvoer). Bij 7 °C is het kleiner, dus de eis voor condenserend koelen is dan iets lager dan hier staat.</p>
+        <p class="note"><b>Wat de kortste looptijd betekent.</b> Is de koelvraag groter dan het kleinste koelvermogen, dan draait de warmtepomp gewoon door. Pas als het huis minder koude vraagt, moet hij aan en uit. De looptijd is dan hoe lang de compressor minstens draait voordat het water de toegestane schommeling kouder is geworden; met koelvraag erbij draait hij langer. Daarna staat hij stil tot het huis het water weer zo veel heeft opgewarmd. Aan en uit samen duren het kortst als de koelvraag de helft van het kleinste koelvermogen is: dan vier keer de kortste looptijd. Bij 6 minuten is dat 24 minuten, dus hooguit 2,5 starts per uur, en alleen bij die ene koelvraag. Het is dus een ondergrens, geen streefwaarde. Fabrikanten geven vaak een kortste looptijd of een grootste aantal starts per uur op (bijvoorbeeld 6 per uur); houd die aan. Een langere looptijd geeft rustiger bedrijf, maar vraagt evenredig meer inhoud: 10 minuten geeft hooguit 1,5 starts per uur.</p>`;
+  return h + '</div>';
 }
 const V_OK = 0.5, // m/s: above this a visible pipe gives audible flow noise
   V_MAX = 0.8; // m/s: above this a pipe is too small (much pressure drop), also when it is hidden away
@@ -1011,9 +1033,9 @@ function planHtml(em) {
     .map(([k, l]) => `<option value="${k}" ${plan === k ? 'selected' : ''}>${l}</option>`)
     .join('')}</select></label>${
     plan === 'new'
-      ? `<p class="note">${tt('Dit element komt er nieuw bij. De afgifte, de stooklijn en het leidingnet rekenen ermee; in de kolom Nu onder Installatie telt het nog niet mee. Zet de radiator die het vervangt op Vervalt.')}</p>`
+      ? `<p class="note">${tt('Dit element komt er nieuw bij. De afgifte, de stooklijn en het leidingnet rekenen ermee; in de kolom Nu onder Verwarmen telt het nog niet mee. Zet de radiator die het vervangt op Vervalt.')}</p>`
       : plan === 'gone'
-        ? `<p class="note">${tt('Dit element gaat eruit. Het telt alleen mee voor de situatie van nu (de kolom Nu onder Installatie en Geschikt voor een warmtepomp), niet meer voor de afgifte, de stooklijn en het leidingnet.')}</p>`
+        ? `<p class="note">${tt('Dit element gaat eruit. Het telt alleen mee voor de situatie van nu (de kolom Nu onder Verwarmen en Geschikt voor een warmtepomp), niet meer voor de afgifte, de stooklijn en het leidingnet.')}</p>`
         : ''
   }`;
 }

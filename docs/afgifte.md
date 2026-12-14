@@ -55,7 +55,7 @@ Is de afgifte in een ruimte te klein bij de ingestelde aanvoer- en retourtempera
 - **vervangen**: dezelfde tabel voor één radiator die de hele ruimte verwarmt;
 - **boosters**: of ventilatoren onder de bestaande radiator het tekort zouden dekken.
 
-Onder **Installatie → Te weinig afgifte: wat kun je doen** staan alle ruimtes met een tekort, met per ruimte concrete voorstellen en wat ze opleveren in watt:
+Onder **Verwarmen → Te weinig afgifte: wat kun je doen** staan alle ruimtes met een tekort, met per ruimte concrete voorstellen en wat ze opleveren in watt:
 
 - **dikker op dezelfde plek**: een paneelradiator van dezelfde hoogte en lengte, maar een dikker type (bijvoorbeeld T10 → T21 of T22 → T33). Dat is vaak het eenvoudigst, want de aansluitingen blijven zitten;
 - **langer** of **hoger**: hetzelfde type met de lengte of hoogte die nodig is, als daar ruimte voor is;
@@ -79,7 +79,7 @@ Weet je al wat er voor een radiator of convector in de plaats komt, geef dat dan
 
 Eronder zie je wat het element nu geeft en wat het na de vervanging geeft, en of de ruimte (of de zone) dan genoeg warmte krijgt.
 
-Net als bij aangevinkte verbeteradviezen rekent de installatie daarna met de vervanging: de afgifte per ruimte, de stooklijn, de leidingen, de voorinstelling van de kranen en de systeeminhoud. Onder **Installatie → Afgifte** staat dan een extra kolom **Nu** met de afgifte van wat er nu hangt (in rood als dat te weinig is), en in de kolom *Afgifte* staat *na vervanging*. De voorstellen bij te weinig afgifte gaan uit van de nieuwe radiator. Bij de ruimte staat *wordt vervangen* achter het element, en in het rapport staat in de tabel *Afgifte* wat het wordt.
+Net als bij aangevinkte verbeteradviezen rekent de installatie daarna met de vervanging: de afgifte per ruimte, de stooklijn, de leidingen, de voorinstelling van de kranen en de systeeminhoud. Onder **Verwarmen → Afgifte** staat dan een extra kolom **Nu** met de afgifte van wat er nu hangt (in rood als dat te weinig is), en in de kolom *Afgifte* staat *na vervanging*. De voorstellen bij te weinig afgifte gaan uit van de nieuwe radiator. Bij de ruimte staat *wordt vervangen* achter het element, en in het rapport staat in de tabel *Afgifte* wat het wordt.
 
 Met **Vervanging weghalen** rekent het element weer zoals het nu is.
 
@@ -91,7 +91,7 @@ Wil je een radiator vervangen door iets anders, bijvoorbeeld vloerverwarming, te
 - **Komt erbij**: nieuw, zoals de vloerverwarming die je wilt leggen. Het telt mee voor de afgifte, de stooklijn en het leidingnet, maar niet voor de situatie van nu;
 - **Vervalt**: het element gaat eruit, zoals de radiator die de vloerverwarming vervangt. Het telt alleen nog mee voor de situatie van nu.
 
-Net als bij een vervanging zie je onder **Installatie → Afgifte** de kolom **Nu** naast de afgifte na de aanpassing, en vergelijkt *Geschikt voor een warmtepomp?* het huis van nu met het huis na de aanpassing. In de tekening staat een element dat vervalt half doorzichtig, met *→ vervalt* achter het vermogen; een nieuw element heeft *nieuw* in het label.
+Net als bij een vervanging zie je onder **Verwarmen → Afgifte** de kolom **Nu** naast de afgifte na de aanpassing, en vergelijkt *Geschikt voor een warmtepomp?* het huis van nu met het huis na de aanpassing. In de tekening staat een element dat vervalt half doorzichtig, met *→ vervalt* achter het vermogen; een nieuw element heeft *nieuw* in het label.
 
 In de tekening staat bij een element met een vervanging eerst het vermogen van nu (lichter), een pijl en dan het vermogen na vervanging, bijvoorbeeld *0,23 → 0,78 kW*. Een ⟳ betekent: met ventilatoren.
 
@@ -115,7 +115,7 @@ Ga je eerst isoleren en daarna de radiatoren aanpassen, vink dan onder **Resulta
 - de voorstellen bij te weinig afgifte;
 - de keuze van de warmtepomp en het jaarverbruik.
 
-Onder *Installatie*, bij de stooklijn en bij elke ruimte staat dan duidelijk dat het om de situatie na het isoleren gaat, met bij een ruimte ook het verlies van nu. Dat klopt pas als de maatregelen zijn uitgevoerd: tot die tijd is er meer afgifte of een hogere aanvoertemperatuur nodig. Vink de adviezen uit om met het huis van nu te rekenen. Het warmteverlies onder *Resultaten* blijft altijd dat van nu.
+Onder *Verwarmen*, bij de stooklijn en bij elke ruimte staat dan duidelijk dat het om de situatie na het isoleren gaat, met bij een ruimte ook het verlies van nu. Dat klopt pas als de maatregelen zijn uitgevoerd: tot die tijd is er meer afgifte of een hogere aanvoertemperatuur nodig. Vink de adviezen uit om met het huis van nu te rekenen. Het warmteverlies onder *Resultaten* blijft altijd dat van nu.
 
 ---
 

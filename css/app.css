@@ -1009,6 +1009,15 @@ table.calc tr.miss td {
   border-color: var(--accent);
   box-shadow: inset 4px 0 0 var(--accent);
 }
+/* the short links at the top of Verwarmen and Koelen, and the empty anchors they jump to */
+.row.jumps {
+  gap: 4px 6px;
+  color: var(--muted);
+}
+.anchor {
+  display: block;
+  height: 0;
+}
 .row {
   display: flex;
   gap: 8px;

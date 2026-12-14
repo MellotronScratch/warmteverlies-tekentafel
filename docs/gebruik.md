@@ -14,14 +14,14 @@ Met de **taalknop** helemaal rechtsboven (NL, EN, DE) kies je de taal van de app
 
 Met **Over** onderaan de gereedschapsbalk links open je een venster met links naar deze handleiding en naar de pagina waar je een fout meldt of een idee deelt.
 
-Het paneel heeft zeven tabbladen. Is het paneel smal, dan staan ze op twee regels.
+Het paneel heeft zeven tabbladen, en een achtste als je koelen aanzet. Is het paneel smal, dan staan ze op twee regels.
 - **Selectie**: wat je in de tekening hebt aangeklikt. Is er niets aangeklikt, dan staat hier een tabel met de ruimtes op de verdieping waar je bent.
 - **Constructies**: wanden, ramen, vloeren en daken met hun U-waarde.
 - **Ventilatie**: ventilatie en infiltratie.
-- **Installatie**: afgifte, voorstellen bij te weinig afgifte, leidingnet, thermostaatkranen, appendages en systeeminhoud.
-- **Warmtepomp**: stooklijn, warm tapwater en de warmtepompkeuze met grafiek.
+- **Verwarmen**: alles voor het verwarmingssysteem, in de volgorde waarin je het ontwerpt: of het huis geschikt is voor een warmtepomp, de afgifte en voorstellen bij te weinig afgifte, de stooklijn, de warmtepompkeuze met grafiek, het leidingnet met thermostaatkranen en appendages, de systeeminhoud en warm tapwater. Bovenaan staan korte links naar elk onderdeel en vink je **Ik wil ook koelen** aan.
+- **Koelen** (alleen als je koelen aanzet): de zomerdag, de koellast per ruimte, of de warmtepomp genoeg koelt zonder steeds aan en uit te gaan, en de systeeminhoud bij koelen. Zie [Koelen](koelen.md).
 - **Verbruik**: het jaarverbruik aan warmte, stroom en gas, en wat dat kost met de warmtepomp tegenover een cv-ketel, met de stroom- en gasprijs en de vaste kosten van de gasaansluiting.
-- **Resultaten**: de aandachtspunten (staat er een ⚠ op de tab, dan is er iets om na te kijken), het warmteverlies per ruimte in één tabel per verdieping (met een balkje voor het aandeel van schil, ramen en deuren, en lucht), het woonoppervlak en de verbeteradviezen. Bovenaan staat **Om na te kijken** als de app iets ziet dat vaak per ongeluk gebeurt (zie hieronder).
+- **Resultaten**: de aandachtspunten (staat er een ⚠ op de tab, dan is er iets om na te kijken), het warmteverlies per ruimte in één tabel per verdieping (met een balkje voor het aandeel van schil, ramen en deuren, en lucht), het woonoppervlak en de verbeteradviezen. Bovenaan staat **Om na te kijken** als de app iets ziet dat vaak per ongeluk gebeurt (zie hieronder), en de ⚠'s van **Verwarmen** en **Koelen** (bijvoorbeeld te weinig systeeminhoud) op een rij.
 - **Project**: verdiepingen, rekenwaarden en je projecten, met importeren en exporteren (JSON, CSV en heatlossjs).
 
 Lange uitleg staat in het paneel ingeklapt: de eerste zin is zichtbaar, de rest opent met **Meer uitleg**. In het rapport en in deze handleiding staat alles voluit.

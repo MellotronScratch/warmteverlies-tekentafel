@@ -96,7 +96,7 @@ async function saveHpOwn(list) {
   }
 }
 function rerenderHp() {
-  if (tab === 'res' || tab === 'inst' || tab === 'wp' || tab === 'kost') renderPanel();
+  if (tab === 'res' || tab === 'heat' || tab === 'cool' || tab === 'kost') renderPanel();
 }
 // design heat loss as a straight line: zero at the loss-weighted indoor temperature
 // improvement measures: per construction, the drop in heat loss when its U goes from the current value to the target
@@ -260,7 +260,7 @@ function adviceHtml(c) {
   if (!list.length)
     h += `<p class="note">Geen adviezen: alle constructies aan de buitenkant, de grond of een onverwarmde ruimte zijn al beter dan de uitgangspunten hieronder.</p>`;
   else {
-    h += `<p class="note">Constructies aan de buitenkant met een slechtere U-waarde dan de drempel. Vink een maatregel aan om hem mee te nemen; de warmtepompkeuze onder <button class="crumb" data-act="gotab" data-tab="wp">${tt('Warmtepomp')}</button> rekent dan met het warmteverlies na de maatregelen.</p>`;
+    h += `<p class="note">Constructies aan de buitenkant met een slechtere U-waarde dan de drempel. Vink een maatregel aan om hem mee te nemen; de warmtepompkeuze onder <button class="crumb" data-act="gotab" data-tab="heat">${tt('Verwarmen')}</button> rekent dan met het warmteverlies na de maatregelen.</p>`;
     // one compact row per measure: tick, what, U now → after, area, saving
     h += `<div class="tablewrap"><table class="calc advtab"><thead><tr><th></th><th>${tt('Maatregel')}</th><th>${tt('U nu → na')}</th><th>m²</th><th>W</th></tr></thead><tbody>${list
       .map(a => {

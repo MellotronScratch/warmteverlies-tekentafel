@@ -260,6 +260,16 @@ function reportHtml() {
     h += `<section class="rsec page"><h2>${tt('Leidingnet')}</h2><div class="repschema">${schemaSvg(N)}</div>${networkHtml(true)}${volumeHtml()}</section>`;
   const hp = reportHpHtml(c);
   h += hp.main;
+  // koelen: the cooling load per room, the heat pump when cooling and the volume; without inputs, ticks and links
+  if (S.coolOn)
+    h += `<section class="rsec page"><h2>${tt('Koelen')}</h2><p class="note">Zomerdag: ${nv(S.tSummer, 0)} °C buiten om 15 uur, binnen ${nv(S.tCool, 0)} °C, interne warmte ${nv(S.qInt, 0)} W per m².</p>${(
+      coolResHtml() +
+      coolHpHtml() +
+      coolVolumeHtml()
+    )
+      .replace(/<div class="fields">[\s\S]*?<\/div>/g, '')
+      .replace(/<label class="chk">[\s\S]*?<\/label>/g, '')
+      .replace(/<button class="crumb"[^>]*>([\s\S]*?)<\/button>/g, '$1')}</section>`;
   if (hp.alt) appx.push(hp.alt);
   const yr = annualHtml(c, true);
   if (yr)

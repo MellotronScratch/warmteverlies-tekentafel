@@ -1,4 +1,4 @@
-[← Overzicht](../README.md) · Vorige: [Stooklijn, leidingen en warmtepomp](installatie.md)
+[← Overzicht](../README.md) · Vorige: [Koelen](koelen.md)
 
 # Rekenmethode, woonoppervlak en gegevens
 
@@ -33,7 +33,7 @@ Onder **Resultaten** staan verbeteradviezen: constructies aan de buitenkant, aan
 
 ## Koellast
 
-Vink je onder **Project → Ligging en koelen** *Ik wil ook koelen* aan, dan rekent de app per ruimte uit hoeveel koelvermogen er nodig is. Je ziet de koellast bij elke ruimte en in een tabel onder **Resultaten**. De app rekent elk uur van 8 tot 21 uur (zomertijd) door op een heldere, warme zomerdag (21 juli, midden van Nederland). Per ruimte telt het warmste uur. Voor het hele huis telt het uur waarop alle ruimtes samen het meest vragen; dat is meestal minder dan de som, omdat oost- en westgevels op verschillende uren de meeste zon krijgen.
+Vink je *Ik wil ook koelen* aan (onder **Verwarmen** of **Project → Ligging en koelen**), dan rekent de app per ruimte uit hoeveel koelvermogen er nodig is. Je ziet de koellast bij elke ruimte en in een tabel onder **Koelen** (zie [Koelen](koelen.md)). De app rekent elk uur van 8 tot 21 uur (zomertijd) door op een heldere, warme zomerdag (21 juli, midden van Nederland). Per ruimte telt het warmste uur. Voor het hele huis telt het uur waarop alle ruimtes samen het meest vragen; dat is meestal minder dan de som, omdat oost- en westgevels op verschillende uren de meeste zon krijgen.
 
 De koellast bestaat uit vier delen:
 
@@ -60,9 +60,9 @@ Naast wat je zelf invult, rekent de app met een aantal vaste tabellen:
 - **Netbeheerkosten** voor gas per netbeheerder, voor 2026.
 - **Energieprijzen**: de gemiddelde stroom- en gasprijs voor consumenten van het CBS (leveringstarief plus energiebelasting, inclusief btw), elke maand bijgewerkt.
 
-De warmtepomplijst kun je in de app downloaden, aanvullen en als eigen lijst weer importeren (**Warmtepomp → Warmtepomp kiezen**). Die eigen lijst staat dan alleen in je browser. Mist er een warmtepomp, radiator, kraan of ventilator, of klopt een waarde niet? [Meld het](../README.md#fouten-suggesties-en-bijdragen) met de gegevens en de bron van de fabrikant.
+De warmtepomplijst kun je in de app downloaden, aanvullen en als eigen lijst weer importeren (**Verwarmen → Warmtepomp kiezen**). Die eigen lijst staat dan alleen in je browser. Mist er een warmtepomp, radiator, kraan of ventilator, of klopt een waarde niet? [Meld het](../README.md#fouten-suggesties-en-bijdragen) met de gegevens en de bron van de fabrikant.
 
 
 ---
 
-[← Overzicht](../README.md) · Vorige: [Stooklijn, leidingen en warmtepomp](installatie.md)
+[← Overzicht](../README.md) · Vorige: [Koelen](koelen.md)

@@ -1605,7 +1605,7 @@ function canvasRoomLabels(calc) {
       const t = sh.none
         ? tt('geen afgifte')
         : tt(sh.multi ? '⚠ {kw} kW tekort in de zone' : '⚠ {kw} kW tekort', { kw: fmt(sh.short / 1000, 2) });
-      out += `<text x="${c.x}" y="${c.y + (full ? 47 : 22)}" text-anchor="middle" class="rshort${sh.none ? ' none' : ''}" font-size="${full ? 11 : 10}" pointer-events="none"><title>${esc(sh.none ? tt('Deze ruimte heeft geen radiator of vloerverwarming.') : tt('De afgifte is te klein bij de ontwerptemperatuur. Onder Installatie staat wat je kunt doen.'))}</title>${esc(t)}</text>`;
+      out += `<text x="${c.x}" y="${c.y + (full ? 47 : 22)}" text-anchor="middle" class="rshort${sh.none ? ' none' : ''}" font-size="${full ? 11 : 10}" pointer-events="none"><title>${esc(sh.none ? tt('Deze ruimte heeft geen radiator of vloerverwarming.') : tt('De afgifte is te klein bij de ontwerptemperatuur. Onder Verwarmen staat wat je kunt doen.'))}</title>${esc(t)}</text>`;
     }
   });
   return out;

@@ -18,15 +18,15 @@ I18N_DATA.en = {
   nu: 'now',
   VV: 'UFH',
   nieuw: 'new',
-  'Dit element gaat eruit. Het telt alleen mee voor de situatie van nu (de kolom Nu onder Installatie en Geschikt voor een warmtepomp), niet meer voor de afgifte, de stooklijn en het leidingnet.':
-    'This emitter is removed. It only counts for the current situation (the Now column under Installation and Suitable for a heat pump), no longer for the heat output, the heating curve and the pipe network.',
-  'Dit element komt er nieuw bij. De afgifte, de stooklijn en het leidingnet rekenen ermee; in de kolom Nu onder Installatie telt het nog niet mee. Zet de radiator die het vervangt op Vervalt.':
-    'This emitter is new. The heat output, the heating curve and the pipe network count with it; in the Now column under Installation it does not count yet. Set the radiator it replaces to To be removed.',
+  'Dit element gaat eruit. Het telt alleen mee voor de situatie van nu (de kolom Nu onder Verwarmen en Geschikt voor een warmtepomp), niet meer voor de afgifte, de stooklijn en het leidingnet.':
+    'This emitter is removed. It only counts for the current situation (the Now column under Heating and Suitable for a heat pump), no longer for the heat output, the heating curve and the pipe network.',
+  'Dit element komt er nieuw bij. De afgifte, de stooklijn en het leidingnet rekenen ermee; in de kolom Nu onder Verwarmen telt het nog niet mee. Zet de radiator die het vervangt op Vervalt.':
+    'This emitter is new. The heat output, the heating curve and the pipe network count with it; in the Now column under Heating it does not count yet. Set the radiator it replaces to To be removed.',
   '⚠ {kw} kW tekort in de zone': '⚠ {kw} kW short in the zone',
   '⚠ {kw} kW tekort': '⚠ {kw} kW short',
   'Deze ruimte heeft geen radiator of vloerverwarming.': 'This room has no radiator or underfloor heating.',
-  'De afgifte is te klein bij de ontwerptemperatuur. Onder Installatie staat wat je kunt doen.':
-    'The heat output is too small at the design temperature. Installation shows what you can do.',
+  'De afgifte is te klein bij de ontwerptemperatuur. Onder Verwarmen staat wat je kunt doen.':
+    'The heat output is too small at the design temperature. Heating shows what you can do.',
   'Nu {a} kW, na vervanging {b} kW': 'Now {a} kW, after replacement {b} kW',
   'Laden…': 'Loading…',
   Plattegrond: 'Floor plan',
@@ -197,13 +197,23 @@ I18N_DATA.en = {
   Totaal: 'Total',
   'Inhoud warmtepomp': 'Heat pump volume',
   'Schakelvat (extra inhoud)': 'Volumiser (extra volume)',
+  Koelen: 'Cooling',
+  droog: 'dry',
+  condenserend: 'condensing',
+  'Warmtepomp bij koelen': 'Heat pump when cooling',
+  'systeeminhoud bij koelen': 'system volume for cooling',
+  'Systeeminhoud bij koelen': 'System volume for cooling',
+  'Ik wil ook koelen': 'I also want to cool',
+  Leidingen: 'Pipes',
+  Inhoud: 'Volume',
+  Tapwater: 'Hot water',
+  Zomerdag: 'Summer day',
   Verwarmen: 'Heating',
   'Kortste looptijd compressor bij koelen': 'Shortest compressor run time when cooling',
   'Looptijd laten volgen uit de systeeminhoud': 'Let the run time follow from the system volume',
   'Schommeling koelwater': 'Chilled water swing',
   'Koelen, droog (vloer of wand)': 'Cooling, dry (floor or wall)',
   'Koelen, condenserend (fancoils)': 'Cooling, condensing (fan coils)',
-  'Ik wil ook koelen: laat de inhoud bij koelen zien': 'I also want to cool: show the volume for cooling',
   'ventilator uit': 'fan off',
   'laagste stand': 'lowest speed',
   'lage stand': 'low speed',
@@ -231,8 +241,6 @@ I18N_DATA.en = {
   'Noorden: {x}° — klik om in te stellen': 'North: {x}° — click to set',
   'Binnen bij koelen': 'Inside when cooling',
   'Buiten op een warme dag': 'Outside on a hot day',
-  'Ik wil ook koelen: laat de koellast en de inhoud bij koelen zien':
-    'I also want to cool: show the cooling load and the volume for cooling',
   'Interne warmte': 'Internal heat',
   'Ligging en koelen': 'Orientation and cooling',
   Noorden: 'North',
@@ -605,7 +613,6 @@ I18N_DATA.en = {
   'Vloerverwarming kun je achteraf moeilijk vergroten; een extra radiator of convector erbij kan wel.':
     'Underfloor heating is hard to enlarge afterwards; an extra radiator or convector is possible.',
   'Te weinig afgifte: wat kun je doen': 'Too little heat output: what you can do',
-  Installatie: 'Installation',
   'Wil je toch nu al beginnen, dan kan een hybride warmtepomp: de cv-ketel springt bij op de koudste dagen. Na het isoleren en aanpassen van de afgifte kan de ketel er alsnog uit.':
     'If you want to start now anyway, a hybrid heat pump is an option: the gas boiler helps out on the coldest days. After insulating and adapting the emitters, the boiler can still go.',
   'Projecten worden automatisch opgeslagen in je Claude-account, alleen zichtbaar voor jou.':

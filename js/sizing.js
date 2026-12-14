@@ -243,7 +243,7 @@ function radAdviceHtml(room, need, other) {
 }
 // concrete proposals per zone with too little output: what to change on the emitters that are there, each with the
 // output it adds at the current supply and return temperatures. Panel radiators: thicker at the same size, longer,
-// higher; boosters; a bigger convector. Shown under Installatie.
+// higher; boosters; a bigger convector. Shown under Verwarmen.
 const PANEL_ORDER = ['T10', 'T11', 'T20', 'T21', 'T22', 'T33'];
 const FIX_MAX_LEN = 2000; // mm: a longer radiator rarely fits under a window or on a wall; then an extra one is the advice
 function emitFixes(z, need) {
@@ -489,7 +489,7 @@ function fitHtml(c, rep) {
     // without emitters only the power can be judged
     ok = N.hp !== 0 ? null : false;
     parts.push(
-      `<b>Nog niet te beoordelen.</b> Teken eerst de radiatoren of vloerverwarming onder ${tab('inst', tt('Installatie'))}: of een huis geschikt is voor een warmtepomp, hangt vooral af van de afgifte. Pas dan rekent de app uit welke aanvoertemperatuur nodig is.`
+      `<b>Nog niet te beoordelen.</b> Teken eerst de radiatoren of vloerverwarming onder ${tab('heat', tt('Verwarmen'))}: of een huis geschikt is voor een warmtepomp, hangt vooral af van de afgifte. Pas dan rekent de app uit welke aanvoertemperatuur nodig is.`
     );
     if (N.hp === 0)
       parts.push(
@@ -510,7 +510,7 @@ function fitHtml(c, rep) {
     // only one or two rooms a little short: the house is fine, those rooms need more emitter
     ok = false;
     parts.push(
-      `<b>Bijna geschikt voor een warmtepomp.</b> Alleen in ${shortList(N)} is meer afgifte nodig: ook bij de maximale aanvoer van ${nv(tMax, 0)} °C wordt het daar bij ${nv(S.te, 0)} °C buiten niet warm genoeg. Een grotere of extra radiator in die ${N.short.length === 1 ? 'ruimte' : 'ruimtes'} lost dat op; onder ${tab('inst', tt('Installatie'))} staat welke.`
+      `<b>Bijna geschikt voor een warmtepomp.</b> Alleen in ${shortList(N)} is meer afgifte nodig: ook bij de maximale aanvoer van ${nv(tMax, 0)} °C wordt het daar bij ${nv(S.te, 0)} °C buiten niet warm genoeg. Een grotere of extra radiator in die ${N.short.length === 1 ? 'ruimte' : 'ruimtes'} lost dat op; onder ${tab('heat', tt('Verwarmen'))} staat welke.`
     );
     if (F.tick && F.tick.ok)
       parts.push(`Na ${F.tick.label} is de afgifte wel genoeg (${fmt(F.tick.ts, 0)} °C aanvoer).`);
@@ -538,7 +538,7 @@ function fitHtml(c, rep) {
     const B = (T && T.ok) || (A && A.ok) ? null : A || T || N;
     if (B && B.short.length)
       parts.push(
-        `${B === N ? 'Er is' : 'Ook na ' + B.label + ' is er'} meer afgifte nodig in ${shortList(B)}. Onder ${tab('inst', tt('Installatie'))} staat per ruimte welke radiator erbij of in de plaats kan.`
+        `${B === N ? 'Er is' : 'Ook na ' + B.label + ' is er'} meer afgifte nodig in ${shortList(B)}. Onder ${tab('heat', tt('Verwarmen'))} staat per ruimte welke radiator erbij of in de plaats kan.`
       );
     if (B && B.hp === 0 && B !== N)
       parts.push(`Ook na ${B.label} levert geen enkele warmtepomp in de lijst het vermogen.`);

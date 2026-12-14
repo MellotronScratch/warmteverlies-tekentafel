@@ -177,6 +177,40 @@ function inputChecks(c, rep) {
         );
     }
   }
+
+  // the system: the warnings under Verwarmen and Koelen, together here
+  const hp = curHp();
+  if (hp) {
+    const v = systemVolume(),
+      { req } = heatVolReq(hp);
+    if (v.total < req)
+      out.push(
+        `De systeeminhoud is ${fmt(v.total, 0)} l; de ${esc(hp.merk)} ${esc(hp.model)} heeft bij verwarmen ${fmt(req, 0)} l nodig. Zie de systeeminhoud onder ${tabBtn('heat', tt('Verwarmen'))}.`
+      );
+    if (S.coolOn) {
+      const k = coolHpCheck(),
+        cool = coolVolume(hp),
+        { dry, cond } = coolVols(v);
+      if (k && k.short)
+        out.push(
+          `De ${esc(hp.merk)} ${esc(hp.model)} koelt tot ${fmt(k.max, 1)} kW; de koellast is ${fmt(k.load, 2)} kW. Zie ${tabBtn('cool', tt('Koelen'))}.`
+        );
+      if (k && k.cycles)
+        out.push(
+          `Het kleinste koelvermogen van de ${esc(hp.merk)} ${esc(hp.model)} (${fmt(k.min, 1)} kW) is groter dan de koellast op de warmste dag (${fmt(k.load, 2)} kW): hij gaat steeds aan en uit. Zie ${tabBtn('cool', tt('Koelen'))}.`
+        );
+      if (cool && !S.coolFromVol) {
+        const short = [
+          [tt('droog'), v.vv > 0 ? dry : Infinity],
+          [tt('condenserend'), v.fan > 0 ? cond : Infinity]
+        ].filter(([, have]) => have < cool.req);
+        if (short.length)
+          out.push(
+            `Bij koelen (${short.map(([w]) => w).join(' en ')}) is ${fmt(cool.req, 0)} l systeeminhoud nodig; er is ${short.map(([, have]) => fmt(have, 0) + ' l').join(' en ')}. Zie ${tabBtn('cool', tt('Koelen'))}.`
+          );
+      }
+    }
+  }
   return out;
 }
 function checksHtml(c, rep) {

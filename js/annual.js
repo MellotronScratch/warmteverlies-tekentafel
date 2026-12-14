@@ -184,7 +184,7 @@ function savingHtml(c, save, rep) {
     <tr><td>${tt('Warmtevraag')}<small>voor verwarming, gemiddeld jaar</small></td><td>${fmt(D.heat, 0)} kWh</td><td></td></tr>
     <tr><td>${tt('Met een cv-ketel')}<small>gas × € ${fmt(priceGas(), 3)}</small></td><td>${fmt(D.gas, 0)} m³</td><td>${eur(D.eurGas)}</td></tr>
     ${D.hp ? `<tr><td>${tt('Met de warmtepomp')}<small>${esc(D.hp.merk)} ${esc(D.hp.model)}, stroom × € ${fmt(priceEl(), 3)}</small></td><td>${fmt(D.el, 0)} kWh</td><td>${eur(D.eurEl)}</td></tr>` : ''}
-    </tbody></table></div><p class="note">Het verschil in jaarverbruik zonder en met de aangevinkte maatregelen, zonder warm tapwater.${D.hp ? '' : rep ? '' : ' Kies onder <button class="crumb" data-act="gotab" data-tab="wp">Warmtepomp</button> een warmtepomp om ook de besparing op stroom te zien.'}</p>`;
+    </tbody></table></div><p class="note">Het verschil in jaarverbruik zonder en met de aangevinkte maatregelen, zonder warm tapwater.${D.hp ? '' : rep ? '' : ` Kies onder <button class="crumb" data-act="gotab" data-tab="heat">${tt('Verwarmen')}</button> een warmtepomp om ook de besparing op stroom te zien.`}</p>`;
 }
 
 // choice of the gas network operator (data/netbeheer.json); fills in the fixed costs of the gas connection
@@ -206,7 +206,7 @@ function annualHtml(c, rep) {
     R = annualCalc(c, hp),
     kwh = v => fmt(v, 0) + ' kWh';
   let h = `<div class="sec"><h3>${tt('Jaarverbruik')}</h3>
-    <p class="note">Een schatting voor een gemiddeld jaar bij weerstation ${esc(climate().naam)}${climate().jaren ? ` (KNMI, ${esc(climate().jaren)})` : ''}${hp ? `, met de ${esc(hp.merk)} ${esc(hp.model)} die onder <button class="crumb" data-act="gotab" data-tab="wp">${tt('Warmtepomp')}</button> is gekozen` : ''}. ${S.dhwOn ? tt('Verwarming en warm tapwater') : tt('Alleen ruimteverwarming (warm tapwater staat uit)')}; nachtverlaging en je eigen stookgedrag zitten er niet in.</p>`;
+    <p class="note">Een schatting voor een gemiddeld jaar bij weerstation ${esc(climate().naam)}${climate().jaren ? ` (KNMI, ${esc(climate().jaren)})` : ''}${hp ? `, met de ${esc(hp.merk)} ${esc(hp.model)} die onder <button class="crumb" data-act="gotab" data-tab="heat">${tt('Verwarmen')}</button> is gekozen` : ''}. ${S.dhwOn ? tt('Verwarming en warm tapwater') : tt('Alleen ruimteverwarming (warm tapwater staat uit)')}; nachtverlaging en je eigen stookgedrag zitten er niet in.</p>`;
   if (R.heat <= 0) return h + `<p class="note">Geen warmtevraag boven de stookgrens.</p></div>`;
   h += `<div class="kcard"><div class="kh"><span>${tt('Warmtevraag per jaar')}</span><b>${kwh(R.heat)}</b></div><span class="note">Voor verwarming. Zoveel warmte als ${fmt(R.gasHeat, 0)} m³ gas in een cv-ketel met ${fmt(S.etaGas * 100, 0)}% rendement.${R.dhw ? ` Daarbij komt ${kwh(R.dhwHeat)} voor warm tapwater (${fmt(S.dhwPers, 0)} ${+S.dhwPers === 1 ? 'bewoner' : 'bewoners'}, met het warmhoudverlies van de boiler).` : ''}</span></div>`;
   h += `<div class="tablewrap"><table class="calc"><tbody>`;
@@ -227,9 +227,9 @@ function annualHtml(c, rep) {
   h += `<tr><td>Gas bij een cv-ketel ${rep ? '' : itip('gas', 'gasverbruik')}<small>ter vergelijking${R.dhwGas > 0 ? `, waarvan ${fmt(R.dhwGas, 0)} m³ voor tapwater met een combiketel` : ''}</small>${rep ? '' : itipBox('gas', gasHow(R, true))}</td><td>${fmt(R.gas, 0)} m³</td></tr>`;
   h += `</tbody></table></div>`;
   if (!hp)
-    h += `<p class="note">Kies onder <button class="crumb" data-act="gotab" data-tab="wp">${tt('Warmtepomp')}</button> een warmtepomp om het stroomverbruik te zien.</p>`;
+    h += `<p class="note">Kies onder <button class="crumb" data-act="gotab" data-tab="heat">${tt('Verwarmen')}</button> een warmtepomp om het stroomverbruik te zien.</p>`;
   if (hp && R.atMax)
-    h += `<div class="warnbox">De stooklijn staat bij de koudste dagen op het maximum van ${nv(S.tMax, 0)} °C, omdat de afgifte in een of meer ruimtes te klein is (zie de stooklijn onder <button class="crumb" data-act="gotab" data-tab="wp">${tt('Warmtepomp')}</button>). Een hoge aanvoertemperatuur kost rendement: meer of grotere radiatoren verlagen de stooklijn en de stroomrekening.</div>`;
+    h += `<div class="warnbox">De stooklijn staat bij de koudste dagen op het maximum van ${nv(S.tMax, 0)} °C, omdat de afgifte in een of meer ruimtes te klein is (zie de stooklijn onder <button class="crumb" data-act="gotab" data-tab="heat">${tt('Verwarmen')}</button>). Een hoge aanvoertemperatuur kost rendement: meer of grotere radiatoren verlagen de stooklijn en de stroomrekening.</div>`;
   if (hp && R.groups.length) {
     h += `<div class="tablewrap"><table class="calc"><thead><tr><th>${tt('Buiten')}</th><th>${tt('Uren')}</th><th>${tt('Warmte')}</th><th>${tt('COP')}</th><th>${tt('Stroom')}</th></tr></thead><tbody>${R.groups
       .map(
@@ -303,7 +303,7 @@ function costTableHtml(c, rep) {
       h += `<tr class="sum"><td>${R.costGas >= R.costHp ? tt('Goedkoper met de warmtepomp') : tt('Duurder met de warmtepomp')}</td><td>${eur(Math.abs(R.costGas - R.costHp))} per jaar</td></tr>`;
     h += `</tbody></table></div>`;
     if (!hp)
-      h += `<p class="note">Kies onder <button class="crumb" data-act="gotab" data-tab="wp">${tt('Warmtepomp')}</button> een warmtepomp om de kosten met de warmtepomp te zien.</p>`;
+      h += `<p class="note">Kies onder <button class="crumb" data-act="gotab" data-tab="heat">${tt('Verwarmen')}</button> een warmtepomp om de kosten met de warmtepomp te zien.</p>`;
   }
   return h;
 }
